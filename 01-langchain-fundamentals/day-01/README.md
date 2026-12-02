@@ -26,6 +26,77 @@ Question (str)
     -> print() writes text to the terminal and returns None
 ```
 
+## Wrappers, providers and models
+
+Choose a wrapper for the service you call, then select a model served by that
+service. The diagram shows alternative routes, not three calls made together.
+Our exercise follows the green route and uses only local Ollama.
+
+```mermaid
+flowchart TB
+    app["Your Python application<br/>model.invoke(question)"]
+
+    subgraph wrappers["LangChain chat-model wrappers"]
+        co["ChatOllama<br/>langchain-ollama"]
+        ca["ChatOpenAI<br/>langchain-openai"]
+        cc["ChatAnthropic<br/>langchain-anthropic"]
+    end
+
+    app --> co
+    app -.-> ca
+    app -.-> cc
+
+    co --> ollama["Ollama server<br/>Local on your Mac"]
+    ollama --> gemma["gemma3:4b<br/>Selected in our exercise"]
+    ollama -.-> other["Other installed models<br/>Llama or Qwen"]
+
+    ca -.-> openai["OpenAI API<br/>An OpenAI model"]
+    cc -.-> anthropic["Anthropic API<br/>A Claude model"]
+
+    classDef active fill:#dcfce7,stroke:#15803d,color:#14532d;
+    class app,co,ollama,gemma active;
+```
+
+`ChatOllama` is the adapter; Ollama is the server; `gemma3:4b` is the model.
+Switching to another installed Ollama model changes the `model` argument,
+while the wrapper remains `ChatOllama`:
+
+```python
+# Alternative configuration only; the exercise still uses gemma3:4b.
+model = ChatOllama(model="llama3.1:8b", temperature=0)
+```
+
+The wrappers share the `invoke()` interface, but supported features and
+configuration vary by integration and model. We chose `ChatOllama` because
+Ollama and a suitable model were already installed, and local inference needs
+no paid API. The cloud alternatives are illustrated here without enabling them.
+
+## The request and response in our exercise
+
+This sequence diagram follows one call. `question` is a Python `str`;
+`response` is an `AIMessage`; `response.content` is a `str` in this example.
+The HTTP exchange is simplified: internally, the adapter can collect streamed
+chunks before returning the complete message.
+
+```mermaid
+sequenceDiagram
+    participant Script as Your Python script
+    participant Wrapper as ChatOllama
+    participant Server as Local Ollama server
+    participant Model as gemma3:4b
+    participant Terminal as Terminal
+
+    Note over Script,Wrapper: ChatOllama(...) configures the client
+    Script->>Wrapper: invoke(question: str)
+    Wrapper->>Server: POST /api/chat (model, messages, options)
+    Server->>Model: Generate an answer
+    Model-->>Server: Generated tokens
+    Server-->>Wrapper: Assistant content and metadata
+    Wrapper-->>Script: response: AIMessage
+    Script->>Terminal: print(response.content)
+    Note over Script,Terminal: invoke() returns the message; print() displays its text
+```
+
 ## Read the script
 
 1. `from langchain_ollama import ChatOllama` imports the integration class.
@@ -144,3 +215,7 @@ Stop here. The next exercise is created only after your feedback and confirmatio
 
 - [Ollama model parameters](https://docs.ollama.com/modelfile)
 - [Gemma 3 4B model](https://ollama.com/library/gemma3:4b)
+
+- [ChatOllama integration](https://docs.langchain.com/oss/python/integrations/chat/ollama)
+- [ChatOpenAI integration](https://docs.langchain.com/oss/python/integrations/chat/openai)
+- [ChatAnthropic integration](https://docs.langchain.com/oss/python/integrations/chat/anthropic)
