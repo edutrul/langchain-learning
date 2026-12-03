@@ -1,6 +1,10 @@
 # Pydantic is a Python library that validates data using declared rules.
 # BaseModel: parent class that provides validation and serialization methods.
 # Field: adds rules to a field. ValidationError: exception for invalid input.
+# More Field rules: gt (>), ge (>=), lt (<), le (<=), multiple_of,
+# min_length / max_length (string or collection length), pattern (string regex).
+# Official reference: https://docs.pydantic.dev/latest/concepts/fields/#field-constraints
+# More examples and accepted/rejected values are in this lesson's README.
 from pydantic import BaseModel, Field, ValidationError
 
 

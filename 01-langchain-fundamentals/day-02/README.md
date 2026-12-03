@@ -219,6 +219,37 @@ Read the full declaration as: "pages is a required integer whose value must
 be at least one." The `1` is a minimum, not a default value. Leaving out
 `pages` still causes a validation error.
 
+### Other Field constraints beyond ge
+
+See the [official field constraints guide](https://docs.pydantic.dev/latest/concepts/fields/#field-constraints)
+and the [full Field API reference](https://docs.pydantic.dev/latest/api/fields/#pydantic.fields.Field).
+Constraints apply to compatible field types: numeric comparisons for numbers,
+length constraints for strings/collections, and patterns for strings.
+
+| Rule | Meaning | Example | Accepted | Rejected |
+| --- | --- | --- | --- | --- |
+| `gt` | Greater than, excluding the boundary | `Field(gt=0)` | `1` | `0` |
+| `ge` | Greater than or equal to | `Field(ge=1)` | `1` | `0` |
+| `lt` | Less than, excluding the boundary | `Field(lt=100)` | `99` | `100` |
+| `le` | Less than or equal to | `Field(le=100)` | `100` | `101` |
+| `multiple_of` | Must be a multiple of this number | `Field(multiple_of=5)` | `10` | `12` |
+| `min_length` | Minimum number of characters/items | `Field(min_length=3)` | `"Book"` | `"Hi"` |
+| `max_length` | Maximum number of characters/items | `Field(max_length=5)` | `"Book"` | `"Python"` |
+| `pattern` | String must match a regular expression | `Field(pattern=r"^BOOK-[0-9]+$")` | `"BOOK-123"` | `"ABC-123"` |
+
+You can combine constraints. These are alternative field declarations to
+explore, not changes applied to our existing Book class:
+
+```python
+title: str = Field(min_length=1, max_length=100)  # Between 1 and 100 characters.
+pages: int = Field(ge=1, le=1000)                # Between 1 and 1000 inclusive.
+```
+
+With the combined page rule, 121 still passes, but 1001 fails. The current
+script uses only `ge=1`, so it still has no maximum. A title consisting of
+spaces can satisfy a minimum length; length alone does not enforce meaningful
+content. The regex example uses anchors to describe the whole identifier.
+
 ### What happens during validation?
 
 Pydantic builds a validation schema from these declarations. When
