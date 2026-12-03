@@ -624,6 +624,123 @@ the result in both cases, then run. Restore the order afterward.
 Stop here for feedback before moving to callbacks. The source contains expected
 output comments for the original list order and simulation settings.
 
+## Lesson 6 purpose: observe execution with callbacks
+
+Until now, diagnostic prints lived inside our simulated operations. That makes
+processing logic responsible for both doing the work and reporting its lifecycle.
+Callbacks let a separate handler observe when a Runnable starts, succeeds or
+fails. This makes logging behavior reusable while keeping the operation focused
+on its input/output contract.
+
+```bash
+python 01-langchain-fundamentals/day-03/06_callbacks.py
+```
+
+`clean_title(text)` returns a string or raises ValueError for empty text. It
+contains no print statements. `ConsoleEvents` is our separate event observer:
+
+```python
+class ConsoleEvents(BaseCallbackHandler):
+    def on_chain_end(self, outputs, **kwargs):
+        print("[END] Output:", repr(outputs))
+
+handler = ConsoleEvents()
+result = step.invoke("hello", config={"callbacks": [handler]})
+```
+
+This abbreviated excerpt assumes `step` is the Runnable from the full script.
+The source file implements start, end and error hooks as well. Inheritance from
+`BaseCallbackHandler` participates in LangChain's handler protocol and supplies
+default behavior for events we do not override. Our method names match hooks
+LangChain knows to call. The handler is not the task being executed.
+
+### The three hooks
+
+| Hook | When LangChain calls it | Relevant value in this example | Return |
+| --- | --- | --- | --- |
+| `on_chain_start` | Before the wrapped function runs | Input `str`, plus event context | `None` |
+| `on_chain_end` | After successful completion | Output `str` | `None` |
+| `on_chain_error` | After the function raises | Exception object | `None` |
+
+The chain-event names apply to this RunnableLambda even though we have only
+one function. Chat-model and tool events have other hooks; we are not adding
+those yet. Callback payload types depend on the component. Our input/output
+payloads are strings, not automatically dictionaries.
+
+`serialized` is framework serialization information passed to the start hook;
+we accept it but do not use it. `**kwargs` in a function declaration gathers
+extra keyword arguments into a dictionary. LangChain supplies event context,
+such as run IDs, and start-event name/tags/metadata. We display selected fields
+instead of dumping the full context. Event arguments differ across hooks;
+metadata is shown from the start event here.
+
+```python
+"callbacks": [handler],
+"run_name": "clean_title_demo",
+"tags": ["day-03", "callbacks"],
+"metadata": {"exercise": "callbacks"},
+```
+
+`handler` is a ConsoleEvents instance. The list lets multiple handlers observe
+an execution. `run_name` describes the run; it does not rename the function or
+change its returned text. Tags and metadata provide context for the observer.
+This handler prints to your local terminal, not to a cloud service.
+
+```mermaid
+sequenceDiagram
+    participant Caller as Your Python code
+    participant Run as RunnableLambda
+    participant Handler as ConsoleEvents
+    participant Work as clean_title
+
+    Caller->>Run: invoke(text, config)
+    Run->>Handler: on_chain_start(input and context)
+    Run->>Work: clean_title(text)
+    alt Valid input
+        Work-->>Run: Clean title (str)
+        Run->>Handler: on_chain_end(output)
+        Run-->>Caller: Return str
+    else Empty input
+        Work-->>Run: Raise ValueError
+        Run->>Handler: on_chain_error(exception)
+        Run-->>Caller: Raise ValueError
+        Note over Caller: Caller catches it with try/except
+    end
+```
+
+### Observation is not recovery
+
+Printing in `on_chain_error` reports the exception. It does not turn that
+failure into success or replace the caller's exception handler. Our outer
+`try`/`except` handles the ValueError so the script can finish normally.
+Callback method return values do not replace the processing result here.
+
+Likewise, attaching a handler does not enable retries or fallbacks. Those are
+separate execution policies from the previous lessons. The cases remain
+separate so you can understand lifecycle events before observing nested retry
+and fallback wrappers, which can produce several related events.
+
+### Cases and independent exercise
+
+1. No console handler: the caller prints `HELLO` without our event logs.
+2. With handler, valid input: START details, END output, then caller result.
+3. With handler, empty input: START details, ERROR event, then the caller's
+   handled-error message. There is no successful END event for that failed run.
+
+Change the run name and tags. Predict which lines change, then run. Next,
+replace empty input in Case 3 with `"  python  "`. Predict whether the ERROR
+callback and the caller's except block run. The result in that last call is
+not printed by the caller, but the END callback makes it visible.
+
+1. Who calls `on_chain_start`: our main script or LangChain's execution layer?
+2. Does `on_chain_error` prevent the exception from reaching the caller?
+3. Which function performs the actual string transformation?
+
+The script includes verified output comments. It prints synthetic exercise
+inputs for learning; decide deliberately what data a real logging handler
+should record. Cloud tracing remains disabled. Stop here for feedback before
+we implement actual timeouts.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
@@ -632,3 +749,5 @@ output comments for the original list order and simulation settings.
 - [Runnable.with_retry](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_retry)
 
 - [Runnable.with_fallbacks](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_fallbacks)
+
+- [BaseCallbackHandler](https://reference.langchain.com/python/langchain-core/callbacks/base/BaseCallbackHandler)
