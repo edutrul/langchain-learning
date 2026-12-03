@@ -78,9 +78,9 @@ the distinction visible. No LLM, Ollama server or new dependencies are needed.
 
 Day 3 starts at your explicit request. Earlier unconfirmed topics remain
 unconfirmed, including the pending larger Field example from Day 2.
-Day 3 currently contains the config lesson and the requested next lesson on
-retries. Fallbacks, callbacks, timeouts, concurrency and fake-model testing
-will be introduced incrementally.
+Day 3 currently contains the Python prerequisite, config, retry and fallback
+lessons. Callbacks, timeouts, concurrency and fake-model testing will be
+introduced incrementally.
 
 ## Minimal prerequisite: what is a Runnable?
 
@@ -341,9 +341,126 @@ the failure rule while comparing the limits.
 
 Stop here and share your observations before we add fallbacks.
 
+## Lesson 3 purpose: switch to an alternative after a failure
+
+Retries repeat the same operation. Fallbacks try a different operation when a
+selected error occurs. A temporary service failure might outlast your retry
+limit; an alternative can keep the application useful. A fallback might be
+another local model or another retrieval implementation. We simulate the
+mechanism with small functions before introducing real service dependencies.
+No cloud service is enabled or required.
+
+```bash
+python 01-langchain-fundamentals/day-03/03_fallbacks.py
+```
+
+### Native Python versus the LangChain wrapper
+
+Without LangChain you could select the backup with ordinary exception handling:
+
+```python
+try:
+    result = primary_operation(text)
+except TimeoutError:
+    result = backup_operation(text)
+```
+
+LangChain packages this policy in a new Runnable:
+
+```python
+primary = RunnableLambda(primary_operation)
+backup = RunnableLambda(backup_operation)
+resilient_step = primary.with_fallbacks(
+    [backup],
+    exceptions_to_handle=(TimeoutError,),
+)
+result = resilient_step.invoke(text)
+```
+
+- `with_fallbacks()` creates a wrapper. It does not run or modify the original
+  `primary` Runnable. The name `resilient_step` is our variable name, not an API.
+- `[backup]` is a list of alternatives. With multiple alternatives, LangChain
+  tries them in the supplied order until one succeeds, for handled failures.
+- `(TimeoutError,)` is the tuple of errors that trigger this policy. It does
+  not catch ValueError here. Choosing specific exceptions avoids treating every
+  programming or input error as a reason to switch implementations.
+- By default, the backup receives the same input, not the primary's error or
+  partial output. This example uses string input throughout.
+- Once an operation succeeds, its result is returned and no later fallback runs.
+- If all alternatives fail with handled errors, this invocation raises the
+  first handled error. An unhandled exception can escape immediately.
+
+| Component | Input | Successful output | Errors in this example |
+| --- | --- | --- | --- |
+| Primary | `str` | `str` prefixed with Primary | TimeoutError for literal `"offline"`, ValueError for empty text |
+| Backup | Same input `str` | `str` prefixed with Backup | None in its original implementation |
+| Fallback wrapper | `str` | Successful operation's `str` | Exceptions not recovered by its policy |
+
+`"offline"` is a deliberate simulation switch, not a real network status.
+The backup receives this exact string, which is why it returns `Backup: OFFLINE`.
+Prefixes make the selected implementation visible. In production, keep
+alternative outputs compatible with the same application contract and decide
+whether callers need explicit source/degradation information.
+
+```mermaid
+sequenceDiagram
+    participant App as Your Python code
+    participant Policy as Fallback wrapper
+    participant Primary as Primary Runnable
+    participant Backup as Backup Runnable
+
+    App->>Policy: invoke(text)
+    Policy->>Primary: invoke(text)
+    alt Primary succeeds
+        Primary-->>Policy: Primary result (str)
+        Policy-->>App: Return primary result
+    else Primary raises handled TimeoutError
+        Primary-->>Policy: Raise TimeoutError
+        Policy->>Backup: invoke(same text)
+        Backup-->>Policy: Backup result (str)
+        Policy-->>App: Return backup result
+    else Primary raises unhandled ValueError
+        Primary-->>Policy: Raise ValueError
+        Policy-->>App: Propagate error without calling backup
+    end
+```
+
+### The three cases
+
+1. `"hello"`: primary returns successfully. Backup is not called.
+2. `"offline"`: primary raises TimeoutError. Backup receives the same input
+   and returns a string. The caller receives the backup's result.
+3. `""`: primary raises ValueError. The fallback policy does not handle it,
+   so our outer `try`/`except` catches it. The script finishes normally.
+
+The script includes verified output comments and labels showing which function
+ran. Fallback is triggered by an exception, not merely by text you consider a
+poor answer. An unwanted but successfully returned string does not trigger it.
+
+This lesson keeps retries and fallbacks separate. They can later be composed:
+retry a primary within a limit, then try an alternative. Repeating operations
+or switching providers can have costs or side effects, so keep the policy
+explicit and choose alternatives authorized for your application.
+
+### Your fallback exercise and questions
+
+Change Case 2's input from `"offline"` to `"hello"`. Predict which function
+runs, then execute the file. Next, change the backup to raise TimeoutError.
+Wrap the Case 2 invocation in `try`/`except TimeoutError` and inspect the final
+error when both fail. Keep the first version available for comparison.
+
+1. How is a fallback different from a retry?
+2. Does the backup receive the original input or the primary's partial result?
+3. Why does empty text trigger no backup in our chosen policy?
+
+Stop here for feedback. No new concept is marked complete just because the
+mentor created or verified this script.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
 - [RunnableLambda](https://reference.langchain.com/python/langchain-core/runnables/base/RunnableLambda)
 
 - [Runnable.with_retry](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_retry)
+
+- [Runnable.with_fallbacks](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_fallbacks)
