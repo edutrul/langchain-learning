@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field, ValidationError
 class Book(BaseModel):
     title: str  # Required field containing a string.
     # ge = greater than or equal to: pages >= 1 (the boundary 1 is allowed).
-    # Examples: 1 and 120 pass; 0 and -5 fail.
+    # Examples: 1, 120 and 121 pass; 0 and -5 fail. There is no maximum.
     # Field(ge=1) defines a rule, not a default. You must still supply pages.
     pages: int = Field(ge=1)
 
@@ -20,6 +20,7 @@ class Book(BaseModel):
 # Alternative: Book.model_validate_json(json_text) parses and validates directly.
 # Pydantic is useful when code needs structured fields, not just displayed text.
 # It validates our declared rules, not factual truth. See README.md diagrams.
+print("=== Case 1: baseline (pages=120) ===")
 book_data = {"title": "Python Basics", "pages": 120}
 
 # Input: dict. Output: Book, if all required fields satisfy the rules.
@@ -28,23 +29,38 @@ print("Validated object:", book)
 print("Title:", book.title)
 print("Pages:", book.pages)
 print("As a dictionary:", book.model_dump())
+print("----")
 
-# Invalid data raises ValidationError instead of returning a Book.
-invalid_data = {"title": "Python Basics", "pages": -5}
+# A separate call: changing book_data above does not change this dictionary.
+# Edit trial_data to experiment. It can contain valid OR invalid data.
+# The original name invalid_data described the initial -5 example only.
+print("=== Case 2: your independent experiment ===")
+trial_data = {"title": "Python Basics", "pages": -5}
+print("Input:", trial_data)
 try:
-    Book.model_validate(invalid_data)
+    trial_book = Book.model_validate(trial_data)
+    print("Accepted:", trial_book)
 except ValidationError as error:
-    print("Validation failed:")
+    # This is a handled error: the script continues after this block.
+    print("Rejected (handled ValidationError):")
     for detail in error.errors():
         print(f"{detail['loc'][0]}: {detail['msg']}")
 
-# Your task: try pages=0, pages="120", and a missing title, one at a time.
+# Your task: edit trial_data. Try 121, 0, "120", or a missing title.
+# Case 1 is a fixed baseline, while Case 2 is your experiment.
 # Predict whether each input succeeds before running it. See README.md.
 
 # Verified terminal output for the original data above:
+# === Case 1: baseline (pages=120) ===
 # Validated object: title='Python Basics' pages=120
 # Title: Python Basics
 # Pages: 120
 # As a dictionary: {'title': 'Python Basics', 'pages': 120}
-# Validation failed:
+# ----
+# === Case 2: your independent experiment ===
+# Input: {'title': 'Python Basics', 'pages': -5}
+# Rejected (handled ValidationError):
 # pages: Input should be greater than or equal to 1
+
+print("=== Finished normally ===")
+# === Finished normally ===

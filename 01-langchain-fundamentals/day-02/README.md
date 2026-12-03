@@ -269,19 +269,46 @@ source .venv/bin/activate
 python 01-langchain-fundamentals/day-02/01_pydantic.py
 ```
 
+## Why did 121 appear to fail?
+
+`121 >= 1` is true, so `pages=121` passes our rule. There is no upper bound.
+The script makes two independent validation calls:
+
+- **Case 1: baseline** validates `book_data`, initially with `pages=120`.
+- **Case 2: your experiment** validates `trial_data`, initially with `pages=-5`.
+  This dictionary was originally named `invalid_data`. It is renamed because
+  your experiments can make it valid too.
+
+Changing the page count in Case 1 does not change Case 2. If Case 1 uses 121
+while Case 2 still uses -5, the first succeeds and the second is rejected.
+Separators and input labels now make the source of each result visible.
+
+To check 121 yourself, edit only this line in Case 2:
+
+```python
+trial_data = {"title": "Python Basics", "pages": 121}
+```
+
+You should see `Accepted: title='Python Basics' pages=121` for that case.
+The `try`/`except ValidationError` catches rejected inputs in Case 2, prints
+the details, and lets execution reach `=== Finished normally ===`.
+A handled validation error is different from an uncaught exception traceback.
+Case 1's fixed baseline is outside the handler; keep it valid while experimenting
+in Case 2. Other exceptions, such as a syntax error, are not caught by this
+validation handler.
+
 ## Your independent exercise
 
-Change only `invalid_data`, one case at a time. Predict what happens, then run:
+Change only `trial_data` in Case 2, one case at a time. Predict what happens, then run:
 
 1. Set `pages` to `0`.
 2. Set `pages` to the string `"120"`.
 3. Remove the `title` field completely.
 
 For each case, note whether validation returns an object or raises an error,
-and which rule explains the result. The failure message is printed only inside
-`except`, so a successful call in the final block will produce no extra output.
-You can add `print("Accepted")` immediately after that validation call to make
-success visible. Leave your observations in a comment in the script.
+and which rule explains the result. Case 2 prints `Accepted` on success or
+`Rejected (handled ValidationError)` on failure. Leave your observations in a
+comment in the script.
 
 ## Understanding check
 
