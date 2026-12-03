@@ -6,6 +6,11 @@
 
 class Book:
     def __init__(self, title: str, pages: int):
+        """Initialize this Book's fields from the supplied title and page count.
+
+        Similar in purpose to PHP's __construct. Python creates the instance
+        before calling this initializer. It returns None implicitly.
+        """
         # __init__ initializes an instance, like PHP's __construct.
         # self is the current instance, similar to $this in PHP.
         # Input: title (str), pages (int). Return: None (implicitly).
@@ -14,12 +19,33 @@ class Book:
         self.title = title
         self.pages = pages
 
+    # Developer representation: repr(book) calls __repr__.
+    # Python convention: put method documentation in a docstring INSIDE it.
     def __repr__(self) -> str:
-        # repr(book) calls this method. It must return a string.
-        # !r asks Python to use repr() for each value, including string quotes.
+        """Return a developer-friendly description of this Book as a string.
+
+        Input: self, the instance being described. Output: str, not a new Book.
+        __repr__ is for debugging. __str__ is closer to PHP's __toString.
+        Since this class has no __str__, str(book) falls back to __repr__.
+        """
+        # f before the quotes means formatted string (f-string).
+        # Expressions inside {...} are evaluated and inserted into the string.
+        # !r applies repr() to that expression before inserting it.
+        # Example for title = "Python Basics":
+        # f"{self.title}"   -> Python Basics (plain string formatting)
+        # f"{self.title!r}" -> 'Python Basics' (representation includes quotes)
+        # !r also makes escapes such as a newline visible as backslash-n.
+        # For the integer 120, normal formatting and !r both display 120.
+        # -> str above annotates the return type. It is not a conversion.
         return f"Book(title={self.title!r}, pages={self.pages!r})"
 
     def __eq__(self, other):
+        """Compare title and pages with another Book of the same class.
+
+        For first == second in this example, self refers to first and other
+        refers to second. They can be different instances with equal values.
+        Return bool for a supported comparison, otherwise NotImplemented.
+        """
         # first == second uses this method to compare their field values.
         # other is the object on the right side of the comparison.
         # Return True/False for another Book, or NotImplemented otherwise.

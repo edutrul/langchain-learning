@@ -643,6 +643,50 @@ teaching aid to show when initialization happens.
 Your task: in the new file, change `different.pages` from 121 to 120 and predict
 which equality result changes. Why does `first is second` remain false?
 
+### Docstrings, f-strings and !r
+
+Documenting a method's purpose and return value is good practice when it helps
+the reader understand its contract. In Python, the conventional method
+documentation is a **docstring**: a triple-quoted string that is the first
+statement inside the method. Comments above a method are useful for extra
+context, but are not its docstring. IDE help and `help(Book.__repr__)` can show
+the docstring. The source file now includes both contextual comments and
+method docstrings.
+
+```python
+def __repr__(self) -> str:
+    """Return a developer-friendly description of this Book."""
+    return f"Book(title={self.title!r}, pages={self.pages!r})"
+```
+
+- `f` before the quotes creates a **formatted string literal** (f-string).
+  Python evaluates expressions inside `{...}` and inserts formatted values.
+- `self.title` reads the title from the instance being described.
+- `!r` means apply `repr()` to that value before formatting. String
+  representations show quotes and escaped characters, useful when debugging.
+- `-> str` is the return type annotation. It does not convert the result.
+- The result is an ordinary Python string describing a Book, not a new Book.
+
+For `title = "Python Basics"`:
+
+```python
+f"Title: {title}"    # Title: Python Basics
+f"Title: {title!r}"  # Title: 'Python Basics'
+```
+
+`__repr__` provides a developer representation; `__str__` provides the readable
+string conversion closer to PHP's `__toString`. Our class has no `__str__`,
+so its string conversion falls back to `__repr__`. That explains why
+`print(book)` displays the representation in this example.
+
+For `first == second` in our same-class example, `self` refers to `first`,
+and `other` refers to `second`. They need not be the same instance: our method
+compares their field values. `first is second` checks identity instead.
+PHP also supports object comparison: `==` compares class and property values,
+while `===` requires the same instance. Python's `__eq__` lets the class define
+its own equality behavior; the operators are not otherwise interchangeable
+across the two languages.
+
 ## Official references
 
 - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
@@ -659,3 +703,7 @@ which equality result changes. Why does `first is second` remain false?
 - [PHP attributes](https://www.php.net/manual/en/language.attributes.overview.php)
 
 - [Python special method names](https://docs.python.org/3.14/reference/datamodel.html#special-method-names)
+
+- [Python f-strings and representation conversion](https://docs.python.org/3.14/tutorial/inputoutput.html#formatted-string-literals)
+- [PHP object comparison](https://www.php.net/manual/en/language.oop5.object-comparison.php)
+- [PHP __toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring)
