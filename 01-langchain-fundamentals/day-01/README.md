@@ -123,6 +123,96 @@ array. Each message includes a role and content. The response contains the
 assistant message and information such as generation duration and token counts.
 The model's answer is generated text, not an authoritative definition.
 
+## Why does invoke() return an AIMessage?
+
+An answer can contain more than text: the application may also need to know
+who produced it, how many tokens were used, and which model generated it.
+Returning only a string would discard that structure. LangChain uses message
+objects to keep content and metadata together, with a consistent shape across
+provider integrations. The available metadata still depends on the provider.
+
+`AIMessage` means an **assistant message**. It represents the model's reply;
+it does not run the model. In our script, `response` is a variable referring
+to an instance of this class. `response.content` accesses one field on it.
+Think of it as a response DTO in PHP: the object holds several fields, and
+you choose the field your application needs.
+
+```python
+# Illustrative object created manually, without calling any model.
+from langchain_core.messages import AIMessage
+
+example = AIMessage(content="LangChain helps connect application components.")
+print(type(example).__name__)  # AIMessage
+print(example.content)        # LangChain helps connect application components.
+```
+
+In the actual exercise, the Ollama integration creates the `AIMessage` from
+the server's response, so you do not need to construct or import it yourself.
+It is a Python object, not the raw JSON returned by Ollama.
+
+### UML class diagram
+
+This is a simplified view of the installed classes, showing selected fields
+and the string-input form of `invoke()` used in this exercise. Other supported
+inputs and inherited methods are omitted. `Content` below means `str` or a
+list of strings/content dictionaries. `UsageMetadata` holds token counts when
+available. The `type` field identifies the message kind, while Python's
+`type(response)` returns its class.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class BaseMessage {
+        +Content content
+        +str type
+        +dict response_metadata
+    }
+    class HumanMessage {
+        +type = human
+    }
+    class AIMessage {
+        +type = ai
+        +UsageMetadata_or_None usage_metadata
+        +list tool_calls
+    }
+    class ChatOllama {
+        +str model
+        +float temperature
+        +invoke(str question) AIMessage
+    }
+
+    BaseMessage <|-- HumanMessage : inherits
+    BaseMessage <|-- AIMessage : inherits
+    ChatOllama ..> HumanMessage : converts string input into
+    ChatOllama ..> AIMessage : returns an instance
+```
+
+Read the relationships as follows:
+
+- The hollow triangle points toward the parent class. `AIMessage` inherits
+  `content` and `response_metadata` from `BaseMessage`.
+- `HumanMessage` represents user input. `AIMessage` represents assistant output.
+- The dotted arrows show usage, not inheritance: `ChatOllama` uses messages
+  but is not a message itself.
+- `usage_metadata` can contain token counts or be `None`. `tool_calls` holds
+  tool requests in later lessons; it is empty in this plain-text example.
+
+For our script, the key distinction is:
+
+```text
+response                 -> AIMessage object: content plus metadata
+response.content         -> str: the answer text in this exercise
+response.response_metadata -> dict: provider response information
+```
+
+A full `AIMessage` also preserves the assistant identity if used in a later
+conversation. Keeping only `.content` keeps the text but loses the rest of
+the message structure. This does not automatically create conversation memory.
+
+Understanding check: if you wanted both the answer text and token counts,
+would you keep the `AIMessage` object or only its `.content`?
+
 ## What does gemma3:4b mean?
 
 `model="gemma3:4b"` is a Python string identifying the model Ollama should run.
@@ -219,3 +309,5 @@ Stop here. The next exercise is created only after your feedback and confirmatio
 - [ChatOllama integration](https://docs.langchain.com/oss/python/integrations/chat/ollama)
 - [ChatOpenAI integration](https://docs.langchain.com/oss/python/integrations/chat/openai)
 - [ChatAnthropic integration](https://docs.langchain.com/oss/python/integrations/chat/anthropic)
+
+- [LangChain message objects](https://docs.langchain.com/oss/python/langchain/messages)
