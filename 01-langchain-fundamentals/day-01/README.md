@@ -152,8 +152,9 @@ It is a Python object, not the raw JSON returned by Ollama.
 
 ### UML class diagram
 
-This is a simplified view of the installed classes, showing selected fields
-and the string-input form of `invoke()` used in this exercise. Other supported
+This is a simplified view of the installed message/Ollama classes and the
+OpenAI and Anthropic alternatives from their official references. Only selected
+fields and the string-input form of `invoke()` used in this exercise are shown. Other supported
 inputs and inherited methods are omitted. `Content` below means `str` or a
 list of strings/content dictionaries. `UsageMetadata` holds token counts when
 available. The `type` field identifies the message kind, while Python's
@@ -176,16 +177,34 @@ classDiagram
         +UsageMetadata_or_None usage_metadata
         +list tool_calls
     }
+    class BaseChatModel {
+        <<abstract>>
+        +invoke(str question) AIMessage
+    }
     class ChatOllama {
         +str model
         +float temperature
-        +invoke(str question) AIMessage
     }
+    class BaseChatOpenAI {
+        +str model_name
+    }
+    class ChatOpenAI {
+    }
+    class ChatAnthropic {
+        +str model
+    }
+
+    BaseChatModel <|-- ChatOllama
+    BaseChatModel <|-- BaseChatOpenAI
+    BaseChatOpenAI <|-- ChatOpenAI
+    BaseChatModel <|-- ChatAnthropic
 
     BaseMessage <|-- HumanMessage : inherits
     BaseMessage <|-- AIMessage : inherits
-    ChatOllama ..> HumanMessage : converts string input into
-    ChatOllama ..> AIMessage : returns an instance
+    BaseChatModel ..> HumanMessage : normalizes string input
+    ChatOllama ..> AIMessage : returns
+    ChatOpenAI ..> AIMessage : returns
+    ChatAnthropic ..> AIMessage : returns
 ```
 
 Read the relationships as follows:
@@ -193,10 +212,27 @@ Read the relationships as follows:
 - The hollow triangle points toward the parent class. `AIMessage` inherits
   `content` and `response_metadata` from `BaseMessage`.
 - `HumanMessage` represents user input. `AIMessage` represents assistant output.
-- The dotted arrows show usage, not inheritance: `ChatOllama` uses messages
-  but is not a message itself.
+- `BaseChatModel` is the shared abstract class for chat-model integrations.
+  `ChatOllama`, `ChatOpenAI` and `ChatAnthropic` are concrete classes you can
+  instantiate. `ChatOpenAI` inherits through the intermediate `BaseChatOpenAI`.
+- The dotted arrows show usage, not inheritance: each concrete wrapper returns
+  an `AIMessage`. A chat-model wrapper is not a message itself.
+- The shared `invoke()` method normalizes a string question into a human
+  message. Each integration translates the request and response for its provider.
 - `usage_metadata` can contain token counts or be `None`. `tool_calls` holds
   tool requests in later lessons; it is empty in this plain-text example.
+
+| Concrete class | Package | Service in this example |
+| --- | --- | --- |
+| `ChatOllama` | `langchain-ollama` | Local Ollama server |
+| `ChatOpenAI` | `langchain-openai` | OpenAI API |
+| `ChatAnthropic` | `langchain-anthropic` | Anthropic API |
+
+The shared abstraction lets your application use `model.invoke(question)` and
+receive an `AIMessage` with any of these integrations. Provider configuration,
+model capabilities and available metadata can still differ. Only the Ollama
+integration is installed for this lesson. The alternatives are documented here
+without installing packages or making cloud calls.
 
 For our script, the key distinction is:
 
@@ -311,3 +347,7 @@ Stop here. The next exercise is created only after your feedback and confirmatio
 - [ChatAnthropic integration](https://docs.langchain.com/oss/python/integrations/chat/anthropic)
 
 - [LangChain message objects](https://docs.langchain.com/oss/python/langchain/messages)
+
+- [ChatOpenAI class](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)
+- [BaseChatOpenAI class](https://reference.langchain.com/python/langchain-openai/chat_models/base/BaseChatOpenAI)
+- [ChatAnthropic class](https://reference.langchain.com/python/langchain-anthropic/chat_models/ChatAnthropic)
