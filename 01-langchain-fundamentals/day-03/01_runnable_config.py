@@ -1,3 +1,12 @@
+"""Purpose: distinguish task input from per-run execution settings.
+
+RunnableLambda gives our Python function an invoke() interface. RunnableConfig
+carries labels separately from the text being processed. Compare the plain
+Python call, explicit configuration and default configuration below.
+The output is str because our function returns str, not because of invoke().
+No LLM or cloud service is used. See README.md for the config-key experiment.
+"""
+
 from langchain_core.runnables import RunnableConfig, RunnableLambda
 
 
@@ -50,18 +59,3 @@ print("Result:", step.invoke(title))
 
 # Your task: change tags and metadata, then predict whether Result changes.
 # Next, change title itself and compare the behavior. See README.md.
-
-# Verified terminal output:
-# === Case 1: plain Python call ===
-# Result: LANGCHAIN LEARNING
-# ----
-# === Case 2: Runnable with explicit config ===
-# Tags: ['day-03', 'practice']
-# Metadata: {'exercise': 'runnable_config', 'attempt': 1}
-# Result: LANGCHAIN LEARNING
-# Result type: str
-# ----
-# === Case 3: Runnable without explicit config ===
-# Tags: []
-# Metadata: {}
-# Result: LANGCHAIN LEARNING

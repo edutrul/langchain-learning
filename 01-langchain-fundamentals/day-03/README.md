@@ -1,6 +1,6 @@
 # Day 3 — Reliability and execution
 
-## Current lesson: RunnableConfig, tags and metadata
+## Lesson 1 purpose: separate task input from execution settings
 
 The problem: your application may process the same input several times.
 You want to label each execution with its purpose and attempt number without
@@ -13,8 +13,9 @@ the distinction visible. No LLM, Ollama server or new dependencies are needed.
 
 Day 3 starts at your explicit request. Earlier unconfirmed topics remain
 unconfirmed, including the pending larger Field example from Day 2.
-Only this first Day 3 lesson is implemented; retries, fallbacks, callbacks,
-timeouts, concurrency and fake-model testing will be introduced incrementally.
+Day 3 currently contains the config lesson and the requested next lesson on
+retries. Fallbacks, callbacks, timeouts, concurrency and fake-model testing
+will be introduced incrementally.
 
 ## Minimal prerequisite: what is a Runnable?
 
@@ -145,7 +146,139 @@ no retry loops or model calls hidden in this exercise.
 
 Stop here and share your observations before we implement the next concept.
 
+## Lesson 1 follow-up: return types and config normalization
+
+You traced the return value correctly: `invoke()` calls our configured function,
+which calls `clean_title()` and returns its string. `type(result)` is the class
+`str`; `type(result).__name__` is the text `"str"`. With no explicit config in
+this standalone call, LangChain supplies `tags=[]` and `metadata={}`. Those
+keys exist, so `.get()` reads them rather than using its fallback arguments.
+Inherited configuration in a nested run can differ from these standalone defaults.
+
+RunnableConfig supports more than tags and metadata: it also describes keys
+such as `run_name`, `run_id`, `callbacks`, `max_concurrency`, `recursion_limit`
+and `configurable`. A valid Python dictionary is not necessarily passed
+through unchanged: LangChain normalizes it before invoking your function.
+
+In your installed version, an unknown non-None top-level key such as
+`additionalMetadata` is moved into `configurable`. Thus a top-level lookup
+returns its `{}` fallback, while this lookup finds the supplied value:
+
+```python
+config.get("configurable", {}).get("additionalMetadata", {})
+```
+
+For descriptive run information, prefer the supported metadata dictionary:
+
+```python
+run_config = {
+    "tags": ["practice"],
+    "metadata": {"note": "Additional information about this run"},
+}
+```
+
+Use `configurable` for custom runtime settings your code actually consumes.
+An unknown top-level key accepted at runtime is still outside RunnableConfig's
+declared fields and may be flagged by a type checker. You verified this
+normalization behavior by inspecting the installed `config.py`.
+
+## Lesson 2 purpose: recover from temporary failures with bounded retries
+
+A call can fail temporarily even when its input is valid: a service might time
+out or be briefly unavailable. Catching an exception lets the application handle
+the failure, but catching it alone does not run the operation again. A retry
+explicitly repeats the operation, with a limit so it eventually stops.
+
+Run the new independent script:
+
+```bash
+python 01-langchain-fundamentals/day-03/02_retries.py
+```
+
+It simulates an operation that raises `TimeoutError` on attempts 1 and 2, then
+returns a string on attempt 3. No actual service is called and no clock-based
+timeout is implemented. The counter is deterministic, reset before each case,
+and intentionally simplified for sequential learning; it is not suitable as
+shared state for concurrent production requests.
+
+### Native Python versus the LangChain wrapper
+
+In native Python you could write a loop and catch only the temporary failure:
+
+```python
+for attempt in range(3):
+    try:
+        result = simulate_request("hello")
+        break  # Stop after success.
+    except TimeoutError:
+        if attempt == 2:
+            raise  # Re-raise on the final allowed attempt.
+```
+
+The LangChain equivalent packages that execution policy as a new Runnable:
+
+```python
+reliable_step = step.with_retry(
+    retry_if_exception_type=(TimeoutError,),
+    stop_after_attempt=3,
+    wait_exponential_jitter=False,
+)
+result = reliable_step.invoke("hello")
+```
+
+- `with_retry()` creates a new wrapper; it does not modify `step` or execute it.
+- `(TimeoutError,)` is a one-item tuple of exception classes to retry. The
+  trailing comma creates the tuple. Other exception types are not retried.
+- `stop_after_attempt=3` means three total attempts, including the first call.
+  It does not mean three retries after the first call.
+- `wait_exponential_jitter=False` removes waits for this local demonstration.
+  In real service calls, waiting with backoff and jitter helps avoid repeatedly
+  hitting a struggling service. This setting is a teaching simplification.
+- On success, the wrapper returns the original component's result (`str` here).
+- When the attempt limit is reached, the final `TimeoutError` is raised to the
+  caller. Our outer `try`/`except` handles it and prints the failure.
+
+Unlike the earlier metadata `attempt` field, this wrapper actually repeats the
+function. The metadata field was only a label, not an execution instruction.
+
+```text
+invoke(input)
+    -> attempt 1 -> TimeoutError -> retry
+    -> attempt 2 -> TimeoutError -> retry
+    -> attempt 3 -> success -> return str
+
+limit of 2 instead:
+    -> attempt 1 -> TimeoutError -> retry
+    -> attempt 2 -> TimeoutError -> raise final error -> caller handles it
+```
+
+| Case | Expected behavior |
+| --- | --- |
+| No retry | One failed attempt, caught by caller |
+| Maximum 3 attempts | Two failures, then returns `HELLO` |
+| Maximum 2 attempts | Two failures, then caller handles the final exception |
+
+Retries are appropriate for failures that might resolve on another attempt.
+Invalid field values and programming errors generally need correction.
+Retry only the failing component when possible: repeating a whole workflow
+can duplicate earlier actions, so consider whether repeating an operation has
+side effects before wrapping it. This example has no external side effects.
+
+### Your retry exercise and questions
+
+Change only Case 3's limit from 2 to 3. Predict the result, then run. Next try
+5: observe whether the wrapper stops immediately after success. Do not change
+the failure rule while comparing the limits.
+
+1. Does `stop_after_attempt=3` mean three calls total or four?
+2. What is the difference between catching an error and retrying the operation?
+3. Would retrying the same negative page count fix a validation error?
+
+Stop here and share your observations before we add fallbacks.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
 - [RunnableLambda](https://reference.langchain.com/python/langchain-core/runnables/base/RunnableLambda)
+
+- [Runnable.with_retry](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_retry)
