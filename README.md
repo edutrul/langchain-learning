@@ -40,7 +40,8 @@ The first call may take longer while Ollama loads the model.
 Day 1 contains the first local model-call exercise.
 [Day 2](01-langchain-fundamentals/day-02/README.md) follows prerequisite order:
 special methods, dataclasses, Pydantic validation, then TypeAdapter.
-Later exercises remain incremental.
+[Day 3](01-langchain-fundamentals/day-03/README.md) starts with RunnableConfig,
+tags and metadata in a local string-processing example. Later exercises remain incremental.
 No concepts or exercises are marked complete before learner confirmation.
 
 ## Dependencies
