@@ -49,6 +49,10 @@ class Book:
         # first == second uses this method to compare their field values.
         # other is the object on the right side of the comparison.
         # Return True/False for another Book, or NotImplemented otherwise.
+        # type(object) returns its class: type(self) is Book in this example.
+        # Read this as: "if these objects belong to different classes..."
+        # We compare their CLASSES here, not whether they are the same instance.
+        # This avoids reading .title or .pages from an unrelated object.
         if type(other) is not type(self):
             # This is a special value, not an exception. Python can try the
             # other object's comparison. If neither handles ==, it falls
