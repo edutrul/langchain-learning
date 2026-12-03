@@ -1,4 +1,7 @@
-# Special methods have double underscores on both sides: "dunder" methods.
+# "Dunder" is short for "double underscore": __.
+# Names such as __init__, __repr__ and __eq__ have double underscores on
+# both sides, so they are called dunder methods (also called magic methods).
+# These are Python-defined hooks you implement to customize object behavior.
 # Python calls them for operations such as initialization, repr() and ==.
 # We write them by hand here to understand what @dataclass generated for us.
 # No Pydantic, dataclass decorator or LLM is involved in this file.

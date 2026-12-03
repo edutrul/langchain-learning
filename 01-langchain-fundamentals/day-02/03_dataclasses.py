@@ -10,6 +10,10 @@ class PlainBook:
         self.pages = pages
 
 
+# A class decorator receives a class, processes it and returns a class.
+# @dataclass is equivalent here to defining Book, then Book = dataclass(Book).
+# Python calls the decorator when defining the class, not for each instance.
+# "Dunder" means "double underscore", as in __init__, __repr__ and __eq__.
 # @dataclass is a decorator: Python calls it when defining the class.
 # It generates __init__, __repr__ and __eq__ with the default settings.
 # This class does not inherit from Pydantic's BaseModel.
@@ -23,6 +27,8 @@ print("=== Case 1: plain class, handwritten initializer ===")
 plain_book = PlainBook(title="Python Basics", pages=120)
 print("Title:", plain_book.title)
 print("Pages:", plain_book.pages)
+print("book:", plain_book)  # No generated __repr__, so this is not readable.
+# above code throws book: <__main__.PlainBook object at 0x102d5f380>.
 
 print("----")
 print("=== Case 2: dataclass, generated initializer and representation ===")

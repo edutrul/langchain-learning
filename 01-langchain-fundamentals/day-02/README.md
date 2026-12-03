@@ -533,6 +533,9 @@ class Book:
 Book = dataclass(Book)
 ```
 
+A class decorator receives a class, processes it and returns a class.
+Decorators can perform different tasks; generating these data-object methods
+is specifically what `dataclass` does.
 The decorator processes the class and returns the decorated class. There is
 no `extends BaseModel` relationship here. With the defaults used in our example,
 `dataclass` adds methods to the original class.
@@ -598,8 +601,13 @@ Run the standalone explanation with handwritten implementations:
 python 01-langchain-fundamentals/day-02/04_special_methods.py
 ```
 
-These are **special methods**, often called **dunder methods** because their
-names start and end with double underscores. Python connects them to familiar
+**Dunder** is short for **double underscore** (`__`). Methods whose names
+start and end with double underscores, such as `__init__`, `__repr__` and
+`__eq__`, are called **dunder methods**, **special methods**, or **magic methods**.
+They are Python-defined hooks that your class can implement to customize
+object behavior. They are not all automatically supplied with your desired
+behavior: in this file we write them ourselves; `@dataclass` generates the
+selected methods according to its settings. Python connects them to familiar
 operations. We implement them explicitly here so you can see what the dataclass
 decorator generated in the previous file.
 
