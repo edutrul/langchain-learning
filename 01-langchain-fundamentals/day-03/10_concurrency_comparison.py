@@ -1,6 +1,7 @@
 """Purpose: limit how many independent async operations run at once.
 
-Compare a sequential await loop, abatch(max_concurrency=1) and abatch with 2.
+After the two warm-ups, compare a sequential loop, abatch with 1 and with 2.
+Case 3 has a maximum of TWO active operations, visible in the peak counter.
 All work is simulated with local asyncio.sleep. No LLM or network is involved.
 Start/finish messages and the peak active count make overlap visible.
 """

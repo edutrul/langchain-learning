@@ -78,9 +78,9 @@ the distinction visible. No LLM, Ollama server or new dependencies are needed.
 
 Day 3 starts at your explicit request. Earlier unconfirmed topics remain
 unconfirmed, including the pending larger Field example from Day 2.
-Day 3 currently contains the Python prerequisite, config, retry, fallback
-and combined retry-then-fallback lessons. Callbacks, timeouts, concurrency and fake-model testing will be
-introduced incrementally.
+Day 3 currently contains the Python prerequisite, config, retry, fallback,
+combined recovery, callbacks, timeouts and concurrency lessons. Fake-model
+testing remains before Day 3 completion.
 
 ## Minimal prerequisite: what is a Runnable?
 
@@ -983,6 +983,38 @@ number, update the printed case label and error description as needed, so the
 text does not misleadingly keep saying "1 second" during other experiments.
 No need to repeat all six runs just to document the results you already supplied.
 
+## Concurrency reading order: your warm-ups first
+
+Your two minimal practice files now come before the larger instrumented
+comparison. Filenames, links and progress references follow this order:
+
+| File | Purpose | Maximum active operations in this standalone example |
+| --- | --- | --- |
+| [08_concurrency_basic.py](08_concurrency_basic.py) | Your first minimal abatch warm-up | No explicit cap, four waits can overlap |
+| [09_concurrency_limit_two.py](09_concurrency_limit_two.py) | Your second warm-up with an explicit cap | **2** |
+| [10_concurrency_comparison.py](10_concurrency_comparison.py) | Sequential, cap 1, then cap 2, with visible active counts | 1, 1, then **2** |
+
+```bash
+python 01-langchain-fundamentals/day-03/08_concurrency_basic.py
+python 01-langchain-fundamentals/day-03/09_concurrency_limit_two.py
+python 01-langchain-fundamentals/day-03/10_concurrency_comparison.py
+```
+
+In the second warm-up, `config={"max_concurrency": 2}` means **at most two
+operations active at a time**. All four inputs A/B/C/D are still processed,
+and their result list remains in input order. Two is not an inherent limit
+of abatch; it is the limit you selected for that call.
+
+With each operation sleeping for 5 seconds, no explicit cap lets these four
+waits overlap in roughly 5 seconds. The cap of two takes roughly 10 seconds.
+These are approximations, not benchmarks. Equal durations may look like two
+pairs, but this is a rolling slot limit: as soon as one operation completes,
+another can start without waiting for its neighbor to finish.
+
+The earlier names were `09_concurrency_basic.py`, `10_concurrency_basic_2.py`
+and `08_concurrency.py`, respectively. Contents and teaching purpose are
+preserved, with extra comments and labels explaining the selected maximum.
+
 ## Lesson 8 purpose: bound concurrent execution with abatch
 
 Your asyncio.gather practice overlapped independent waits. With many inputs,
@@ -991,7 +1023,7 @@ starting everything at once may overwhelm local resources or a service.
 active operations while still processing all inputs.
 
 ```bash
-python 01-langchain-fundamentals/day-03/08_concurrency.py
+python 01-langchain-fundamentals/day-03/10_concurrency_comparison.py
 ```
 
 This independent example uses no LLM, cloud service or new packages. Each
