@@ -453,6 +453,143 @@ error. Keep the original `01_pydantic.py` for comparison.
 2. Which object performs validation in this version?
 3. Why does constructing the standard dataclass directly bypass the rules?
 
+## Python prerequisite: what is a dataclass?
+
+A dataclass is a Python class intended to hold data, with common methods
+generated for you. It comes from the standard library, independently of
+Pydantic or LangChain. A normal data class often needs repetitive initialization,
+readable display and value-comparison code. `@dataclass` supplies those methods
+from the declared fields.
+
+Run the independent example you requested:
+
+```bash
+python 01-langchain-fundamentals/day-02/03_dataclasses.py
+```
+
+You can study this before `02_type_adapter.py`: it explains the plain Python
+object that the adapter validates. These are learner-requested prerequisites,
+not a new LangChain topic.
+
+### Plain class versus dataclass
+
+Without the decorator, you can write initialization yourself:
+
+```python
+class PlainBook:
+    def __init__(self, title: str, pages: int):
+        self.title = title
+        self.pages = pages
+```
+
+`__init__` initializes the instance, similar in purpose to PHP's `__construct`.
+`self` is the explicit current-instance parameter, comparable to `$this`.
+With a dataclass, the field declarations supply that information:
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Book:
+    title: str
+    pages: int
+
+book = Book(title="Python Basics", pages=120)
+```
+
+Under the default settings, the decorator generates these methods when the
+class is defined, unless a relevant method is already supplied:
+
+| Method | Purpose | Example |
+| --- | --- | --- |
+| `__init__` | Assign constructor arguments to instance fields | `Book(title="Python Basics", pages=120)` |
+| `__repr__` | Produce a readable developer representation | `Book(title='Python Basics', pages=120)` |
+| `__eq__` | Compare field values between instances of the same class | `book == other_book` |
+
+`==` compares values here, while `is` checks whether two references point to
+the exact same object. Two separately constructed Books can be equal while
+being different objects. `asdict(book)` is a separate standard-library helper
+that converts a dataclass instance to a dictionary; it is not a Book method.
+
+```text
+Book class with annotated fields
+    -> dataclass decorator runs at class definition
+    -> methods are generated on the class
+    -> Book(...) initializes an instance using generated __init__
+```
+
+### Is @dataclass a PHP annotation or attribute?
+
+It looks similar because it appears above a class, but **it is a Python class
+decorator**, not a PHP-style attribute or a docblock annotation. A decorator
+is a callable Python invokes with the class. For this simple example,
+`@dataclass` has the same effect as writing:
+
+```python
+class Book:
+    title: str
+    pages: int
+
+Book = dataclass(Book)
+```
+
+The decorator processes the class and returns the decorated class. There is
+no `extends BaseModel` relationship here. With the defaults used in our example,
+`dataclass` adds methods to the original class.
+
+PHP attributes (`#[...]`) attach structured metadata that application/framework
+code can inspect through reflection. They do not automatically run a decorator
+that generates these data-class methods. Likewise, `title: str` is a Python
+**type annotation**, distinct from the `@dataclass` decorator above the class.
+
+A PHP class using constructor property promotion offers a familiar way to
+reduce data-object initialization code:
+
+```php
+class Book {
+    public function __construct(
+        public string $title,
+        public int $pages,
+    ) {}
+}
+```
+
+This comparison covers initialization only. PHP typed properties enforce types
+at runtime under PHP's rules; ordinary Python dataclass hints do not. This PHP
+class also does not automatically generate the same representation or equality
+methods as a Python dataclass.
+
+### Where does validation fit?
+
+A standard `@dataclass` does not check field types or require a positive page
+count at runtime. `Book(title="Python Basics", pages=0)` succeeds. To apply our
+Pydantic rules, `02_type_adapter.py` adds `Annotated` constraint metadata and
+validates incoming data through a `TypeAdapter`.
+
+| Component | Responsibility |
+| --- | --- |
+| Standard `@dataclass` | Generate useful data-object methods |
+| `Field(ge=1)` metadata | Describe the minimum-value rule for Pydantic |
+| `TypeAdapter` | Read supported type/constraint declarations and validate incoming data |
+
+Pydantic also has its own dataclass decorator with validation behavior. Our
+examples explicitly import **the standard-library** `dataclasses.dataclass`.
+Do not assume all similarly named decorators have the same behavior.
+
+### Your dataclass exercise and questions
+
+Add a required `author: str` field to the dataclass in `03_dataclasses.py`.
+Supply that argument in every `Book(...)` call. Run it and observe the generated
+representation and dictionary output. Leave `PlainBook` as the original comparison.
+
+1. Which method lets you create `Book(title=..., pages=..., author=...)`?
+2. Why can two Book instances satisfy `==` but not `is`?
+3. Does `@dataclass` alone reject a page count of zero?
+
+After your feedback, we will build the requested larger `Field` example,
+with a list of the constraints used and clearly separated accepted/rejected
+cases. It has not been implemented yet so we can focus on dataclasses first.
+
 ## Official references
 
 - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
@@ -464,3 +601,6 @@ error. Keep the original `01_pydantic.py` for comparison.
 - [Pydantic TypeAdapter](https://docs.pydantic.dev/latest/concepts/type_adapter/)
 - [Pydantic performance: reuse adapters](https://docs.pydantic.dev/latest/concepts/performance/)
 - [LangChain structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
+
+- [Python dataclasses](https://docs.python.org/3.14/library/dataclasses.html)
+- [PHP attributes](https://www.php.net/manual/en/language.attributes.overview.php)
