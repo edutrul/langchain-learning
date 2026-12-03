@@ -741,6 +741,123 @@ inputs for learning; decide deliberately what data a real logging handler
 should record. Cloud tracing remains disabled. Stop here for feedback before
 we implement actual timeouts.
 
+## Lesson 7 purpose: enforce a real waiting limit
+
+The earlier scripts raised TimeoutError deliberately. Here a timer expires
+while an operation is actually waiting, causing cancellation and a TimeoutError.
+We compare native Python with LangChain's asynchronous execution interface.
+
+```bash
+python 01-langchain-fundamentals/day-03/07_timeouts.py
+```
+
+### The problem and the two durations
+
+An operation could wait much longer than the application can afford. The
+operation's duration and the caller's permitted waiting time are separate:
+
+| Setting | Meaning | Case 3 value |
+| --- | --- | --- |
+| `delay_seconds` | Simulated work/wait duration | 1 second |
+| `timeout` | Deadline for completing the awaited operation | 0.05 seconds |
+
+`asyncio.sleep()` simulates waiting without a network call. It suspends the
+coroutine, allowing the event loop to process timers. Python's standard-library
+`asyncio.wait_for()` enforces the limit. No new dependencies are needed.
+
+### Minimal async vocabulary
+
+- `async def` declares a coroutine function. Calling it creates a coroutine
+  object, not its final result, and does not by itself execute its body.
+- `await` waits for an awaitable to complete and produces its result, while
+  allowing the event loop to run other ready work when the operation suspends.
+- `asyncio.sleep(seconds)` is a cooperative asynchronous wait. Do not replace
+  it with blocking `time.sleep()` inside this async function: that would block
+  the event loop, preventing prompt deadline processing.
+- `asyncio.run(main())` runs the top-level coroutine inside an event loop.
+- `if __name__ == "__main__"` runs that entry point when executing the file
+  directly, rather than when another module imports it.
+
+This script runs the cases sequentially. Async syntax alone does not make
+all your operations run in parallel. Concurrency is a separate upcoming lesson.
+
+### Native Python and LangChain
+
+```python
+# Native Python:
+result = await asyncio.wait_for(simulated_request(0.05), timeout=1.0)
+
+# LangChain wraps the same async function:
+step = RunnableLambda(simulated_request)
+result = await asyncio.wait_for(step.ainvoke(0.05), timeout=1.0)
+```
+
+`RunnableLambda` recognizes the async function. `ainvoke()` is its asynchronous
+execution interface: await it to obtain the result. Our function returns a
+string on success, so the awaited result is `str`, not an AIMessage.
+`wait_for()` is the Python timeout policy around the awaited operation; this
+is not a new universal `timeout` key in RunnableConfig.
+
+| Expression | Returns before awaiting | Result after successful await |
+| --- | --- | --- |
+| `simulated_request(0.05)` | Coroutine object | `str` |
+| `step.ainvoke(0.05)` | Coroutine object | `str` |
+| `asyncio.wait_for(..., timeout=1.0)` | Coroutine object | Awaited operation's result, or raises on failure |
+
+### What happens when time runs out?
+
+```text
+Caller awaits wait_for(step.ainvoke(...), timeout=...)
+    -> operation starts
+    -> operation suspends at await asyncio.sleep(...)
+    -> deadline expires
+    -> wait_for requests cancellation of the task
+    -> operation receives asyncio.CancelledError
+    -> operation logs cancellation and re-raises it
+    -> wait_for raises TimeoutError to caller
+    -> caller's except block handles the timeout
+```
+
+The cancellation exception inside the task and the timeout exception seen by
+the caller are different. Bare `raise` re-raises the current exception instead
+of replacing or swallowing it. Do not suppress CancelledError casually: async
+timeout mechanisms rely on cancellation propagating correctly.
+
+Cancellation is cooperative. `wait_for()` waits for cancellation to complete,
+so cleanup can extend elapsed time beyond the configured deadline. It cannot
+guarantee that arbitrary blocking work, a thread, or a remote server stops.
+For actual model/service calls, use appropriate client-side request timeouts
+as well and understand the provider's cancellation behavior. This exercise
+establishes the mechanism without claiming to cancel remote inference.
+
+### Cases and expected behavior
+
+1. Native Python: 0.05 seconds of simulated work with a 1-second deadline.
+   Completes and returns `DONE`.
+2. LangChain `ainvoke`: same durations and successful string result.
+3. LangChain `ainvoke`: 1 second of requested waiting with a 0.05-second deadline.
+   Prints cancellation and a handled timeout, with no `Operation completed`
+   or result line for that case.
+
+These wide timing differences make the intended distinction clear, but timings
+remain dependent on scheduling. This is not a timing benchmark.
+
+### Your timeout exercise and questions
+
+Change only Case 3's deadline from 0.05 to 2.0 seconds. Predict the logs, run,
+and compare. Restore the original deadline, then shorten Case 3's operation
+delay from 1.0 to 0.01 seconds. Explain which duration controls each outcome.
+
+1. Which raises the caller's TimeoutError: our function or asyncio.wait_for?
+2. Why can the deadline timer run while asyncio.sleep is waiting?
+3. Does cancelling an async wait guarantee that a remote service stops work?
+
+This lesson keeps timeout handling separate from recovery. Later, an async
+operation enforcing its own deadline can be wrapped with retries or fallbacks,
+using `ainvoke()` and an appropriate timeout exception policy. A deadline
+around the entire workflow instead limits that entire workflow, not each attempt.
+Stop here for feedback before adding that composition or concurrency.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
@@ -751,3 +868,5 @@ we implement actual timeouts.
 - [Runnable.with_fallbacks](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_fallbacks)
 
 - [BaseCallbackHandler](https://reference.langchain.com/python/langchain-core/callbacks/base/BaseCallbackHandler)
+
+- [Python asyncio.wait_for and cancellation](https://docs.python.org/3.14/library/asyncio-task.html#asyncio.wait_for)
