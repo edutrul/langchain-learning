@@ -905,6 +905,36 @@ C does not print its completion line for those durations. This timeout limits
 a cooperative async wait, not arbitrary blocking work or a remote service.
 Try increasing C's deadline to 6 seconds and predict how its output changes.
 
+## Your timeout experiment: limits from 1 through 6 seconds
+
+You ran the practice example while keeping `helloAsync("C", 5)` unchanged
+and varying the timeout. These are your reported observations:
+
+| Timeout in seconds | Observed outcome |
+| --- | --- |
+| 1, 2, 3, 4 | TimeoutError, C cancelled before completion |
+| 5 | Also timed out in your run |
+| 6 | C completed normally and printed `Finished C` |
+
+The first four limits are shorter than the requested five-second sleep.
+Five is a boundary case: `asyncio.sleep(5)` does not promise completion of
+its surrounding coroutine within precisely five seconds of the caller starting
+the timeout. The task must start, suspend, be scheduled again and finish.
+A deadline equal to the requested sleep leaves no margin for that work or
+scheduling. Your observed timeout at 5 is therefore unsurprising, but should
+not be treated as a universal timing guarantee across executions or machines.
+
+Six seconds provided enough margin in your experiment. The operation completed,
+so the `except TimeoutError` block did not run. The timeout is an upper waiting
+limit, not a forced delay: a five-second operation with a six-second deadline
+does not deliberately wait for the full six seconds.
+
+The source retains `timeout=1` as its original reproducible teaching setting
+and now records your experiments in comments beside it. When changing that
+number, update the printed case label and error description as needed, so the
+text does not misleadingly keep saying "1 second" during other experiments.
+No need to repeat all six runs just to document the results you already supplied.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)

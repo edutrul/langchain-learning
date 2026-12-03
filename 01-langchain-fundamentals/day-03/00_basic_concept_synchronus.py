@@ -56,6 +56,14 @@ async def main_concurrent():
 async def main_timeout():
     """Allow 1 second for C, which requests a 5-second wait."""
     print("=== Timeout: C is cancelled before finishing ===")
+    # Your observed experiment, keeping C's requested wait at 5 seconds:
+    # timeout=1, 2, 3 or 4 -> timed out before C finished.
+    # timeout=5 -> also timed out in your run (deadline boundary).
+    # timeout=6 -> C completed normally and printed "Finished C".
+    # A 5-second sleep resumes only when scheduled after its wait. Setting
+    # the deadline to exactly 5 leaves no margin for starting/resuming C.
+    # Do not rely on an exact-boundary result across machines or executions.
+    # If you change the timeout below, update the label/error text too.
     try:
         await asyncio.wait_for(helloAsync("C", 5), timeout=1)
     except TimeoutError:
