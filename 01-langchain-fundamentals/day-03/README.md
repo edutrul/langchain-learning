@@ -983,6 +983,122 @@ number, update the printed case label and error description as needed, so the
 text does not misleadingly keep saying "1 second" during other experiments.
 No need to repeat all six runs just to document the results you already supplied.
 
+## Lesson 8 purpose: bound concurrent execution with abatch
+
+Your asyncio.gather practice overlapped independent waits. With many inputs,
+starting everything at once may overwhelm local resources or a service.
+`max_concurrency` lets the Runnable's batch execution limit the number of
+active operations while still processing all inputs.
+
+```bash
+python 01-langchain-fundamentals/day-03/08_concurrency.py
+```
+
+This independent example uses no LLM, cloud service or new packages. Each
+input has a known local sleep duration: A waits 0.4 seconds, B/C/D each wait
+0.1 seconds. Separate start/finish messages show the overlap.
+
+### From one input to a list
+
+```python
+result = await step.ainvoke("A")  # One input -> one str.
+results = await step.abatch(
+    ["A", "B", "C", "D"],
+    config={"max_concurrency": 2},
+)  # List of inputs -> list of str results.
+```
+
+`abatch()` is asynchronous batch execution of the same Runnable for several
+inputs. It is not necessarily a provider's native batch endpoint. For our
+RunnableLambda, the default implementation schedules asynchronous invocations
+and gates active work according to `max_concurrency`.
+
+The installed implementation uses a semaphore through a concurrency helper:
+it permits up to the chosen number of operations into the running section.
+When one completes, its slot becomes available for another waiting operation.
+We do not need to implement that semaphore ourselves for this LangChain example.
+
+| Case | Execution | Observed peak active operations |
+| --- | --- | --- |
+| 1 | Loop awaiting each ainvoke before starting the next | 1 |
+| 2 | abatch with max_concurrency=1 | 1 |
+| 3 | abatch with max_concurrency=2 | 2 |
+
+Both first cases process A, then B, then C, then D without overlap. The third
+can process other short waits while A is still waiting. A simplified timeline:
+
+```text
+Time       0.0        0.1        0.2        0.3        0.4 seconds
+Slot 1     A------------------------------------------done
+Slot 2     B----------done
+                      C----------done
+                                 D----------done
+```
+
+These are approximate illustrative timings, not measured performance promises.
+The example displays operation counts rather than claiming exact elapsed time.
+If several tasks become ready together, start/finish log ordering may vary.
+Concurrent async waiting does not mean CPU computation runs on multiple cores,
+and a real model server may serialize work even if the client makes concurrent
+calls.
+
+### Input order versus completion order
+
+With the original delays, A can finish after B/C/D. Nevertheless, `abatch()`
+returns outputs aligned with the original input list:
+
+```python
+["Result A", "Result B", "Result C", "Result D"]
+```
+
+Do not infer completion order from the returned list. Streaming results as
+each operation completes is a different interface, not used in this lesson.
+
+### Understanding the instrumentation
+
+`active_requests` counts operations that started but have not finished.
+`peak_active_requests` records the largest active count seen in a case.
+`global` allows the functions to update those module-level variables.
+`max(old_peak, active_requests)` keeps the larger number.
+
+The `finally` block decrements the active count even if the awaited sleep is
+cancelled or fails. The code resets both counters only after the previous
+case has completed, so cases do not contaminate one another. The globals are
+a teaching simplification for a single event loop, not thread-safe production
+metrics. A FINISH log in finally means an operation left the active section;
+in other scenarios it would not necessarily mean successful completion.
+
+`run_case(..., limit=None)` selects our handwritten sequential branch. That
+meaning of None belongs to our helper, not to the LangChain concurrency setting.
+`int | None` annotates the two kinds of value our helper accepts.
+
+### What the limit does and does not mean
+
+A limit of 2 still processes all four inputs. It is neither "run only two
+inputs" nor "two requests per second." It bounds active invocations for this
+batch. It is not a universal process-wide limit across separate batches or
+clients, and it is not a deadline or retry setting. Choose a positive integer
+that fits the resource and the service you are using.
+
+The example uses success-only operations. By default, errors can propagate
+from abatch; do not assume one failed operation automatically cancels every
+other operation. Collecting individual exception results with return_exceptions
+is a separate option we will explore if needed.
+
+### Your concurrency exercise and questions
+
+Change Case 3's limit from 2 to 3, then 4. Predict and observe the peak active
+count. Keep the input list unchanged so you compare only the concurrency limit.
+Then restore the limit and make all delays equal to 0.1: does the result list
+still line up with the input list even if completion order varies?
+
+1. Does max_concurrency=2 process only two inputs, or all inputs with a limit?
+2. Which return order does abatch preserve: input order or completion order?
+3. How does this differ from the explicit sequential await loop?
+
+Stop here for feedback. Testing with fake models remains before Day 3 is
+complete; this file does not mark concurrency as understood until you confirm.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
@@ -995,3 +1111,5 @@ No need to repeat all six runs just to document the results you already supplied
 - [BaseCallbackHandler](https://reference.langchain.com/python/langchain-core/callbacks/base/BaseCallbackHandler)
 
 - [Python asyncio.wait_for and cancellation](https://docs.python.org/3.14/library/asyncio-task.html#asyncio.wait_for)
+
+- [Runnable.abatch](https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/abatch)
