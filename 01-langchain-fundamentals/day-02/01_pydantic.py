@@ -13,7 +13,13 @@ class Book(BaseModel):
     pages: int = Field(ge=1)
 
 
-# A regular Python dictionary does not enforce field types or allowed values.
+# This is a Python dict, not JSON text. A dict enforces none of our Book rules.
+# In a plain LLM call, response is an AIMessage and response.content can be
+# JSON text (str), if requested. json.loads(response.content) can parse that
+# text into a dict, then Book.model_validate(the_dict) checks our field rules.
+# Alternative: Book.model_validate_json(json_text) parses and validates directly.
+# Pydantic is useful when code needs structured fields, not just displayed text.
+# It validates our declared rules, not factual truth. See README.md diagrams.
 book_data = {"title": "Python Basics", "pages": 120}
 
 # Input: dict. Output: Book, if all required fields satisfy the rules.
