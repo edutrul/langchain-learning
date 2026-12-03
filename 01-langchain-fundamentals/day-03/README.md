@@ -858,6 +858,53 @@ using `ainvoke()` and an appropriate timeout exception policy. A deadline
 around the entire workflow instead limits that entire workflow, not each attempt.
 Stop here for feedback before adding that composition or concurrency.
 
+## Extra Python practice: sequential, concurrent and timed awaits
+
+Your own [00_basic_concept_synchronus.py](00_basic_concept_synchronus.py) now
+contains separate functions so you can compare the behavior:
+
+```bash
+python 01-langchain-fundamentals/day-03/00_basic_concept_synchronus.py
+```
+
+| Function | What it demonstrates | Approximate duration |
+| --- | --- | --- |
+| `hello()` | Original optional blocking time.sleep example, not run by main | 5 seconds if called |
+| `main_sequential()` | Await A fully, then start B | 5 + 2 = 7 seconds |
+| `main_concurrent()` | gather schedules both, and waits for both | max(5, 2) = 5 seconds |
+| `main_timeout()` | Cancel a 5-second operation with a 1-second deadline | About 1 second plus cancellation processing |
+
+Running the three async cases takes roughly 13 seconds. Exact scheduling can
+vary. `async def` alone does not make consecutive awaits concurrent:
+
+```python
+await helloAsync("A", 5)
+await helloAsync("B", 2)
+```
+
+The second line is not reached until the first await finishes. To overlap
+these cooperative waits, the comparison uses:
+
+```python
+await asyncio.gather(helloAsync("A", 5), helloAsync("B", 2))
+```
+
+A runs and suspends while sleeping; B can then run and suspend too. The event
+loop resumes each when its wait completes. This is concurrency during waiting,
+not parallel CPU computation. The original output comment matched gather's
+behavior, not consecutive awaits; the source now shows the correct output for
+each case separately.
+
+The trailing comma in `await helloAsync("A", 5),` does not launch another task.
+It creates an unused one-item tuple containing the awaited result (None here).
+It is removed for clarity. In gather, commas separate coroutine arguments.
+
+The timeout case uses `await asyncio.wait_for(helloAsync("C", 5), timeout=1)`.
+C receives CancelledError and re-raises it; the caller handles TimeoutError.
+C does not print its completion line for those durations. This timeout limits
+a cooperative async wait, not arbitrary blocking work or a remote service.
+Try increasing C's deadline to 6 seconds and predict how its output changes.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
