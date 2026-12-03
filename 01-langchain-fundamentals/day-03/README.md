@@ -1,5 +1,70 @@
 # Day 3 — Reliability and execution
 
+## Python prerequisite: passing a function without calling it
+
+Start with [00_function_as_argument.py](00_function_as_argument.py) before
+returning to the RunnableConfig and retry exercises:
+
+```bash
+python 01-langchain-fundamentals/day-03/00_function_as_argument.py
+```
+
+The problem: we want another object to run our function later. Passing the
+function's result would be too early. Python treats a function as an object,
+so a variable or argument can refer to the function itself.
+
+```python
+saved_function = clean_title      # Function object, no execution.
+result = saved_function("hello")  # Execute it, result is str.
+```
+
+Our small `PythonStep` class stores the function in `self.function` during
+initialization. Its `invoke()` method later calls `self.function(text)` and
+returns the result. The name `invoke` is an ordinary method name here, not a
+special Python keyword. We chose it to mirror the LangChain example.
+
+```text
+PythonStep(clean_title)
+    -> __init__ receives the function
+    -> stores self.function = clean_title
+    -> no clean_title execution yet
+
+step.invoke("hello")
+    -> calls self.function("hello")
+    -> clean_title returns "HELLO"
+    -> invoke returns that same string
+```
+
+| Expression | Meaning |
+| --- | --- |
+| `clean_title` | The function object |
+| `clean_title("hello")` | Execute the function and get its result |
+| `PythonStep(clean_title)` | Store a function inside our teaching wrapper |
+| `step.invoke("hello")` | Execute that stored function through the wrapper |
+| `RunnableLambda(clean_title_with_config)` | Same function-passing pattern in LangChain |
+
+Do not substitute `PythonStep(clean_title("hello"))`: that calls the function
+immediately and passes a string into the wrapper. Calling that string later
+fails because strings are not callable. Simply writing `clean_title()` also
+fails here because the required `text` argument is missing.
+
+`PythonStep` is only a small analogy, not a reimplementation of LangChain.
+It provides no configuration injection, retries or framework behavior. Its
+`function` parameter expects a callable; in this example it accepts a string
+and returns a string. `Callable` means something that can be called with `()`.
+
+### Your independent Python exercise
+
+Define `add_exclamation(text)` to return the supplied text followed by `!`.
+Create another `PythonStep` with that function, invoke it with `"hello"`, and
+print the result. Keep the current clean_title examples for comparison.
+
+1. Why do we pass `clean_title` instead of `clean_title("hello")`?
+2. Does storing a function execute its body?
+3. What does the wrapper's `invoke()` return?
+
+Pause for feedback here before returning to retries.
+
 ## Lesson 1 purpose: separate task input from execution settings
 
 The problem: your application may process the same input several times.
