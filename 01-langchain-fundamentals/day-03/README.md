@@ -556,6 +556,74 @@ and change Case 1's failure count to 0: does the backup run at all?
 
 Pause here for feedback before adding another reliability concept.
 
+## Lesson 5 purpose: try two backups in order
+
+The single-backup example remains in `04_retry_then_fallback.py`. This new,
+independent example adds a second alternative so you can see the ordering and
+early-stop behavior without changing the earlier lesson:
+
+```bash
+python 01-langchain-fundamentals/day-03/05_two_backups.py
+```
+
+```python
+resilient_step = retrying_primary.with_fallbacks(
+    [backup_one, backup_two],
+    exceptions_to_handle=(TimeoutError,),
+)
+```
+
+The fallback argument is an ordered Python list. The wrapper tries the primary
+with its retry policy first, then backups from left to right for handled failures.
+Each successful result stops execution immediately. It does not call all
+backups and compare their answers, nor does it run them in parallel.
+
+```text
+Case 1:
+primary attempt 1 -> TimeoutError
+primary attempt 2 -> TimeoutError
+primary attempt 3 -> TimeoutError
+    -> backup 1 -> TimeoutError
+        -> backup 2 -> success -> return its str
+
+Case 2:
+primary attempt 1 -> TimeoutError
+primary attempt 2 -> TimeoutError
+primary attempt 3 -> TimeoutError
+    -> backup 1 -> success -> return its str
+        backup 2 is never called
+```
+
+`first_backup_available` is a Python boolean controlling our local simulation.
+`False` makes backup 1 raise a TimeoutError; `True` lets it return a string.
+It is not a LangChain setting or a real network availability check.
+`primary_attempts` counts actual primary calls and resets before each case.
+These globals are teaching simplifications for a sequential script.
+
+The original input `"hello"` reaches each operation. No backup receives another
+operation's partial output. Neither backup has a retry wrapper, so each can
+run at most once per invocation. Here only TimeoutError is handled; an unrelated
+exception propagates instead of moving to the next backup. If all alternatives
+fail with handled exceptions, the wrapper ultimately raises the first handled
+error rather than manufacturing a successful answer.
+
+| Case | Primary calls | Backup 1 calls | Backup 2 calls | Returned result |
+| --- | --- | --- | --- | --- |
+| Backup 1 unavailable | 3 | 1 | 1 | `Backup 2: HELLO` |
+| Backup 1 available | 3 | 1 | 0 | `Backup 1: HELLO` |
+
+### Your two-backup exercise
+
+Swap the list to `[backup_two, backup_one]`. Predict which operation produces
+the result in both cases, then run. Restore the order afterward.
+
+1. Why is backup 2 skipped when backup 1 succeeds?
+2. Does a backup get three attempts in this configuration?
+3. Would a ValueError from backup 1 trigger backup 2 under this policy?
+
+Stop here for feedback before moving to callbacks. The source contains expected
+output comments for the original list order and simulation settings.
+
 ## Official references
 
 - [RunnableConfig](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig)
