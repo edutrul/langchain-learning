@@ -85,7 +85,7 @@ print("first == different:", first == different)  # False: pages differ.
 print("first is second:", first is second)        # False: separate objects.
 print("first == a string:", first == "Python Basics")  # False, no crash.
 
-# @dataclass in 03_dataclasses.py generates comparable methods for you.
+# @dataclass in 02_dataclasses.py generates comparable methods for you.
 # It does not add the diagnostic print inside __init__ used in this lesson.
 # Your exercise: change different.pages to 120. Predict which result changes.
 # Question: does == call __eq__, or does it check object identity like is?

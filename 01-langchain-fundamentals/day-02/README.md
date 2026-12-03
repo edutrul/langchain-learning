@@ -1,17 +1,264 @@
-# Day 2 — Structured data, starting with Pydantic
+# Day 2 — Python foundations and structured data
 
-## Current lesson: validate data before using it
+## Learning order
 
-Day 1 returned free-form answer text. Applications often need fields they can
-use programmatically: for example, a book title and a positive page count.
-A plain string provides no such field contract. Even a Python dictionary can
-contain missing fields, wrong types or impossible values.
+The files and explanations now follow prerequisite order. Existing files were
+renamed, not duplicated; their examples remain available.
 
-We first learn validation with a small fixed dictionary. This script calls no
-LLM. Later, the same idea will define the output we request from a chat model.
-The first Day 2 exercise and a learner-requested TypeAdapter comparison are
-implemented; remaining roadmap topics will be introduced after feedback. Day 1 topics not yet confirmed remain
-unassessed even though you requested starting Day 2.
+| Order | File | Focus |
+| --- | --- | --- |
+| 1 | [01_special_methods.py](01_special_methods.py) | Handwritten initialization, representation and equality |
+| 2 | [02_dataclasses.py](02_dataclasses.py) | Generate those methods with a decorator |
+| 3 | [03_pydantic.py](03_pydantic.py) | Validate fields and constraints with BaseModel |
+| 4 | [04_type_adapter.py](04_type_adapter.py) | Validate a standard dataclass using composition |
+
+These scripts are independent. Run each from the repository root using
+`.venv/bin/python 01-langchain-fundamentals/day-02/<filename>`.
+No Ollama server or cloud API is needed. Follow one concept at a time and use
+the exercises below to check your understanding. Renaming files does not mark
+any lesson complete. The larger Field example remains pending your feedback.
+
+## Python prerequisite: __init__, __repr__ and __eq__
+
+Run the standalone explanation with handwritten implementations:
+
+```bash
+python 01-langchain-fundamentals/day-02/01_special_methods.py
+```
+
+**Dunder** is short for **double underscore** (`__`). Methods whose names
+start and end with double underscores, such as `__init__`, `__repr__` and
+`__eq__`, are called **dunder methods**, **special methods**, or **magic methods**.
+They are Python-defined hooks that your class can implement to customize
+object behavior. They are not all automatically supplied with your desired
+behavior: in this file we write them ourselves; `@dataclass` generates the
+selected methods according to its settings. Python connects them to familiar
+operations. We implement them explicitly here so you can understand what the dataclass
+decorator will generate in the next file.
+
+| Operation | Method | Input | Return |
+| --- | --- | --- | --- |
+| `Book(title="Python Basics", pages=120)` | `__init__` initializes the newly created instance | Current instance (`self`), title, pages | `None` |
+| `repr(book)` | `__repr__` describes the instance | Current instance (`self`) | `str` |
+| `first == second` | `__eq__` compares field values in our implementation | Current instance and other object | `bool` or `NotImplemented` |
+
+`__init__` is similar in purpose to PHP's `__construct`. Technically,
+`__new__` creates the Python instance before `__init__` initializes it; you do
+not need to implement `__new__` for this example. `self` means the current
+instance, comparable to PHP's `$this`.
+
+`__repr__` returns a readable developer representation. It does not print by
+itself. The `!r` in an f-string uses a value's representation, so a string title
+gets quotes. `print(book)` normally uses `str(book)`; because this class has no
+custom `__str__`, Python uses its `__repr__` as the fallback.
+
+`__eq__` defines how this class compares values using `==`. The example checks
+that both objects have the same class and then compares title and pages.
+`is` checks object identity instead and does not use `__eq__`.
+
+For an unsupported comparison type, `__eq__` returns the special singleton
+`NotImplemented`. Python can try the other object's equality implementation;
+if neither supports equality, it falls back to identity. This is different
+from raising the exception `NotImplementedError`.
+
+```text
+Book(...)       -> __init__ assigns fields
+repr(book)      -> __repr__ returns a descriptive string
+first == second -> __eq__ compares fields in our implementation
+first is second -> identity check, independent of __eq__
+```
+
+The handwritten class does not validate page counts or runtime types. Neither
+these methods nor the ordinary dataclass decorator automatically provides
+Pydantic validation. Adding print statements inside `__init__` is just a
+teaching aid to show when initialization happens.
+
+Your task: in the new file, change `different.pages` from 121 to 120 and predict
+which equality result changes. Why does `first is second` remain false?
+
+### Docstrings, f-strings and !r
+
+Documenting a method's purpose and return value is good practice when it helps
+the reader understand its contract. In Python, the conventional method
+documentation is a **docstring**: a triple-quoted string that is the first
+statement inside the method. Comments above a method are useful for extra
+context, but are not its docstring. IDE help and `help(Book.__repr__)` can show
+the docstring. The source file now includes both contextual comments and
+method docstrings.
+
+```python
+def __repr__(self) -> str:
+    """Return a developer-friendly description of this Book."""
+    return f"Book(title={self.title!r}, pages={self.pages!r})"
+```
+
+- `f` before the quotes creates a **formatted string literal** (f-string).
+  Python evaluates expressions inside `{...}` and inserts formatted values.
+- `self.title` reads the title from the instance being described.
+- `!r` means apply `repr()` to that value before formatting. String
+  representations show quotes and escaped characters, useful when debugging.
+- `-> str` is the return type annotation. It does not convert the result.
+- The result is an ordinary Python string describing a Book, not a new Book.
+
+For `title = "Python Basics"`:
+
+```python
+f"Title: {title}"    # Title: Python Basics
+f"Title: {title!r}"  # Title: 'Python Basics'
+```
+
+`__repr__` provides a developer representation; `__str__` provides the readable
+string conversion closer to PHP's `__toString`. Our class has no `__str__`,
+so its string conversion falls back to `__repr__`. That explains why
+`print(book)` displays the representation in this example.
+
+For `first == second` in our same-class example, `self` refers to `first`,
+and `other` refers to `second`. They need not be the same instance: our method
+compares their field values. `first is second` checks identity instead.
+PHP also supports object comparison: `==` compares class and property values,
+while `===` requires the same instance. Python's `__eq__` lets the class define
+its own equality behavior; the operators are not otherwise interchangeable
+across the two languages.
+
+## Python prerequisite: what is a dataclass?
+
+A dataclass is a Python class intended to hold data, with common methods
+generated for you. It comes from the standard library, independently of
+Pydantic or LangChain. A normal data class often needs repetitive initialization,
+readable display and value-comparison code. `@dataclass` supplies those methods
+from the declared fields.
+
+Run the independent example you requested:
+
+```bash
+python 01-langchain-fundamentals/day-02/02_dataclasses.py
+```
+
+You can study this before `04_type_adapter.py`: it explains the plain Python
+object that the adapter validates. These are learner-requested prerequisites,
+not a new LangChain topic.
+
+### Plain class versus dataclass
+
+Without the decorator, you can write initialization yourself:
+
+```python
+class PlainBook:
+    def __init__(self, title: str, pages: int):
+        self.title = title
+        self.pages = pages
+```
+
+`__init__` initializes the instance, similar in purpose to PHP's `__construct`.
+`self` is the explicit current-instance parameter, comparable to `$this`.
+With a dataclass, the field declarations supply that information:
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Book:
+    title: str
+    pages: int
+
+book = Book(title="Python Basics", pages=120)
+```
+
+Under the default settings, the decorator generates these methods when the
+class is defined, unless a relevant method is already supplied:
+
+| Method | Purpose | Example |
+| --- | --- | --- |
+| `__init__` | Assign constructor arguments to instance fields | `Book(title="Python Basics", pages=120)` |
+| `__repr__` | Produce a readable developer representation | `Book(title='Python Basics', pages=120)` |
+| `__eq__` | Compare field values between instances of the same class | `book == other_book` |
+
+`==` compares values here, while `is` checks whether two references point to
+the exact same object. Two separately constructed Books can be equal while
+being different objects. `asdict(book)` is a separate standard-library helper
+that converts a dataclass instance to a dictionary; it is not a Book method.
+
+```text
+Book class with annotated fields
+    -> dataclass decorator runs at class definition
+    -> methods are generated on the class
+    -> Book(...) initializes an instance using generated __init__
+```
+
+### Is @dataclass a PHP annotation or attribute?
+
+It looks similar because it appears above a class, but **it is a Python class
+decorator**, not a PHP-style attribute or a docblock annotation. A decorator
+is a callable Python invokes with the class. For this simple example,
+`@dataclass` has the same effect as writing:
+
+```python
+class Book:
+    title: str
+    pages: int
+
+Book = dataclass(Book)
+```
+
+A class decorator receives a class, processes it and returns a class.
+Decorators can perform different tasks; generating these data-object methods
+is specifically what `dataclass` does.
+The decorator processes the class and returns the decorated class. There is
+no `extends BaseModel` relationship here. With the defaults used in our example,
+`dataclass` adds methods to the original class.
+
+PHP attributes (`#[...]`) attach structured metadata that application/framework
+code can inspect through reflection. They do not automatically run a decorator
+that generates these data-class methods. Likewise, `title: str` is a Python
+**type annotation**, distinct from the `@dataclass` decorator above the class.
+
+A PHP class using constructor property promotion offers a familiar way to
+reduce data-object initialization code:
+
+```php
+class Book {
+    public function __construct(
+        public string $title,
+        public int $pages,
+    ) {}
+}
+```
+
+This comparison covers initialization only. PHP typed properties enforce types
+at runtime under PHP's rules; ordinary Python dataclass hints do not. This PHP
+class also does not automatically generate the same representation or equality
+methods as a Python dataclass.
+
+### Where does validation fit?
+
+A standard `@dataclass` does not check field types or require a positive page
+count at runtime. `Book(title="Python Basics", pages=0)` succeeds. To apply our
+Pydantic rules, `04_type_adapter.py` adds `Annotated` constraint metadata and
+validates incoming data through a `TypeAdapter`.
+
+| Component | Responsibility |
+| --- | --- |
+| Standard `@dataclass` | Generate useful data-object methods |
+| `Field(ge=1)` metadata | Describe the minimum-value rule for Pydantic |
+| `TypeAdapter` | Read supported type/constraint declarations and validate incoming data |
+
+Pydantic also has its own dataclass decorator with validation behavior. Our
+examples explicitly import **the standard-library** `dataclasses.dataclass`.
+Do not assume all similarly named decorators have the same behavior.
+
+### Your dataclass exercise and questions
+
+Add a required `author: str` field to the dataclass in `02_dataclasses.py`.
+Supply that argument in every `Book(...)` call. Run it and observe the generated
+representation and dictionary output. Leave `PlainBook` as the original comparison.
+
+1. Which method lets you create `Book(title=..., pages=..., author=...)`?
+2. Why can two Book instances satisfy `==` but not `is`?
+3. Does `@dataclass` alone reject a page count of zero?
+
+After your feedback, we will build the requested larger `Field` example,
+with a list of the constraints used and clearly separated accepted/rejected
+cases. It has not been implemented yet so we can focus on dataclasses first.
 
 ## Why learn this for an LLM application?
 
@@ -297,7 +544,7 @@ From the repository root:
 
 ```bash
 source .venv/bin/activate
-python 01-langchain-fundamentals/day-02/01_pydantic.py
+python 01-langchain-fundamentals/day-02/03_pydantic.py
 ```
 
 ## Why did 121 appear to fail?
@@ -355,7 +602,7 @@ JSON Schema and parallel/conditional pipelines come later in Day 2.
 Run the separate, independent example you requested:
 
 ```bash
-python 01-langchain-fundamentals/day-02/02_type_adapter.py
+python 01-langchain-fundamentals/day-02/04_type_adapter.py
 ```
 
 It defines the same book fields with a **standard Python dataclass**, then
@@ -445,255 +692,13 @@ These are alternative designs, not two validation stages to run together.
 
 ### Your comparison exercise
 
-In Case 3 of `02_type_adapter.py`, change only `trial_data` to try a positive
+In Case 3 of `04_type_adapter.py`, change only `trial_data` to try a positive
 page count and then a missing title. Observe the returned object or handled
-error. Keep the original `01_pydantic.py` for comparison.
+error. Keep the original `03_pydantic.py` for comparison.
 
 1. Does `Book` in this file inherit from `BaseModel`?
 2. Which object performs validation in this version?
 3. Why does constructing the standard dataclass directly bypass the rules?
-
-## Python prerequisite: what is a dataclass?
-
-A dataclass is a Python class intended to hold data, with common methods
-generated for you. It comes from the standard library, independently of
-Pydantic or LangChain. A normal data class often needs repetitive initialization,
-readable display and value-comparison code. `@dataclass` supplies those methods
-from the declared fields.
-
-Run the independent example you requested:
-
-```bash
-python 01-langchain-fundamentals/day-02/03_dataclasses.py
-```
-
-You can study this before `02_type_adapter.py`: it explains the plain Python
-object that the adapter validates. These are learner-requested prerequisites,
-not a new LangChain topic.
-
-### Plain class versus dataclass
-
-Without the decorator, you can write initialization yourself:
-
-```python
-class PlainBook:
-    def __init__(self, title: str, pages: int):
-        self.title = title
-        self.pages = pages
-```
-
-`__init__` initializes the instance, similar in purpose to PHP's `__construct`.
-`self` is the explicit current-instance parameter, comparable to `$this`.
-With a dataclass, the field declarations supply that information:
-
-```python
-from dataclasses import dataclass
-
-@dataclass
-class Book:
-    title: str
-    pages: int
-
-book = Book(title="Python Basics", pages=120)
-```
-
-Under the default settings, the decorator generates these methods when the
-class is defined, unless a relevant method is already supplied:
-
-| Method | Purpose | Example |
-| --- | --- | --- |
-| `__init__` | Assign constructor arguments to instance fields | `Book(title="Python Basics", pages=120)` |
-| `__repr__` | Produce a readable developer representation | `Book(title='Python Basics', pages=120)` |
-| `__eq__` | Compare field values between instances of the same class | `book == other_book` |
-
-`==` compares values here, while `is` checks whether two references point to
-the exact same object. Two separately constructed Books can be equal while
-being different objects. `asdict(book)` is a separate standard-library helper
-that converts a dataclass instance to a dictionary; it is not a Book method.
-
-```text
-Book class with annotated fields
-    -> dataclass decorator runs at class definition
-    -> methods are generated on the class
-    -> Book(...) initializes an instance using generated __init__
-```
-
-### Is @dataclass a PHP annotation or attribute?
-
-It looks similar because it appears above a class, but **it is a Python class
-decorator**, not a PHP-style attribute or a docblock annotation. A decorator
-is a callable Python invokes with the class. For this simple example,
-`@dataclass` has the same effect as writing:
-
-```python
-class Book:
-    title: str
-    pages: int
-
-Book = dataclass(Book)
-```
-
-A class decorator receives a class, processes it and returns a class.
-Decorators can perform different tasks; generating these data-object methods
-is specifically what `dataclass` does.
-The decorator processes the class and returns the decorated class. There is
-no `extends BaseModel` relationship here. With the defaults used in our example,
-`dataclass` adds methods to the original class.
-
-PHP attributes (`#[...]`) attach structured metadata that application/framework
-code can inspect through reflection. They do not automatically run a decorator
-that generates these data-class methods. Likewise, `title: str` is a Python
-**type annotation**, distinct from the `@dataclass` decorator above the class.
-
-A PHP class using constructor property promotion offers a familiar way to
-reduce data-object initialization code:
-
-```php
-class Book {
-    public function __construct(
-        public string $title,
-        public int $pages,
-    ) {}
-}
-```
-
-This comparison covers initialization only. PHP typed properties enforce types
-at runtime under PHP's rules; ordinary Python dataclass hints do not. This PHP
-class also does not automatically generate the same representation or equality
-methods as a Python dataclass.
-
-### Where does validation fit?
-
-A standard `@dataclass` does not check field types or require a positive page
-count at runtime. `Book(title="Python Basics", pages=0)` succeeds. To apply our
-Pydantic rules, `02_type_adapter.py` adds `Annotated` constraint metadata and
-validates incoming data through a `TypeAdapter`.
-
-| Component | Responsibility |
-| --- | --- |
-| Standard `@dataclass` | Generate useful data-object methods |
-| `Field(ge=1)` metadata | Describe the minimum-value rule for Pydantic |
-| `TypeAdapter` | Read supported type/constraint declarations and validate incoming data |
-
-Pydantic also has its own dataclass decorator with validation behavior. Our
-examples explicitly import **the standard-library** `dataclasses.dataclass`.
-Do not assume all similarly named decorators have the same behavior.
-
-### Your dataclass exercise and questions
-
-Add a required `author: str` field to the dataclass in `03_dataclasses.py`.
-Supply that argument in every `Book(...)` call. Run it and observe the generated
-representation and dictionary output. Leave `PlainBook` as the original comparison.
-
-1. Which method lets you create `Book(title=..., pages=..., author=...)`?
-2. Why can two Book instances satisfy `==` but not `is`?
-3. Does `@dataclass` alone reject a page count of zero?
-
-After your feedback, we will build the requested larger `Field` example,
-with a list of the constraints used and clearly separated accepted/rejected
-cases. It has not been implemented yet so we can focus on dataclasses first.
-
-## Python prerequisite: __init__, __repr__ and __eq__
-
-Run the standalone explanation with handwritten implementations:
-
-```bash
-python 01-langchain-fundamentals/day-02/04_special_methods.py
-```
-
-**Dunder** is short for **double underscore** (`__`). Methods whose names
-start and end with double underscores, such as `__init__`, `__repr__` and
-`__eq__`, are called **dunder methods**, **special methods**, or **magic methods**.
-They are Python-defined hooks that your class can implement to customize
-object behavior. They are not all automatically supplied with your desired
-behavior: in this file we write them ourselves; `@dataclass` generates the
-selected methods according to its settings. Python connects them to familiar
-operations. We implement them explicitly here so you can see what the dataclass
-decorator generated in the previous file.
-
-| Operation | Method | Input | Return |
-| --- | --- | --- | --- |
-| `Book(title="Python Basics", pages=120)` | `__init__` initializes the newly created instance | Current instance (`self`), title, pages | `None` |
-| `repr(book)` | `__repr__` describes the instance | Current instance (`self`) | `str` |
-| `first == second` | `__eq__` compares field values in our implementation | Current instance and other object | `bool` or `NotImplemented` |
-
-`__init__` is similar in purpose to PHP's `__construct`. Technically,
-`__new__` creates the Python instance before `__init__` initializes it; you do
-not need to implement `__new__` for this example. `self` means the current
-instance, comparable to PHP's `$this`.
-
-`__repr__` returns a readable developer representation. It does not print by
-itself. The `!r` in an f-string uses a value's representation, so a string title
-gets quotes. `print(book)` normally uses `str(book)`; because this class has no
-custom `__str__`, Python uses its `__repr__` as the fallback.
-
-`__eq__` defines how this class compares values using `==`. The example checks
-that both objects have the same class and then compares title and pages.
-`is` checks object identity instead and does not use `__eq__`.
-
-For an unsupported comparison type, `__eq__` returns the special singleton
-`NotImplemented`. Python can try the other object's equality implementation;
-if neither supports equality, it falls back to identity. This is different
-from raising the exception `NotImplementedError`.
-
-```text
-Book(...)       -> __init__ assigns fields
-repr(book)      -> __repr__ returns a descriptive string
-first == second -> __eq__ compares fields in our implementation
-first is second -> identity check, independent of __eq__
-```
-
-The handwritten class does not validate page counts or runtime types. Neither
-these methods nor the ordinary dataclass decorator automatically provides
-Pydantic validation. Adding print statements inside `__init__` is just a
-teaching aid to show when initialization happens.
-
-Your task: in the new file, change `different.pages` from 121 to 120 and predict
-which equality result changes. Why does `first is second` remain false?
-
-### Docstrings, f-strings and !r
-
-Documenting a method's purpose and return value is good practice when it helps
-the reader understand its contract. In Python, the conventional method
-documentation is a **docstring**: a triple-quoted string that is the first
-statement inside the method. Comments above a method are useful for extra
-context, but are not its docstring. IDE help and `help(Book.__repr__)` can show
-the docstring. The source file now includes both contextual comments and
-method docstrings.
-
-```python
-def __repr__(self) -> str:
-    """Return a developer-friendly description of this Book."""
-    return f"Book(title={self.title!r}, pages={self.pages!r})"
-```
-
-- `f` before the quotes creates a **formatted string literal** (f-string).
-  Python evaluates expressions inside `{...}` and inserts formatted values.
-- `self.title` reads the title from the instance being described.
-- `!r` means apply `repr()` to that value before formatting. String
-  representations show quotes and escaped characters, useful when debugging.
-- `-> str` is the return type annotation. It does not convert the result.
-- The result is an ordinary Python string describing a Book, not a new Book.
-
-For `title = "Python Basics"`:
-
-```python
-f"Title: {title}"    # Title: Python Basics
-f"Title: {title!r}"  # Title: 'Python Basics'
-```
-
-`__repr__` provides a developer representation; `__str__` provides the readable
-string conversion closer to PHP's `__toString`. Our class has no `__str__`,
-so its string conversion falls back to `__repr__`. That explains why
-`print(book)` displays the representation in this example.
-
-For `first == second` in our same-class example, `self` refers to `first`,
-and `other` refers to `second`. They need not be the same instance: our method
-compares their field values. `first is second` checks identity instead.
-PHP also supports object comparison: `==` compares class and property values,
-while `===` requires the same instance. Python's `__eq__` lets the class define
-its own equality behavior; the operators are not otherwise interchangeable
-across the two languages.
 
 ## Official references
 
