@@ -590,6 +590,59 @@ After your feedback, we will build the requested larger `Field` example,
 with a list of the constraints used and clearly separated accepted/rejected
 cases. It has not been implemented yet so we can focus on dataclasses first.
 
+## Python prerequisite: __init__, __repr__ and __eq__
+
+Run the standalone explanation with handwritten implementations:
+
+```bash
+python 01-langchain-fundamentals/day-02/04_special_methods.py
+```
+
+These are **special methods**, often called **dunder methods** because their
+names start and end with double underscores. Python connects them to familiar
+operations. We implement them explicitly here so you can see what the dataclass
+decorator generated in the previous file.
+
+| Operation | Method | Input | Return |
+| --- | --- | --- | --- |
+| `Book(title="Python Basics", pages=120)` | `__init__` initializes the newly created instance | Current instance (`self`), title, pages | `None` |
+| `repr(book)` | `__repr__` describes the instance | Current instance (`self`) | `str` |
+| `first == second` | `__eq__` compares field values in our implementation | Current instance and other object | `bool` or `NotImplemented` |
+
+`__init__` is similar in purpose to PHP's `__construct`. Technically,
+`__new__` creates the Python instance before `__init__` initializes it; you do
+not need to implement `__new__` for this example. `self` means the current
+instance, comparable to PHP's `$this`.
+
+`__repr__` returns a readable developer representation. It does not print by
+itself. The `!r` in an f-string uses a value's representation, so a string title
+gets quotes. `print(book)` normally uses `str(book)`; because this class has no
+custom `__str__`, Python uses its `__repr__` as the fallback.
+
+`__eq__` defines how this class compares values using `==`. The example checks
+that both objects have the same class and then compares title and pages.
+`is` checks object identity instead and does not use `__eq__`.
+
+For an unsupported comparison type, `__eq__` returns the special singleton
+`NotImplemented`. Python can try the other object's equality implementation;
+if neither supports equality, it falls back to identity. This is different
+from raising the exception `NotImplementedError`.
+
+```text
+Book(...)       -> __init__ assigns fields
+repr(book)      -> __repr__ returns a descriptive string
+first == second -> __eq__ compares fields in our implementation
+first is second -> identity check, independent of __eq__
+```
+
+The handwritten class does not validate page counts or runtime types. Neither
+these methods nor the ordinary dataclass decorator automatically provides
+Pydantic validation. Adding print statements inside `__init__` is just a
+teaching aid to show when initialization happens.
+
+Your task: in the new file, change `different.pages` from 121 to 120 and predict
+which equality result changes. Why does `first is second` remain false?
+
 ## Official references
 
 - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
@@ -604,3 +657,5 @@ cases. It has not been implemented yet so we can focus on dataclasses first.
 
 - [Python dataclasses](https://docs.python.org/3.14/library/dataclasses.html)
 - [PHP attributes](https://www.php.net/manual/en/language.attributes.overview.php)
+
+- [Python special method names](https://docs.python.org/3.14/reference/datamodel.html#special-method-names)
