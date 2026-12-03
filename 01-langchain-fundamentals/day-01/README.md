@@ -94,7 +94,7 @@ sequenceDiagram
     Server-->>Wrapper: Assistant content and metadata
     Wrapper-->>Script: response: AIMessage
     Script->>Terminal: print(response.content)
-    Note over Script,Terminal: invoke() returns the message; print() displays its text
+    Note over Script,Terminal: invoke() returns the message. print() displays its text
 ```
 
 ## Read the script
