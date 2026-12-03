@@ -9,8 +9,8 @@ contain missing fields, wrong types or impossible values.
 
 We first learn validation with a small fixed dictionary. This script calls no
 LLM. Later, the same idea will define the output we request from a chat model.
-Only the first Day 2 exercise is implemented; the remaining roadmap topics
-will be introduced after feedback. Day 1 topics not yet confirmed remain
+The first Day 2 exercise and a learner-requested TypeAdapter comparison are
+implemented; remaining roadmap topics will be introduced after feedback. Day 1 topics not yet confirmed remain
 unassessed even though you requested starting Day 2.
 
 ## Why learn this for an LLM application?
@@ -319,6 +319,109 @@ comment in the script.
 Stop after this exercise and share your observations. Structured model output,
 JSON Schema and parallel/conditional pipelines come later in Day 2.
 
+## Additional comparison: TypeAdapter and composition
+
+Run the separate, independent example you requested:
+
+```bash
+python 01-langchain-fundamentals/day-02/02_type_adapter.py
+```
+
+It defines the same book fields with a **standard Python dataclass**, then
+passes that type to a separate Pydantic `TypeAdapter`. The dataclass does not
+inherit from `BaseModel`. This demonstrates composition: one object validates
+data for another type rather than putting Pydantic behavior on the data class.
+It is not an LLM call, and needs no new dependencies.
+
+```python
+from dataclasses import dataclass
+from typing import Annotated
+from pydantic import Field, TypeAdapter
+
+@dataclass
+class Book:
+    title: str
+    pages: Annotated[int, Field(ge=1)]
+
+book_adapter = TypeAdapter(Book)
+book = book_adapter.validate_python({"title": "Python Basics", "pages": 121})
+```
+
+`@dataclass` is a standard Python decorator that generates methods such as
+`__init__` for holding data. `Annotated[int, Field(ge=1)]` means an integer
+with extra metadata describing the minimum. Pydantic reads that metadata
+when constructing the adapter's validator. Creating `TypeAdapter(Book)`
+does not validate any data yet; `validate_python()` or `validate_json()` does.
+Construct the adapter once and reuse it so its schema is not rebuilt for every
+request.
+
+| Need | BaseModel approach | TypeAdapter + dataclass approach |
+| --- | --- | --- |
+| Declare data | `class Book(BaseModel)` | `@dataclass class Book` |
+| Validate dictionary | `Book.model_validate(data)` | `book_adapter.validate_python(data)` |
+| Validate JSON text | `Book.model_validate_json(text)` | `book_adapter.validate_json(text)` |
+| Result in these examples | `Book` BaseModel instance | `Book` dataclass instance |
+| Access page count | `book.pages` | `book.pages` |
+| Validation when calling `Book(...)` directly | Yes, normal BaseModel initialization | No, ordinary dataclass initialization |
+
+### Which is the better choice?
+
+For our upcoming LangChain structured-output lesson, **keep BaseModel as the
+default**: it provides a named schema, runtime validation and serialization
+on the data object, and is directly supported in LangChain's structured-output
+APIs. Its inheritance mechanism is intentional, not merely a workaround for
+sharing helper methods.
+
+Use **TypeAdapter** when you already have an existing type you want to keep,
+or need validation for types such as dataclasses, TypedDicts, lists or unions
+without creating a BaseModel subclass just for that purpose. The adapter is
+a validator, not itself a schema class to pass indiscriminately to LangChain.
+Check the specific integration's accepted schema types when connecting it.
+
+Neither choice is automatically more robust or universally "best." Both are
+current, documented Pydantic APIs. Official documentation establishes supported
+use cases, not which approach has the largest market share. We have no basis
+to claim TypeAdapter has replaced BaseModel as an industry standard.
+Robustness depends on declared constraints, correct use at input boundaries,
+and error handling, rather than avoiding inheritance alone.
+
+### Important validation boundary
+
+This standard dataclass can be constructed without Pydantic:
+
+```python
+book = Book(title="Python Basics", pages=0)
+# Ordinary dataclass construction accepts this. No adapter was called.
+```
+
+Consequently, incoming data must go through `book_adapter` to enforce our
+rules. The adapter path accepts 121 and rejects 0, just like the BaseModel
+validation path. Default conversions still apply, and neither verifies facts
+or automatically revalidates later attribute assignments.
+
+```mermaid
+flowchart TB
+    data["Incoming dictionary or JSON text"]
+    data --> base["Book BaseModel<br/>model_validate / model_validate_json"]
+    data --> adapter["TypeAdapter for Book dataclass<br/>validate_python / validate_json"]
+    base --> model["Validated BaseModel instance"]
+    adapter --> dc["Validated standard dataclass instance"]
+    base -.-> error["Invalid input: ValidationError"]
+    adapter -.-> error
+```
+
+These are alternative designs, not two validation stages to run together.
+
+### Your comparison exercise
+
+In Case 3 of `02_type_adapter.py`, change only `trial_data` to try a positive
+page count and then a missing title. Observe the returned object or handled
+error. Keep the original `01_pydantic.py` for comparison.
+
+1. Does `Book` in this file inherit from `BaseModel`?
+2. Which object performs validation in this version?
+3. Why does constructing the standard dataclass directly bypass the rules?
+
 ## Official references
 
 - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
@@ -326,3 +429,7 @@ JSON Schema and parallel/conditional pipelines come later in Day 2.
 
 - [Python JSON parsing](https://docs.python.org/3.14/library/json.html)
 - [Pydantic JSON validation](https://docs.pydantic.dev/latest/concepts/json/)
+
+- [Pydantic TypeAdapter](https://docs.pydantic.dev/latest/concepts/type_adapter/)
+- [Pydantic performance: reuse adapters](https://docs.pydantic.dev/latest/concepts/performance/)
+- [LangChain structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
