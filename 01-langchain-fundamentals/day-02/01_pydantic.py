@@ -1,0 +1,38 @@
+from pydantic import BaseModel, Field, ValidationError
+
+
+# BaseModel turns these field declarations into runtime validation rules.
+class Book(BaseModel):
+    title: str
+    pages: int = Field(ge=1)  # ge means greater than or equal to.
+
+
+# A regular Python dictionary does not enforce field types or allowed values.
+book_data = {"title": "Python Basics", "pages": 120}
+
+# Input: dict. Output: Book, if all required fields satisfy the rules.
+book = Book.model_validate(book_data)
+print("Validated object:", book)
+print("Title:", book.title)
+print("Pages:", book.pages)
+print("As a dictionary:", book.model_dump())
+
+# Invalid data raises ValidationError instead of returning a Book.
+invalid_data = {"title": "Python Basics", "pages": -5}
+try:
+    Book.model_validate(invalid_data)
+except ValidationError as error:
+    print("Validation failed:")
+    for detail in error.errors():
+        print(f"{detail['loc'][0]}: {detail['msg']}")
+
+# Your task: try pages=0, pages="120", and a missing title, one at a time.
+# Predict whether each input succeeds before running it. See README.md.
+
+# Verified terminal output for the original data above:
+# Validated object: title='Python Basics' pages=120
+# Title: Python Basics
+# Pages: 120
+# As a dictionary: {'title': 'Python Basics', 'pages': 120}
+# Validation failed:
+# pages: Input should be greater than or equal to 1

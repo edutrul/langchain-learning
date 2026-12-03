@@ -37,12 +37,15 @@ In VS Code, select `.venv/bin/python` as your Python interpreter.
 Output is generated text explaining LangChain; wording can vary.
 The first call may take longer while Ollama loads the model.
 
-Only the first exercise has been created. Later folders are placeholders.
+Day 1 contains the first local model-call exercise.
+[Day 2](01-langchain-fundamentals/day-02/README.md) now starts with Pydantic
+validation in `01_pydantic.py`. Later exercises remain incremental.
 No concepts or exercises are marked complete before learner confirmation.
 
 ## Dependencies
 
-`requirements.txt` pins the two direct dependencies. `requirements-lock.txt`
+`requirements.txt` pins LangChain, its Ollama integration, and Pydantic
+(which Day 2 imports directly). `requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
 LangGraph and LangSmith packages are dependencies of LangChain; their presence
 does not enable a cloud service or advance the course.
