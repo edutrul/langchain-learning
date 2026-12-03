@@ -15,7 +15,19 @@ class Book:
 
 
 # Composition: a separate adapter validates data using the Book declarations.
-# Construct it once and reuse it, rather than rebuilding its schema per call.
+# Book (capital B) is the class/schema, not a book instance.
+# TypeAdapter(Book) prepares a validator; it does not validate any input yet.
+# validate_python() and validate_json() belong to book_adapter, not to Book.
+# No validation methods are injected into Book and no subclass is created.
+# This fits existing supported types, such as standard dataclasses, without
+# requiring them to inherit from BaseModel. It does not support every arbitrary
+# corporate class automatically: an ordinary class may need explicit mapping
+# to a supported schema or custom Pydantic integration.
+# Removing @dataclass here makes this ordinary class unsupported for automatic
+# schema generation. Restore the decorator instead of bypassing field checks
+# with arbitrary_types_allowed=True, which does not provide dict-to-Book validation.
+# Composition is a design choice, not universally better than BaseModel.
+# Construct the adapter once and reuse it, rather than rebuilding its schema per call.
 book_adapter = TypeAdapter(Book)
 
 print("=== Case 1: Python dictionary ===")

@@ -642,6 +642,55 @@ request.
 | Access page count | `book.pages` | `book.pages` |
 | Validation when calling `Book(...)` directly | Yes, normal BaseModel initialization | No, ordinary dataclass initialization |
 
+### Why this is composition, and where the methods belong
+
+```python
+book_adapter = TypeAdapter(Book)          # Book is the class, not an instance.
+book = book_adapter.validate_python(data) # Adapter method returns a Book.
+```
+
+The validation behavior belongs to `book_adapter`. `Book` describes the data.
+Creating the adapter does not inject `validate_python()` into Book or create
+a subclass. We combine a data type and a separate validator instead of making
+the data class inherit its validation behavior from `BaseModel`.
+
+```text
+Book                         -> supported data type with fields and constraints
+book_adapter                 -> separate TypeAdapter configured for Book
+book_adapter.validate_python -> validates input, then returns a Book instance
+```
+
+This can fit an existing corporate codebase: keep a supported domain data type
+and use the adapter where external data enters the application. There is no
+need to extend that type's inheritance hierarchy. However, the input type must
+be supported, and the constraints must actually be declared. For example, an
+existing dataclass with only `pages: int` has no positive-page constraint until
+you supply an appropriate declaration or validation schema.
+
+For an arbitrary ordinary class, automatic adaptation is not guaranteed. You
+may need an explicit mapping from validated data into your existing class, or
+a custom Pydantic integration. Do not assume inheritance-free validation means
+any existing object can be passed as a schema unchanged.
+
+### Why removing @dataclass failed in our experiment
+
+The decorator makes this class a standard dataclass with a field structure
+Pydantic recognizes. Without it, `class Book` is an ordinary class with type
+annotations. `TypeAdapter(Book)` then fails to generate a schema automatically
+and raises `PydanticSchemaGenerationError` before any input is validated.
+
+The earlier `AttributeError` for `__pydantic_core_schema__` in the traceback is
+an internal lookup failure Pydantic handles before trying schema generation.
+The final schema-generation error explains why the adapter cannot be prepared.
+
+Restoring `@dataclass` is the appropriate fix for this example. Enabling
+`arbitrary_types_allowed=True` does not supply dictionary-to-Book field
+validation; it is not a substitute for a supported schema.
+
+Composition fits this separation of responsibilities. BaseModel inheritance
+fits defining a new validated data object. Choose according to your data types
+and application boundaries, rather than treating either as universally better.
+
 ### Which is the better choice?
 
 For our upcoming LangChain structured-output lesson, **keep BaseModel as the
