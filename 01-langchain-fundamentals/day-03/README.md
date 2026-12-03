@@ -78,8 +78,8 @@ the distinction visible. No LLM, Ollama server or new dependencies are needed.
 
 Day 3 starts at your explicit request. Earlier unconfirmed topics remain
 unconfirmed, including the pending larger Field example from Day 2.
-Day 3 currently contains the Python prerequisite, config, retry and fallback
-lessons. Callbacks, timeouts, concurrency and fake-model testing will be
+Day 3 currently contains the Python prerequisite, config, retry, fallback
+and combined retry-then-fallback lessons. Callbacks, timeouts, concurrency and fake-model testing will be
 introduced incrementally.
 
 ## Minimal prerequisite: what is a Runnable?
@@ -455,6 +455,106 @@ error when both fail. Keep the first version available for comparison.
 
 Stop here for feedback. No new concept is marked complete just because the
 mentor created or verified this script.
+
+## Lesson 4 purpose: retry the primary, then use a backup
+
+You have seen retries and fallbacks separately. Now compose them so a primary
+operation gets a limited chance to recover before the application switches
+to an alternative. Run:
+
+```bash
+python 01-langchain-fundamentals/day-03/04_retry_then_fallback.py
+```
+
+The example creates the wrappers in two steps to make their order visible:
+
+```python
+retrying_primary = primary.with_retry(
+    retry_if_exception_type=(TimeoutError,),
+    stop_after_attempt=3,
+    wait_exponential_jitter=False,
+)
+resilient_step = retrying_primary.with_fallbacks(
+    [backup],
+    exceptions_to_handle=(TimeoutError,),
+)
+result = resilient_step.invoke("hello")
+```
+
+This is equivalent to chaining
+`primary.with_retry(...).with_fallbacks([backup], ...)`.
+The fallback wrapper surrounds the retry wrapper. Both policy-building calls
+return new Runnables; neither executes the underlying function yet.
+
+```text
+resilient_step.invoke(original input: str)
+    -> retrying_primary
+        -> primary attempt 1
+        -> primary attempt 2 if the first raises TimeoutError
+        -> primary attempt 3 if the second raises TimeoutError
+    -> if primary succeeds: return its str, do not run backup
+    -> if all attempts raise TimeoutError:
+        -> backup(original input: str), once
+        -> return backup's str if it succeeds
+```
+
+The script uses `failures_before_success` to control a deterministic simulation
+and an `attempts` counter to show each call. These are ordinary global Python
+variables, not LangChain settings. Each case resets the counter. They keep
+this sequential demonstration readable and are not a design for concurrent
+service state. No actual service timeout or retry delay is involved.
+
+| Case | Simulated failures before success | Allowed primary attempts | Result |
+| --- | --- | --- | --- |
+| 1 | 2 | 3 | Primary succeeds on attempt 3, backup unused |
+| 2 | 3 | 3 | Primary never reaches success within its limit, backup runs once |
+
+In Case 2, primary could succeed on a fourth call in our simulation, but the
+policy permits only three calls. It stops and delegates to the backup instead.
+The backup receives the original `"hello"`, not an error message or the primary's
+partial output. All components use the same `str -> str` contract.
+
+### Order matters
+
+`primary.with_retry(...).with_fallbacks([backup], ...)` retries only the primary
+before switching. The backup has no retry policy in this design.
+Reversing the wrappers would retry the whole primary-plus-fallback operation
+when that combined operation raises a selected exception. That could rerun
+both operations, rather than applying the policy shown here.
+
+If you want a backup to have its own retries, explicitly wrap that backup too.
+We do not do that in this exercise. If both primary and backup fail, the call
+can still raise an exception; fallback does not guarantee success. Keep retry
+limits, acceptable errors and repeatable operations explicit.
+
+### Why the comma in (TimeoutError,) matters
+
+You found the distinction in the installed method signatures:
+
+- `(TimeoutError,)` is a one-item tuple listing exception classes.
+- `(TimeoutError)` is just the class, not a tuple.
+- `exceptions_to_handle` requires a tuple, so the bare class causes a validation error.
+- In this installed version, `retry_if_exception_type` also accepts a callable
+  predicate taking an exception and returning a boolean. An exception class is
+  callable, so removing the comma can be accepted but changes its meaning.
+  Calling the class produces a truthy exception object rather than checking
+  whether the original error is a TimeoutError. An unrelated ValueError was
+  retried in our verification with that bare-class policy.
+
+Use the tuple form in both policies when you intend exception-type filtering.
+A successful run without the comma is not evidence that the filter is correct.
+
+### Your combined exercise and questions
+
+Change the primary attempt limit from 3 to 2. Predict both case results, run,
+and compare with the original output comments. Then restore the limit to 3
+and change Case 1's failure count to 0: does the backup run at all?
+
+1. In Case 2, how many times does primary run before the backup starts?
+2. Does this configuration retry the backup?
+3. What changes if the primary succeeds on its first attempt?
+
+Pause here for feedback before adding another reliability concept.
 
 ## Official references
 
