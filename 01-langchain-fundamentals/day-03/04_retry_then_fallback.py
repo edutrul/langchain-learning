@@ -19,6 +19,7 @@ def primary_operation(text: str) -> str:
     attempts += 1
     print(f"Primary attempt {attempts}")
     if attempts <= failures_before_success:
+        print('\'---- Simulated primary failure...')
         raise TimeoutError("Simulated primary unavailable")
     return f"Primary: {text.upper()}"
 
