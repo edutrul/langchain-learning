@@ -29,13 +29,22 @@ async def simulated_request(delay_seconds: float) -> str:
     return "DONE"
 
 
+# ainvoke means asynchronous invocation: LangChain's async execution method.
+# step.ainvoke(input) creates a coroutine; await it to execute and get its result.
+# It does not automatically give you an AIMessage: our function returns str.
 # RunnableLambda recognizes this async function. Use ainvoke(), not invoke().
+# The sync-only invoke path cannot run this async-only function.
 step = RunnableLambda(simulated_request)
 
 
 async def main() -> None:
     """Run three independent examples sequentially inside one event loop."""
     print("=== Case 1: native Python, finishes before deadline ===")
+    # wait_for(awaitable, timeout=seconds) adds a deadline to an operation.
+    # If it finishes in time, return its result immediately (no extra waiting).
+    # Otherwise request cancellation, wait for it, then raise TimeoutError.
+    # await pauses THIS coroutine. Other scheduled tasks and timers can run.
+    # Async does not mean the next line runs before this result is available.
     result = await asyncio.wait_for(
         simulated_request(0.05),  # Expected work duration in seconds.
         timeout=1.0,              # Waiting limit in seconds.
@@ -44,6 +53,9 @@ async def main() -> None:
 
     print("----")
     print("=== Case 2: LangChain ainvoke, finishes before deadline ===")
+    # Without a deadline, we could write: result = await step.ainvoke(0.05).
+    # Here ainvoke supplies the async operation and wait_for adds its deadline.
+    # Awaited result: "DONE" (str). ainvoke alone does not enforce a time limit.
     result = await asyncio.wait_for(step.ainvoke(0.05), timeout=1.0)
     print("Result:", result)
 

@@ -804,6 +804,54 @@ is not a new universal `timeout` key in RunnableConfig.
 | `step.ainvoke(0.05)` | Coroutine object | `str` |
 | `asyncio.wait_for(..., timeout=1.0)` | Coroutine object | Awaited operation's result, or raises on failure |
 
+### What exactly are ainvoke and wait_for?
+
+`ainvoke()` means **asynchronous invocation**: the LangChain Runnable's async
+execution method. Calling `step.ainvoke(input)` creates a coroutine object.
+Awaiting it executes the operation and gives you the result. In this file,
+RunnableLambda wraps an async function, so we use its async execution path.
+The synchronous `invoke()` path cannot execute this async-only function.
+
+```python
+result = await step.ainvoke(0.05)
+# Run the wrapped function and obtain "DONE" (str), with no explicit deadline.
+```
+
+`ainvoke()` does not inherently mean "call an LLM", "return AIMessage", or
+"enforce a timeout". The wrapped component determines its behavior and output.
+Some other Runnable implementations can delegate synchronous work to threads;
+do not assume every async interface guarantees cancellation of underlying work.
+Our example uses a genuinely cooperative async function.
+
+`asyncio.wait_for()` is a **Python standard-library timeout utility**. It awaits
+an operation with a time limit, returning its result if it finishes before the
+deadline. Otherwise it requests cancellation, waits for cancellation to finish,
+and raises TimeoutError. It does not delay a successful result until the full
+timeout has elapsed.
+
+```python
+result = await asyncio.wait_for(step.ainvoke(0.05), timeout=1.0)
+# ainvoke: the async operation to execute.
+# wait_for: enforce the deadline around it.
+# await: suspend the current coroutine until result/error is available.
+```
+
+```text
+step.ainvoke(input)              -> coroutine representing the Runnable call
+asyncio.wait_for(..., timeout=1) -> coroutine adding a waiting limit
+await ...                       -> result on success, exception on failure
+```
+
+This is still **asynchronous**, even though the next line waits for the result.
+`await` pauses the current coroutine, not the whole event loop, when the awaited
+operation suspends. Other scheduled tasks and the timeout timer can run while
+our operation waits. In contrast, blocking `time.sleep()` in that same event
+loop thread prevents those tasks from making progress during the sleep.
+
+Consecutive awaits in main still run these cases in order. To overlap separate
+operations, schedule them together, as shown in your asyncio.gather practice.
+Async execution and concurrent scheduling are related but different ideas.
+
 ### What happens when time runs out?
 
 ```text
