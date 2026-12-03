@@ -37,6 +37,13 @@ checks illustrate the problem; they are not a reimplementation of all Pydantic
 behavior. In particular, their type checks are stricter than Pydantic defaults.
 Python type annotations alone do not enforce dictionary contents at runtime.
 
+## What is Pydantic?
+
+Pydantic is a Python library that validates data using rules declared in a
+class. Think of it as a DTO (data transfer object) with built-in validation:
+it checks incoming values before returning an object your application can use.
+A regular dictionary does not enforce our positive-page-count rule on its own.
+
 ## Pydantic: declare the rules once
 
 ```python
@@ -53,6 +60,24 @@ This small class is the data contract, not application scaffolding.
 - `pages: int` declares a required integer field.
 - `Field(ge=1)` adds a numeric constraint: greater than or equal to one.
   It does not provide a default page count; `pages` is still required.
+
+### What does `ge=1` mean?
+
+`ge` stands for **greater than or equal to**. `Field(ge=1)` means that the
+validated page count must satisfy `pages >= 1`. The boundary is included:
+
+| Page count | Comparison | Result |
+| --- | --- | --- |
+| `-5` | `-5 >= 1` is false | Rejected |
+| `0` | `0 >= 1` is false | Rejected |
+| `1` | `1 >= 1` is true | Accepted |
+| `120` | `120 >= 1` is true | Accepted |
+
+Read the full declaration as: "pages is a required integer whose value must
+be at least one." The `1` is a minimum, not a default value. Leaving out
+`pages` still causes a validation error.
+
+### What happens during validation?
 
 Pydantic builds a validation schema from these declarations. When
 `Book.model_validate(book_data)` runs, it checks required fields, validates

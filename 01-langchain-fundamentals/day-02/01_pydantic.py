@@ -1,10 +1,16 @@
+# Pydantic is a Python library that validates data using declared rules.
+# BaseModel: parent class that provides validation and serialization methods.
+# Field: adds rules to a field. ValidationError: exception for invalid input.
 from pydantic import BaseModel, Field, ValidationError
 
 
 # BaseModel turns these field declarations into runtime validation rules.
 class Book(BaseModel):
-    title: str
-    pages: int = Field(ge=1)  # ge means greater than or equal to.
+    title: str  # Required field containing a string.
+    # ge = greater than or equal to: pages >= 1 (the boundary 1 is allowed).
+    # Examples: 1 and 120 pass; 0 and -5 fail.
+    # Field(ge=1) defines a rule, not a default. You must still supply pages.
+    pages: int = Field(ge=1)
 
 
 # A regular Python dictionary does not enforce field types or allowed values.
