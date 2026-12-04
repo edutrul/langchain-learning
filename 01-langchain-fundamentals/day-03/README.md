@@ -985,19 +985,21 @@ No need to repeat all six runs just to document the results you already supplied
 
 ## Concurrency reading order: your warm-ups first
 
-Your two minimal practice files now come before the larger instrumented
-comparison. Filenames, links and progress references follow this order:
+Your two minimal practice files come before the instrumented comparison,
+followed by your rate-limiter example. Read and run them in this order:
 
 | File | Purpose | Maximum active operations in this standalone example |
 | --- | --- | --- |
 | [08_concurrency_basic.py](08_concurrency_basic.py) | Your first minimal abatch warm-up | No explicit cap, four waits can overlap |
 | [09_concurrency_limit_two.py](09_concurrency_limit_two.py) | Your second warm-up with an explicit cap | **2** |
 | [10_concurrency_comparison.py](10_concurrency_comparison.py) | Sequential, cap 1, then cap 2, with visible active counts | 1, 1, then **2** |
+| [11_concurrency_basic_ratelimit.py](11_concurrency_basic_ratelimit.py) | Pace permission acquisition using an in-memory rate limiter | No explicit concurrency cap; rate limiting is separate |
 
 ```bash
 python 01-langchain-fundamentals/day-03/08_concurrency_basic.py
 python 01-langchain-fundamentals/day-03/09_concurrency_limit_two.py
 python 01-langchain-fundamentals/day-03/10_concurrency_comparison.py
+python 01-langchain-fundamentals/day-03/11_concurrency_basic_ratelimit.py
 ```
 
 In the second warm-up, `config={"max_concurrency": 2}` means **at most two
@@ -1130,6 +1132,31 @@ still line up with the input list even if completion order varies?
 
 Stop here for feedback. Testing with fake models remains before Day 3 is
 complete; this file does not mark concurrency as understood until you confirm.
+
+## Next in order: your rate-limiter practice
+
+Read [11_concurrency_basic_ratelimit.py](11_concurrency_basic_ratelimit.py)
+after `08_concurrency_basic.py`, `09_concurrency_limit_two.py`, and
+`10_concurrency_comparison.py`. The filename numbering already matches this
+progression, so no further rename is needed.
+
+The preceding examples limit how many operations can be active. Your new
+example introduces a separate question: how frequently may an operation obtain
+permission to start?
+
+| Mechanism | What it controls | What happens after an operation finishes? |
+| --- | --- | --- |
+| `max_concurrency=2` | At most two active operations for this batch | An active slot becomes available |
+| `InMemoryRateLimiter` with `aacquire()` | Permission acquisition according to elapsed time and bucket capacity | A consumed permission is not returned just because the operation finished |
+
+A bucket size of one does not imply at most one operation active. A new
+permission can become available while a previously started operation is still
+running. Likewise, the rate-limiter file does not impose the concurrency cap
+of two from `09_concurrency_limit_two.py`: it would need that explicit batch
+configuration too if you wanted both restrictions together.
+
+Follow the files in numerical order to isolate each idea before combining them.
+Fake-model testing remains the next unimplemented roadmap topic for Day 3.
 
 ## Official references
 
