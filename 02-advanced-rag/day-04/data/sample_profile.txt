@@ -1,0 +1,1 @@
+Profile: Users can update their display name from the sample profile screen.

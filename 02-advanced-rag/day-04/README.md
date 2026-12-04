@@ -189,19 +189,84 @@ need Documents carrying source information. `LocalTextLoader` implements
 BaseLoader.lazy_load to yield Document objects. Inherited load collects them.
 
 ```text
-Path -> read_text(encoding="utf-8") -> str -> Document
+list[Path] -> loop over paths -> read_text -> str -> Document per file
 loader.load()      -> list[Document]
 loader.lazy_load() -> iterator yielding Document
 ```
 
 `yield` creates a generator interface; it does not make this particular loader
-stream the file's bytes. It still reads one complete file and yields one
-Document. Constructing the loader only stores the path; iteration/load performs
+stream the file's bytes. It reads each complete file and yields one
+Document per file. Constructing the loader only stores the paths; iteration/load performs
 I/O. This custom core loader avoids installing a broad community integration
 package for a simple text file.
 
-Exercise: load another synthetic .txt fixture. Questions: does load return a
-string or a list? Does this loader split text or generate embeddings?
+The example uses three files, making the collection behavior visible:
+
+```text
+sample_notes.txt         -> Document 1
+sample_notifications.txt -> Document 2
+sample_profile.txt       -> Document 3
+```
+
+The inherited `load()` is implemented as `list(self.lazy_load())`: it consumes
+the iterator completely and returns all three Documents. Calling `lazy_load()`
+creates a generator without reading any files. Each `next(iterator)` runs until
+the next `yield`, reading one file. The script calls it twice, so the third file
+is not read during that second pass. This is a fresh pass: it rereads files,
+rather than using the list produced by the earlier `load()` call.
+
+Supporting multiple files is our custom design choice. A custom loader can
+accept one file or many; BaseLoader does not require a particular file count.
+
+### Why use yield?
+
+The problem: a caller may want to process the first Document before reading
+the remaining files. Building a list first would require reading every file
+before handing that list back. `yield` lets us deliver one Document and pause.
+
+Because this function contains `yield`, Python makes it a generator function.
+Calling it returns a generator object (an iterator), without running its body.
+`next(iterator)` starts or resumes that body. At `yield Document(...)`, Python
+hands the Document to the caller and preserves the function's local variables
+and loop position. The next request resumes immediately after that `yield`.
+
+```text
+next(iterator) -> read file 1 -> yield Document 1 -> pause
+next(iterator) -> resume -> read file 2 -> yield Document 2 -> pause
+next(iterator) -> resume -> read file 3 -> yield Document 3 -> pause
+next(iterator) -> loop ends -> StopIteration
+```
+
+A `for` loop handles StopIteration automatically. Calling `next()` yourself
+after exhaustion raises that exception unless you provide a default value.
+
+Compare these statements inside the loop:
+
+| Statement | What happens |
+| --- | --- |
+| `return Document(...)` | Ends the function at the first file; cannot resume the loop. |
+| `yield Document(...)` | Produces one Document and pauses; the next request resumes the loop. |
+
+Using `return Document(...)` instead of `yield` would also break this
+`lazy_load()` contract: it must return an iterator yielding Documents.
+`yield` is a convenient Python way to implement that contract; other iterator
+implementations are possible.
+
+This gives the caller a choice: consume Documents one at a time with
+`lazy_load()`, or collect them all using `load()`. The inherited `load()` calls
+`list(self.lazy_load())`, which repeatedly requests items until exhaustion.
+It therefore retains every Document in the returned list. Lazy iteration can
+avoid collecting the whole corpus, provided the caller does not retain all
+the results. Our loader still reads each individual file completely.
+
+Exercise: add a fourth synthetic .txt fixture and append its path to `paths`.
+Predict the reading messages before running the script.
+
+Understanding check:
+
+1. Why does `load()` read all files even though our method uses `yield`?
+2. If you call `next(iterator)` a third time, which file will it read?
+3. Does this loader split text or generate embeddings?
 
 ## Lesson 3 — Splitters
 

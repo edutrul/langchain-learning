@@ -1,0 +1,1 @@
+Notifications: Users can enable email alerts in the sample app settings.

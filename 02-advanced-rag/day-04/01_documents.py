@@ -26,7 +26,6 @@ document = Document(
     page_content=raw_chunk["text"],
     metadata={"source": raw_chunk["source"], "chunk_id": raw_chunk["chunk_id"]},
 )
-
 print("----")
 print("=== Case 2: LangChain Document ===")
 print("Object type:", type(document).__name__)
