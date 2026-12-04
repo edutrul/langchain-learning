@@ -1,0 +1,5 @@
+Exports: The sample app exports reports as CSV files. Users can download a report from the exports screen.
+
+Retention: The sample app retains exported reports for seven days. After seven days, the sample report expires.
+
+Passwords: Users can reset a forgotten password with a reset link sent by email.

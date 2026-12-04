@@ -1,0 +1,17 @@
+name: langchain-day04
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: learner
+      POSTGRES_PASSWORD: local_learning_only
+      POSTGRES_DB: day04
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learner -d day04"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

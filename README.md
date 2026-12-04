@@ -42,14 +42,17 @@ Day 1 contains the first local model-call exercise.
 special methods, dataclasses, Pydantic validation, then TypeAdapter.
 [Day 3](01-langchain-fundamentals/day-03/README.md) starts with RunnableConfig,
 tags and metadata in a local string-processing example. Later exercises remain incremental.
-[Day 4](02-advanced-rag/day-04/README.md) starts with Document objects, adapting
-text and source metadata from existing chunk representations.
+[Day 4](02-advanced-rag/day-04/README.md) contains nine ordered examples:
+Documents, loaders, splitters, embeddings, vector stores, retrievers, custom
+adapters, Chonkie and a live isolated pgvector integration. Its guide lists
+service prerequisites and PostgreSQL lab start/stop commands.
 No concepts or exercises are marked complete before learner confirmation.
 
 ## Dependencies
 
-`requirements.txt` pins LangChain, its Ollama integration, and Pydantic
-(which Day 2 imports directly). `requirements-lock.txt`
+`requirements.txt` pins the direct dependencies for the prepared lessons:
+LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg and pgvector.
+`requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
 LangGraph and LangSmith packages are dependencies of LangChain; their presence
 does not enable a cloud service or advance the course.
