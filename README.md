@@ -42,6 +42,8 @@ Day 1 contains the first local model-call exercise.
 special methods, dataclasses, Pydantic validation, then TypeAdapter.
 [Day 3](01-langchain-fundamentals/day-03/README.md) starts with RunnableConfig,
 tags and metadata in a local string-processing example. Later exercises remain incremental.
+[Day 4](02-advanced-rag/day-04/README.md) starts with Document objects, adapting
+text and source metadata from existing chunk representations.
 No concepts or exercises are marked complete before learner confirmation.
 
 ## Dependencies
