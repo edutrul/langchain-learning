@@ -19,6 +19,7 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 print("=== split_text: str -> list[str] ===")
+print("Input file:", path.name)
 strings = splitter.split_text(text)
 print("Chunks:", len(strings))
 print("First item type:", type(strings[0]).__name__)

@@ -54,6 +54,7 @@ def main() -> None:
         for index, chunk in enumerate(chunker.chunk(path.read_text(encoding="utf-8")), start=1)
     ]
     embeddings = OllamaEmbeddings(model="nomic-embed-text:v1.5")
+    print("Input file:", path.name)
     vectors = embeddings.embed_documents([item.page_content for item in documents])
     dimensions = len(vectors[0])
     # Dedicated lab default, not a real secret. Use DAY04_DATABASE_URL only to
@@ -76,7 +77,9 @@ def main() -> None:
         print("Temporary indexed chunks:", len(documents))
         print("Vector dimensions:", dimensions)
         retriever = PgvectorRetriever(connection=connection, embeddings=embeddings, k=2)
-        results = retriever.invoke("How can users download CSV reports?")
+        query = "How can users download CSV reports?"
+        print("Query:", query)
+        results = retriever.invoke(query)
         print("Returned Documents:", len(results))
         for document in results:
             print("ID:", document.id)

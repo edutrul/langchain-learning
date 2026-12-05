@@ -26,6 +26,7 @@ class ChonkieTextSplitter(TextSplitter):
 path = Path(__file__).parent / "data" / "sample_notes.txt"
 original = Document(page_content=path.read_text(encoding="utf-8"), metadata={"source": path.name})
 splitter = ChonkieTextSplitter(chunk_size=120)
+print("Input file:", path.name)
 # Inherited split_documents() invokes OUR split_text() and carries metadata.
 documents = splitter.split_documents([original])
 print("Chunking implementation:", type(splitter.chunker).__name__)

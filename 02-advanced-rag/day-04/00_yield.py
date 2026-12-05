@@ -8,6 +8,8 @@ def numbers():
 
 result = numbers()
 
+print("=== Generator: start at 1 and add 1 on each next() call ===")
+print("Each line below is the next yielded integer (16 requests):")
 print(next(result))
 print(next(result))
 print(next(result))

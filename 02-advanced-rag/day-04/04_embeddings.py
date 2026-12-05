@@ -27,6 +27,9 @@ texts = [
 
 question = "How can I export a report?"
 
+print("Document texts:", texts)
+print("Query:", question)
+
 
 # === CASE 1: EMBED DOCUMENTS ===
 

@@ -21,7 +21,9 @@ ids = store.add_documents(documents, ids=["exports", "retention", "passwords"])
 print("Stored IDs:", ids)
 
 # Query text is embedded by the store. Return: list[tuple[Document, float]].
-results = store.similarity_search_with_score("How can I download a CSV report?", k=2)
+query = "How can I download a CSV report?"
+print("Query:", query)
+results = store.similarity_search_with_score(query, k=2)
 for document, score in results:
     print("Similarity:", round(float(score), 4))
     print("Text:", document.page_content)

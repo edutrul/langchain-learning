@@ -4,7 +4,7 @@
 # Input: range of integers. Output: list[int].
 results = [number * 2 for number in range(1, 11) if number > 7]
 
-print(results)  # [16, 18, 20]
+print("From 1 to 10, keep numbers > 7, then double them:", results)  # [16, 18, 20]
 
 # What happens for each number:
 # 1 to 7 -> fail the condition, so skip them.
@@ -14,5 +14,8 @@ print(results)  # [16, 18, 20]
 # The condition checks the original number, before multiplication.
 
 
-print([ {}  for number in range(1, 11) if number > 2])
-print([ {'value': number}  for number in range(1, 11) if number > 2])
+print("From 1 to 10, build {} for each number > 2:", [{} for number in range(1, 11) if number > 2])
+print("From 1 to 10, build a value dictionary for each number > 2:", [{'value': number} for number in range(1, 11) if number > 2])
+
+
+print("casefold() applied to 'EXPOrT':", 'EXPOrT'.casefold())

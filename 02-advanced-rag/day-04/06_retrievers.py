@@ -55,7 +55,9 @@ retriever = store.as_retriever(
 
 print("=== INVOKE ===")
 
-results = retriever.invoke("How do I reset my password?")
+question = "How do I reset my password?"
+print("Query:", question)
+results = retriever.invoke(question)
 
 for document in results:
     print("Text:", document.page_content)
@@ -77,9 +79,6 @@ groups = retriever.batch(
     config={"max_concurrency": 2}
 )
 
-print(groups)
-print(groups[0])  # Results for question 1.
-print(groups[1])  # Results for question 2.
 
 
 # Equivalent sequential loop (like PHP foreach):
@@ -100,6 +99,7 @@ for question, documents in zip(questions, groups):
     print("\nQuestion:", question)
 
     for document in documents:
+        print("Text:", document.page_content)
         print("Source:", document.metadata["source"])
 
 

@@ -109,6 +109,9 @@ Focus on framework interfaces rather than repeating RAG theory.
 
 ## Setup and run
 
+Search examples print the query alongside its results. Other examples use
+short input and output labels so terminal runs are easy to follow.
+
 All added dependencies are pinned in the root requirements; requirements-lock.txt
 records the full installed environment. From the repository root:
 
@@ -425,6 +428,56 @@ Exercise: change k to 2. Questions: why is batch output nested? Why is invoke's
 output different from ChatOllama.invoke?
 
 ## Lesson 7 — Custom retriever around existing code
+
+### Reading the native search expression
+
+```python
+return [
+    row
+    for row in records
+    if query.casefold() in row["content"].casefold()
+][:limit]
+```
+
+The inputs are `query: str`, `records: list[dict]`, and `limit: int`.
+The result is a `list[dict]` containing matching rows.
+
+1. `for row in records` visits each dictionary.
+2. `if ...` keeps rows whose content contains the query, ignoring case.
+3. The first `row` puts the whole matching dictionary into the new list.
+4. `[:limit]` takes the first `limit` items from that list.
+5. `return` sends the resulting list to the function's caller.
+
+`casefold()` returns a new string suitable for case-insensitive comparison;
+it leaves the original string unchanged. For example, `"EXPORT".casefold()`
+returns `"export"`, and `"Export reports as CSV.".casefold()` returns
+`"export reports as csv."`. The `in` operator checks whether the first string
+occurs inside the second. Unlike exact equality, the entire content does not
+need to equal the query. Compared with `lower()`, `casefold()` handles more
+Unicode cases: `"Straße".casefold()` returns `"strasse"`.
+
+`[:limit]` is list slicing: start at the beginning and stop before index
+`limit`. For example:
+
+```python
+["a", "b", "c", "d"][:2]  # ["a", "b"]
+```
+
+With a positive limit of 2, the search returns at most two matching rows,
+in their original order. It checks all records and builds the full matching
+list before slicing; it does not stop searching after the second match.
+The new list contains the original row dictionaries, rather than copies.
+
+```text
+records -> Filter by case-insensitive substring -> Matching list
+        -> Take first limit items -> Return list
+```
+
+Exercise: add a second row containing `export`, search for `EXPORT`, and
+compare limits of 1 and 2. Question: does slicing happen before or after
+the matching list is built?
+
+### Adapting the returned rows
 
 Keep native search separate and adapt its returned rows into Documents:
 
