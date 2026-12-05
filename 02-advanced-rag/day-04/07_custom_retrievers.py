@@ -63,11 +63,12 @@ class ExistingSearchRetriever(BaseRetriever):
 retriever = ExistingSearchRetriever(records=rows, k=1)
 query = "export"
 print("=== LangChain adapter: str -> list[Document] ===")
-print("Query:", query)
+print("\nQuery:", query)
+print('Results:')
 results = retriever.invoke(query)
 for document in results:
-    print("Document:", document.page_content)
-    print("Source:", document.metadata["source"])
+    print("  Document:", document.page_content)
+    print("  Source:", document.metadata["source"])
 query = "unrelated"
 print("\nQuery:", query)
 print("Results:", retriever.invoke(query))
