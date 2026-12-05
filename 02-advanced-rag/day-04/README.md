@@ -1,5 +1,94 @@
 # Day 4 — LangChain retrieval abstractions
 
+## Python practice: list comprehensions
+
+Start with [00_list_comprehension.py](00_list_comprehension.py).
+The learner confirmed that the first part decides what goes into the new list:
+
+```python
+[number * 2 for number in [1, 2, 3]]  # [2, 4, 6]
+```
+
+The `for` takes each original value. The first expression produces each new
+item. A fixed expression such as `0` produces one zero for each original value.
+These examples take a `list[int]` and build a new `list[int]`.
+
+Next, [00_list_comprehension_filter.py](00_list_comprehension_filter.py)
+adds one concept: `if` selects which values enter the new list.
+
+```text
+Take each number -> Check number > 2 -> Put passing values in the new list
+```
+
+Exercise: change `> 2` to `> 3`. Predict the output before running it.
+Question: which part decides whether a number is kept?
+Learner demonstrated filtering with `range(1, 11)` and `if number > 2`.
+
+### Range shorthand and the next small example
+
+`range(1, 11)` supplies integers from 1 through 10: the start is included,
+and the stop is excluded. It returns a `range` object you can iterate over.
+To create just the list, use `list(range(1, 11))`.
+The filtering script now documents this shorthand alongside the written-out list.
+
+[00_list_comprehension_range.py](00_list_comprehension_range.py) combines
+the parts already introduced: take each number, filter it, then calculate
+the value to put into the new list.
+
+```text
+range(1, 11) -> Keep numbers > 7 -> Multiply each by 2 -> [16, 18, 20]
+```
+
+The condition checks the original number, before multiplication.
+Exercise: change `number * 2` to `number + 10`. Predict the output, then run it.
+Question: does `if number > 7` check the original number or the calculated value?
+This combined example is prepared, not yet learner-confirmed.
+
+### From numbers to the retriever's rows
+
+[00_list_comprehension_rows.py](00_list_comprehension_rows.py) is the bridge
+to the `Document(...)` comprehension. The problem: search returns dictionaries
+with `content` and `source`, but the next component needs a different structure.
+This example builds a new dictionary per row and returns the list from a function.
+Both conversion functions take `list[dict]` and return a new `list[dict]`.
+
+```text
+matches (list of dictionaries)
+    -> for each row: read its values
+    -> build a dictionary with id, page_content, and nested metadata
+    -> return the new list
+```
+
+`row["content"]` reads a dictionary value. `{"source": row["source"]}` builds
+a new dictionary inside `metadata`. The whole outer dictionary is the first
+expression in the comprehension, even though it spans several lines.
+The script also shows the equivalent `for` loop with `append`.
+
+In your retriever, replace that dictionary expression with `Document(...)`:
+each iteration constructs a Document instead. The comprehension still collects
+one item per row, and `return` sends the completed list to the function's caller.
+No filtering happens in this comprehension.
+
+Exercise: add a third row, then predict the number of returned items.
+Question: which expression builds each new item, and which part repeats it?
+Learner confirmed that the dictionary expression occupies the same position
+as `number` in the simpler comprehension, then demonstrated both examples:
+
+```python
+[{} for number in range(1, 11) if number > 2]
+# [{}, {}, {}, {}, {}, {}, {}, {}]
+
+[{"value": number} for number in range(1, 11) if number > 2]
+# [{'value': 3}, {'value': 4}, {'value': 5}, {'value': 6},
+#  {'value': 7}, {'value': 8}, {'value': 9}, {'value': 10}]
+```
+
+Both produce eight items because numbers 3 through 10 pass the condition.
+Each iteration creates a separate dictionary. The first expression controls
+its contents: `{}` is empty; `{"value": number}` stores the current number.
+The rows script includes these runnable examples. Independent modification
+of the retriever itself remains unconfirmed.
+
 ## Complete Day 4 learning order
 
 You explicitly requested all remaining Day 4 files together. They are prepared

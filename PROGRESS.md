@@ -21,6 +21,12 @@ Only update learning progress after the learner confirms understanding or comple
 
 ## Day 4 preparation
 
+- Learner confirmed that the first expression in a list comprehension decides
+  what goes into the new list, including a dictionary or Document constructor.
+  Learner demonstrated `range(1, 11)` with `if number > 2`, first building empty
+  dictionaries and then `{"value": number}` dictionaries. These examples and
+  the bridge to row conversion are documented in the Day 4 README and scripts.
+  Independent modification of the custom retriever remains unconfirmed.
 - Learner described Document as understood/easy and explicitly requested all remaining Day 4 examples together.
 - Scripts 02–09 are prepared and mentor-verified, not marked learner-completed.
 - Real local Ollama embeddings and a live pgvector query were verified using synthetic data in an isolated lab. No earlier RAG database was accessed or modified.
