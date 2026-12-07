@@ -19,6 +19,7 @@ def resolve_parents(children: list[Document], parents: dict[str, Document]) -> l
 
 
 def main() -> None:
+    # Notice how reports and account simulate the parents for this example.
     parents = {
         "reports": Document(id="reports", page_content="Download CSV reports from the exports screen. "
                             "Exported reports expire after seven days.", metadata={"source": "reports.txt"}),
