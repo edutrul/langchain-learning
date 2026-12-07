@@ -127,6 +127,7 @@ def main() -> None:
     print("Answer:", result["answer"])
     print("Sources:", [document.metadata["source"] for document in result["documents"]])
     print("Summary:", result["summary"])
+    print(result.__str__())
 
 
 if __name__ == "__main__":

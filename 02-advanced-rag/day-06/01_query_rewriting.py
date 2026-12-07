@@ -34,6 +34,7 @@ def main() -> None:
     print("Original question:", result["question"])
     print("Search query:", result["search_query"])
     print("Original input unchanged:", "search_query" not in request)
+    print(result.__str__())
 
 
 if __name__ == "__main__":
