@@ -67,7 +67,7 @@ def main() -> None:
     for query, matches in zip(result["queries"], result["rankings"], strict=True):
         print("Query:", query, "->", [document.id for document in matches])
     print("Unique IDs:", [document.id for document in result["documents"]])
-
+    print(result.__str__())
 
 if __name__ == "__main__":
     main()
