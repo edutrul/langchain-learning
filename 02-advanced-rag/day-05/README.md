@@ -6,8 +6,8 @@ For a minimal `prompt | model` example, open
 ## Supporting examples — reading order
 
 The `00_` files are small supporting examples. Use this order rather than
-alphabetical order. Keep the existing filenames so editor tabs and links stay
-valid. Study one example at a time and pause until it makes sense.
+alphabetical order. Filenames describe the concept each example demonstrates.
+Study one example at a time and pause until it makes sense.
 
 | Order | File | Focus |
 | --- | --- | --- |
@@ -16,19 +16,29 @@ valid. Study one example at a time and pause until it makes sense.
 | 3 | [00_preparing_messages.py](00_preparing_messages.py) | Fill a prompt without calling an LLM |
 | 4 | [00_free_response.py](00_free_response.py) | A model response as an `AIMessage` |
 | 5 | [00_prompt_model.py](00_prompt_model.py) | Connect prompt and model with `\|`, or call them explicitly |
-| 6 | [00_runnables_example.py](00_runnables_example.py) | Compare `\|`, `.pipe()`, and `RunnableSequence` using arithmetic |
-| 7 | [00_runnable.py](00_runnable.py) | Give the same input to two parallel functions |
+| 6 | [00_sequence_composition.py](00_sequence_composition.py) | Compare `\|`, `.pipe()`, and `RunnableSequence` using arithmetic |
+| 7 | [00_runnable_parallel.py](00_runnable_parallel.py) | Give the same input to two parallel functions |
 | 8 | [00_free_response_as_json.py](00_free_response_as_json.py) | JSON content inside a model message |
 | 9 | [00_structured_output.py](00_structured_output.py) | Prompt, generated values, and a validated `Relevance` object |
-| 10 | [00_structured_output2.py](00_structured_output2.py) | Inspect raw JSON, parsed fields, and the schema |
-| 11 | [00_structured_output3.py](00_structured_output3.py) | Apply structured output to query metadata |
+| 10 | [00_structured_relevance_scales.py](00_structured_relevance_scales.py) | Inspect raw JSON, parsed fields, and the schema |
+| 11 | [00_structured_query_analysis.py](00_structured_query_analysis.py) | Apply structured output to query metadata |
 | 12 | [00_zip.py](00_zip.py) | Pair documents with their generated grades |
-| 13 | [00_additional_methods_basic.py](00_additional_methods_basic.py) | Additional `zip()` practice |
+| 13 | [00_zip_additional_examples.py](00_zip_additional_examples.py) | Additional `zip()` practice |
 | 14 | [00_dictionary_unpacking.py](00_dictionary_unpacking.py) | Combine dictionary fields |
 | 15 | [00_iterable_unpacking.py](00_iterable_unpacking.py) | Unpack an iterable |
 | 16 | [00_copy.py](00_copy.py) | Copy objects before changing metadata |
 | 17 | [00_sorted.py](00_sorted.py) | Order results using a sorting key |
-| 18 | [runnable_pipeline.py](runnable_pipeline.py) | Add fields while preserving the input state |
+| 18 | [00_assign_independent_fields.py](00_assign_independent_fields.py) | Add fields while preserving the input state |
+| 19 | [00_assign_dependent_fields.py](00_assign_dependent_fields.py) | Use a field created by an earlier assign step |
+
+For a focused placeholder example, use
+[05_prompt_placeholder_filling.py](05_prompt_placeholder_filling.py) after
+the assign examples. It shows `dict -> enriched dict -> StringPromptValue`,
+without calling a model. Predict which dictionary keys fill `{question}`,
+`{context}`, and `{sources}` before running it.
+
+For a more verbose version of the first retrieval exercise, use
+[01_parallel_retrieval_debugging.py](01_parallel_retrieval_debugging.py).
 
 ### Where do `score` and `reason` come from?
 
