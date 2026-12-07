@@ -95,6 +95,18 @@ def main() -> None:
             return "I do not know from these sources."
         return answer_chain.invoke({"question": state["question"], "context": state["context"]})
 
+    def summarize(state: dict):
+        print("summarizing...:")
+        print(state["question"])
+        print(state["product"])
+        print(state["candidates"])
+        print(state["documents"])
+        print(state["context"])
+        print(state["answer"])
+        print("finish summarizing...")
+
+        return "My summary"
+
     retrieval = RunnableParallel(lexical=RunnableLambda(lexical), semantic=RunnableLambda(semantic))
     pipeline = (
         RunnablePassthrough.assign(candidates=retrieval | RunnableLambda(fuse))
@@ -104,6 +116,8 @@ def main() -> None:
             for document in state["documents"]
         )))
         | RunnablePassthrough.assign(answer=RunnableLambda(answer))
+        | RunnablePassthrough.assign(summary=RunnableLambda(summarize))
+
     )
     result = pipeline.invoke({"question": "How do I download a CSV report?", "product": "alpha"})
     print("Original question:", result["question"])
@@ -112,6 +126,7 @@ def main() -> None:
     print("Context:\n" + result["context"])
     print("Answer:", result["answer"])
     print("Sources:", [document.metadata["source"] for document in result["documents"]])
+    print("Summary:", result["summary"])
 
 
 if __name__ == "__main__":
