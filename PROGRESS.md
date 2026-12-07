@@ -60,4 +60,37 @@ Only update learning progress after the learner confirms understanding or comple
 - All eight Day 6 scripts were mentor-run successfully. The citation example produced verified extractive output for the supported question and abstained for the unsupported fee question in the observed run. Query variants retrieved both relevant passages after separating the two question aspects.
 - Deterministic regression suite: 10 passing checks covering RRF, metadata scope, multi-query identity, compression provenance, parent resolution, context budgets, citation checks, claim grounding and evaluation arithmetic. Tests do not use Ollama.
 - Existing gemma3:4b and nomic-embed-text:v1.5 models were reused. No new dependencies, model downloads, paid services, cloud tracing, or existing database access were needed for this preparation.
-- Day 6 is prepared for later review, not learner-completed. Earlier pending items and the Day 3 fake-model exercise remain open. Day 7 is not started.
+- Day 6 is prepared for later review, not learner-completed. Earlier pending items and the Day 3 fake-model exercise remain open. Day 7 study has not started; see the separate preparation record below.
+
+## Days 7–9 preparation
+
+- Learner explicitly requested completion of the `03-agents` materials and its
+  days together. This authorizes preparation, not a change to current day or
+  confirmation of understanding.
+- Day 7 has four independent scripts: tool definitions/schemas, message fixtures,
+  real local tool requests, and the manual execution loop before `create_agent`.
+- Day 8 has four independent scripts: multi-tool agents, custom state,
+  structured final responses, and middleware with dynamic runtime prompts.
+- Day 9 has six files: expected tool errors, model/tool budgets, permissions and
+  hostile-content fixtures, simulated human approval, a local MCP server, and
+  a client with direct and agent execution modes.
+- All eight Day 7–8 scripts were run successfully, using installed local
+  `qwen3:8b` where inference is needed. Tool-capable Qwen3 was reused because
+  the installed Gemma 3 models do not advertise tool support.
+- Day 9 scripts were run successfully: both call budgets stopped looping,
+  forbidden requests were denied, rejection produced zero simulated writes,
+  approval produced one, and MCP worked directly and through local Ollama.
+- Scripted-model failure tests are explicitly distinguished from actual model
+  decisions. The MCP companion server is verified via its client, not by leaving
+  a standalone stdio server running.
+- Added only the direct dependency `mcp==2.3.0` and its required dependencies to
+  the existing virtual environment; existing framework versions were preserved.
+  The MCP lesson uses stable SDK APIs with an explicit LangChain wrapper because
+  LangChain's newer MCP adapter namespace is currently beta.
+- Cloud tracing remains disabled. No paid API, model download, real ticket
+  service, private data, legal citation, or CHANIN capstone was used.
+- Lesson READMEs contain ordered explanations, types, diagrams, native Python
+  comparisons, exercises, assessment questions, sources, and observed outputs.
+- The full regression suite now passes 18 checks, including eight new agent/MCP
+  checks. Dependency compatibility and lesson-file links were also verified.
+- Learner mastery of Days 7–9 remains pending. Day 10 is not implemented.

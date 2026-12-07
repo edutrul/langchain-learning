@@ -11,3 +11,6 @@ pgvector==0.5.1
 
 # Day 5 lexical retrieval.
 rank-bm25==0.2.2
+
+# Day 9 local MCP client and server (stable SDK).
+mcp==2.3.0

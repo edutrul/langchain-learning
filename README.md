@@ -61,10 +61,18 @@ chat model through local Ollama where indicated in the daily guides. PostgreSQL
 is not required for these days. Some scripts perform no inference at all.
 The daily READMEs include exercises, input/output types and observed output.
 
+[Agents and tool calling](03-agents/README.md) now includes the prepared Day 7–9
+lessons: a manual tool loop, modern `create_agent`, state, middleware, structured
+agent responses, reliability, simulated review, and local MCP integration.
+These use the already installed tool-capable `qwen3:8b` for inference and the
+stable `mcp==2.3.0` SDK for the separate local service. Preparation does not mark
+learner completion or advance the current day.
+
 ## Deterministic checks
 
-The retrieval-workflow checks run without services and are also discoverable by
-pytest. No extra testing dependency is required for this standard-library command:
+The 18 retrieval and agent checks run without Ollama or external services and
+are also discoverable by pytest. MCP checks use an in-process synthetic server.
+No extra testing dependency is required for this standard-library command:
 
 ```bash
 rtk proxy .venv/bin/python -m unittest discover -s tests -v
@@ -73,7 +81,8 @@ rtk proxy .venv/bin/python -m unittest discover -s tests -v
 ## Dependencies
 
 `requirements.txt` pins the direct dependencies for the prepared lessons:
-LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg, pgvector and rank-bm25.
+LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg, pgvector,
+rank-bm25 and the MCP SDK.
 `requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
 LangGraph and LangSmith packages are dependencies of LangChain; their presence
