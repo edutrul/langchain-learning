@@ -8,3 +8,6 @@ chonkie==1.7.0
 numpy==2.5.5
 psycopg[binary]==3.3.9
 pgvector==0.5.1
+
+# Day 5 lexical retrieval.
+rank-bm25==0.2.2

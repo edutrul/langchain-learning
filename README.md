@@ -46,12 +46,34 @@ tags and metadata in a local string-processing example. Later exercises remain i
 Documents, loaders, splitters, embeddings, vector stores, retrievers, custom
 adapters, Chonkie and a live isolated pgvector integration. Its guide lists
 service prerequisites and PostgreSQL lab start/stop commands.
+[Day 5](02-advanced-rag/day-05/README.md) contains six ordered scripts:
+parallel BM25/semantic retrieval, custom RRF, metadata filtering, local LLM
+reranking, question/context/source preservation and a hybrid LCEL answer pipeline.
+[Day 6](02-advanced-rag/day-06/README.md) contains eight ordered scripts:
+query rewriting, multi-query retrieval, contextual compression, parent-child
+retrieval, context budgets, citation generation, grounding validation and labeled
+retrieval evaluation. Both days were prepared together at explicit learner request.
+All examples are independent, use synthetic data and keep cloud tracing disabled.
 No concepts or exercises are marked complete before learner confirmation.
+
+Days 5–6 use the existing `nomic-embed-text:v1.5` embedding model and `gemma3:4b`
+chat model through local Ollama where indicated in the daily guides. PostgreSQL
+is not required for these days. Some scripts perform no inference at all.
+The daily READMEs include exercises, input/output types and observed output.
+
+## Deterministic checks
+
+The retrieval-workflow checks run without services and are also discoverable by
+pytest. No extra testing dependency is required for this standard-library command:
+
+```bash
+rtk proxy .venv/bin/python -m unittest discover -s tests -v
+```
 
 ## Dependencies
 
 `requirements.txt` pins the direct dependencies for the prepared lessons:
-LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg and pgvector.
+LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg, pgvector and rank-bm25.
 `requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
 LangGraph and LangSmith packages are dependencies of LangChain; their presence
