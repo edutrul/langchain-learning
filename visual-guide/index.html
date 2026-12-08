@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2a">
+  <title>Flow Atlas · LangChain & LangGraph</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to visualization</a>
+  <aside id="sidebar" aria-label="Chapter navigation">
+    <button id="close-menu" class="icon-button sidebar-close" aria-label="Close chapters">×</button>
+    <a class="brand" href="#day-1"><span class="brand-mark" aria-hidden="true">⌁</span><span>Flow Atlas<small>LANGCHAIN & LANGGRAPH</small></span></a>
+    <div class="sidebar-intro">Follow the idea.<br>Watch the flow.</div>
+    <nav id="chapters" aria-label="Days 1 through 12"></nav>
+    <div class="sidebar-foot"><span class="local-dot"></span> Local visual guide<span>Days 1–12 · illustrative simulations</span></div>
+  </aside>
+  <div id="backdrop" hidden></div>
+  <main id="main">
+    <header class="topbar">
+      <button id="menu" class="icon-button" aria-label="Open chapters" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="breadcrumb">THE LEARNING LIBRARY <span>/</span> <strong id="phase-label"></strong></div>
+      <span class="edition">A VISUAL COMPANION</span>
+    </header>
+    <section class="intro" aria-labelledby="chapter-title">
+      <div class="eyebrow" id="day-label"></div>
+      <div class="title-row"><h1 id="chapter-title"></h1><span id="chapter-count"></span></div>
+      <p id="chapter-description"></p>
+    </section>
+    <div class="scenario-row"><div id="scenarios" role="group" aria-label="Visual scenarios"></div><span class="scenario-hint">Choose a flow to explore</span></div>
+    <section class="workspace" aria-label="Animated concept walkthrough">
+      <div class="stage-heading"><div><span class="stage-label">THE FLOW</span><h2 id="scenario-title"></h2></div><span class="simulation-label">ILLUSTRATIVE · NO LIVE MODEL</span></div>
+      <div id="variants" class="variants" role="group" aria-label="Compare flow paths" hidden></div>
+      <div class="diagram-wrap"><svg id="diagram" viewBox="0 0 1040 440" role="group" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title"></title><desc id="diagram-desc"></desc></svg></div>
+      <div class="stage-caption"><span id="diagram-caption"></span><span>Click a component to inspect its step</span></div>
+      <div class="transport">
+        <div class="transport-actions"><button id="restart" class="icon-button" aria-label="Restart this flow" title="Restart">↺</button><button id="previous" class="icon-button" aria-label="Previous step" title="Previous step">‹</button><button id="play" class="play-button" aria-label="Play animation"><span aria-hidden="true">▶</span><span>Play flow</span></button><button id="next" class="icon-button" aria-label="Next step" title="Next step">›</button></div>
+        <div id="timeline" class="timeline" role="group" aria-label="Walkthrough steps"></div>
+        <div class="speed-control"><label for="speed">Pace</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select></div>
+      </div>
+    </section>
+    <section class="explanation" aria-label="Current step details">
+      <div class="narrative" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="step-counter"></div><h2 id="step-title"></h2><p id="step-body"></p><div class="insight"><span>KEEP IN MIND</span><p id="insight"></p></div></div>
+      <div class="inspector"><div class="inspector-title">What moves through this step</div><div class="value-row"><span>RECEIVES</span><p id="input"></p></div><div class="value-row"><span>PRODUCES</span><p id="output"></p></div><div class="value-row state-row"><span id="state-label">CURRENT STATE</span><p id="state"></p></div></div>
+    </section>
+    <footer><div>Explore at your own pace.<span>Space to play / pause · Left / Right to step</span></div><div class="chapter-controls"><button id="prev-chapter">Previous chapter</button><button id="next-chapter">Next chapter</button></div></footer>
+    <p class="scope-note">A conceptual companion to the repository lessons. Values and model choices are authored examples, not live execution or learning-completion records. LangSmith is reserved for a later guide.</p>
+  </main>
+</body>
+</html>

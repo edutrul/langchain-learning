@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2a">
+  <title>Flow Atlas · LangChain & LangGraph</title>
+  <style>
+:root{--ink:#182b3c;--muted:#627382;--accent:#087e83;--line:#e2e8ed;--paper:#f5f7f9;--dark:#101d2a;--bright:#64ded0;--sidebar:248px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,select,a{-webkit-tap-highlight-color:transparent}button,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid #099c9e;outline-offset:4px}button{border:0}a{color:inherit}.skip{position:fixed;top:-60px;left:20px;background:white;padding:12px;z-index:30}.skip:focus{top:12px}#sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;background:#fff;border-right:1px solid var(--line);padding:32px 22px 20px;display:flex;flex-direction:column;z-index:20;overflow-y:auto}.brand{text-decoration:none;display:flex;align-items:center;gap:11px;font-size:23px;font-weight:750;letter-spacing:-1px}.brand-mark{background:var(--ink);color:var(--bright);width:35px;height:39px;border-radius:10px;display:grid;place-items:center;font-size:33px;font-weight:400}.brand small{display:block;letter-spacing:1.5px;font-size:9px;margin-top:6px;font-weight:600;color:var(--muted)}.sidebar-intro{font-size:20px;line-height:1.45;letter-spacing:-.5px;margin:32px 9px 25px;color:#74818d}nav{flex:1}.nav-group{margin-bottom:20px}.nav-group h2{font-size:10px;color:#8a98a4;letter-spacing:1.6px;font-weight:650;margin:0 10px 8px}.chapter-link{display:flex;align-items:center;gap:11px;text-decoration:none;padding:10px;border-radius:7px;margin-bottom:3px;font-size:13px;color:#647483;transition:background .2s,color .2s}.chapter-link:hover{background:#f2f6f7}.chapter-link[aria-current=page]{color:#086f73;background:#eaf5f4;font-weight:650}.chapter-link .day-number{font-size:11px;opacity:.7;width:18px;font-variant-numeric:tabular-nums}.chapter-link[aria-current=page] .day-number{opacity:1}.sidebar-foot{font-size:11px;color:#6d7f8d;margin:10px 9px 0;line-height:1.8}.sidebar-foot>span:last-child{display:block;font-size:10px;color:#909da7}.local-dot{display:inline-block;width:5px;height:5px;background:var(--accent);border-radius:50%;margin-right:6px}main{margin-left:var(--sidebar);max-width:1800px}.topbar{height:72px;padding:0 44px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.breadcrumb{font-size:10px;font-weight:600;letter-spacing:1.3px;color:#86939e;display:flex;gap:15px;align-items:center}.breadcrumb strong{font-weight:550;color:#526675;letter-spacing:.2px;font-size:12px}.edition{font-size:9px;letter-spacing:1.5px;color:#8997a2}.intro{padding:34px 44px 25px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--accent);font-weight:700}.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:20px}h1{font-size:clamp(30px,3.1vw,47px);font-weight:600;letter-spacing:-1.8px;line-height:1.18;margin:10px 0 13px}.title-row>span{font-size:12px;color:#96a2ac;white-space:nowrap}.intro>p{margin:0;max-width:740px;line-height:1.6;font-size:15px;color:var(--muted)}.scenario-row{padding:0 44px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}#scenarios{display:flex;gap:6px;flex-wrap:wrap}#scenarios button{background:transparent;color:#6b7c8b;padding:9px 13px;border-radius:6px;font-size:12px;border:1px solid transparent}#scenarios button[aria-pressed=true]{background:white;color:var(--ink);border-color:#dce5e9;box-shadow:0 2px 3px #20394905}#scenarios button:hover{color:var(--accent)}.scenario-hint{font-size:11px;color:#95a0a9;white-space:nowrap}.workspace{margin:0 44px;border-radius:12px;overflow:hidden;background:var(--dark);box-shadow:0 9px 25px #172e4010}.stage-heading{padding:23px 28px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}.stage-label{font-size:9px;letter-spacing:1.7px;color:#7c94a5}.stage-heading h2{font-size:17px;font-weight:500;letter-spacing:-.2px;color:#e5edf2;margin:7px 0 0}.simulation-label{font-size:9px;letter-spacing:1.2px;color:#78909f;white-space:nowrap}.diagram-wrap{background-image:radial-gradient(#7592a31c .8px,transparent .8px);background-size:18px 18px;overflow:hidden}#diagram{display:block;width:100%;height:auto;max-height:380px;min-height:230px}.edge{fill:none;stroke:#365063;stroke-width:1.5;transition:stroke .3s}.edge.active{stroke:var(--bright);stroke-width:2;stroke-dasharray:7 7;animation:dash 1s linear infinite}.edge-label{fill:#7f9aab;font-size:12px}.node{cursor:pointer}.node rect{fill:#172a3b;stroke:#3b5365;stroke-width:1.2;transition:fill .25s,stroke .25s}.node:hover rect{stroke:#91b6c1}.node.completed rect{fill:#17343d;stroke:#31716f}.node.active rect{fill:#163f46;stroke:#69e4d8;stroke-width:1.8;filter:drop-shadow(0 0 12px #4ad8c91a)}.node-label{fill:#e3ebef;font-size:16px;font-weight:550;letter-spacing:-.2px;pointer-events:none}.node-type{fill:#829aa9;font-size:11px;pointer-events:none}.node.active .node-type{fill:#8ed7d1}.node-badge{fill:#6b8393;font-size:10px;letter-spacing:1px}.node.active .node-badge{fill:var(--bright)}.stage-caption{padding:0 28px 20px;display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#7e97a6}.stage-caption>span:first-child{color:#a0babf}.transport{background:#fff;display:flex;align-items:center;gap:22px;padding:15px 20px;min-height:72px}.transport-actions{display:flex;align-items:center;gap:6px}.icon-button{font-size:24px;width:32px;height:36px;background:transparent;color:#7c8b97;display:grid;place-items:center;border-radius:6px;line-height:1}.icon-button:hover{background:#eaf1f3;color:var(--accent)}.play-button{display:flex;align-items:center;gap:9px;border-radius:7px;background:var(--ink);color:white;padding:11px 17px;font-size:12px;min-width:118px;justify-content:center}.play-button:hover{background:#24505a}.play-button>span:first-child{font-size:10px}.timeline{flex:1;display:flex;gap:5px;min-width:50px}.timeline button{height:29px;flex:1;min-width:6px;background:transparent;padding:10px 0}.timeline button::after{content:"";height:3px;background:#e2e9ed;display:block;border-radius:5px;transition:background .2s,transform .2s}.timeline button.past::after{background:#8ec9c6}.timeline button[aria-pressed=true]::after{background:var(--accent);transform:scaleY(1.6)}.speed-control{display:flex;align-items:center;gap:8px;font-size:11px;color:#8797a2}.speed-control select{font-size:12px;background:#f4f7f8;border:0;border-radius:5px;color:#485f6e;padding:8px;cursor:pointer}.explanation{display:grid;grid-template-columns:1.25fr 1fr;padding:30px 44px 0;gap:45px}.narrative h2{margin:10px 0 12px;font-weight:550;font-size:25px;letter-spacing:-.7px;line-height:1.25}.narrative>p{font-size:14px;line-height:1.8;color:#61717f;margin:0;min-height:76px}.insight{margin-top:23px;padding-left:14px;border-left:2px solid #a9cdcb}.insight>span{font-size:9px;letter-spacing:1.3px;color:#7e959e}.insight p{font-size:12px;line-height:1.7;color:#71838f;margin:7px 0 0}.inspector{border-left:1px solid #dde5ea;padding-left:30px}.inspector-title{font-size:12px;font-weight:650;margin-bottom:12px;color:#526775}.value-row{display:grid;grid-template-columns:82px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #e3e9ed;align-items:baseline}.value-row>span{font-size:9px;letter-spacing:1px;color:#8998a4}.value-row p{font-size:13px;line-height:1.65;margin:0;white-space:pre-line;color:#405768}.state-row{border-bottom:0}.state-row p{color:var(--accent)}footer{margin:35px 44px 0;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:12px;color:#6f8290}footer>div>span{display:block;font-size:10px;color:#96a2ab;margin-top:5px}.chapter-controls{display:flex;gap:10px}.chapter-controls button{background:transparent;border:1px solid #dbe3e8;color:#607583;font-size:11px;padding:10px 13px;border-radius:5px}.chapter-controls button:hover{border-color:var(--accent);color:var(--accent)}.scope-note{font-size:10px;line-height:1.7;margin:0 44px 25px;color:#95a1aa;max-width:750px}#menu{display:none}.reveal{animation:reveal .3s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes dash{to{stroke-dashoffset:-28}}
+@media(min-width:1600px){.intro,.topbar{padding-left:64px;padding-right:64px}.scenario-row{padding-left:64px;padding-right:64px}.workspace{margin-left:64px;margin-right:64px}.explanation{padding-left:64px;padding-right:64px}#diagram{max-height:440px}}
+@media(max-width:1150px){:root{--sidebar:210px}#sidebar{padding:28px 14px}.brand{font-size:21px}.sidebar-intro{font-size:18px}.chapter-link{font-size:12px}.topbar{padding:0 28px}.intro{padding:28px 28px 22px}.scenario-row{padding:0 28px}.scenario-hint,.edition{display:none}.workspace{margin:0 28px}.explanation{padding:28px 28px 0;gap:25px}.inspector{padding-left:22px}.transport{gap:12px}.speed-control label{display:none}footer{margin-left:28px;margin-right:28px}.scope-note{margin-left:28px;margin-right:28px}.stage-caption>span:last-child{display:none}.value-row{grid-template-columns:70px 1fr;gap:12px}}
+@media(max-width:820px){:root{--sidebar:248px}#sidebar{transform:translateX(-100%);transition:transform .2s}body.menu-open #sidebar{transform:translateX(0)}main{margin-left:0}#menu{display:grid}#backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#10233466;z-index:19}.topbar{height:60px;justify-content:flex-start;gap:15px;padding:0 20px}.breadcrumb{font-size:9px;gap:10px}.breadcrumb strong{font-size:11px}.intro{padding:26px 20px 20px}.title-row h1{font-size:35px}.title-row>span{font-size:10px}.intro>p{font-size:14px}.scenario-row{padding:0 20px}.workspace{margin:0 20px}.stage-heading{padding:20px 20px 0}.stage-heading h2{font-size:15px}.simulation-label{font-size:8px;letter-spacing:.5px}.stage-caption{padding-left:20px;padding-right:20px}.explanation{padding:26px 20px 0}.narrative h2{font-size:22px}.transport{padding:12px;gap:10px}.speed-control select{font-size:11px;padding:8px 4px}.play-button{padding:11px 12px;min-width:105px}.icon-button{width:27px}footer{margin:27px 20px 0}.scope-note{margin-left:20px;margin-right:20px}}
+@media(max-width:570px){.breadcrumb{letter-spacing:.5px}.title-row h1{font-size:30px;letter-spacing:-1px}.title-row>span{display:none}.scenario-row{margin-bottom:12px}#scenarios button{padding:8px 10px;font-size:11px}.workspace{margin:0 12px;border-radius:9px}.simulation-label{display:none}.stage-heading{padding:18px 18px 0}.stage-heading h2{font-size:14px}#diagram{min-height:0;height:260px}.diagram-wrap{overflow-x:auto}#diagram{width:710px;max-width:none}.transport{flex-wrap:wrap;justify-content:space-between;gap:4px 14px}.transport-actions{gap:6px}.timeline{flex-basis:100%;order:3;padding:0 6px}.speed-control select{font-size:12px}.explanation{grid-template-columns:1fr;gap:25px}.narrative>p{min-height:0}.inspector{padding:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.value-row{grid-template-columns:80px 1fr}.narrative h2{font-size:24px}.insight{margin-top:18px}footer{align-items:flex-start;flex-direction:column}.chapter-controls{width:100%;justify-content:space-between}.stage-caption{font-size:10px;padding:0 18px 15px}.scope-note{font-size:10px}.node-label{font-size:17px}.node-type{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the current explanation near the animation at desktop sizes. */
+.sidebar-close{display:none}.chapter-link{font-size:14px;line-height:1.3}.variants{padding:15px 28px 0;display:flex;gap:8px}.variants[hidden]{display:none}.variants button{font-size:11px;background:#1b2e3c;color:#9db5c0;border:1px solid #344d5f;border-radius:5px;padding:7px 11px}.variants button[aria-pressed=true]{color:#8be9dd;border-color:#4c9c98;background:#17414a}#diagram{max-height:350px;height:350px}#diagram.single-row{height:280px;max-height:280px}.node-label{font-size:17px}.node-type{font-size:12px}
+@media(min-width:1600px){#diagram{max-height:350px}}
+@media(max-width:820px){.sidebar-close{display:grid;position:absolute;right:12px;top:10px}.variants{padding-left:20px;padding-right:20px}}
+@media(max-width:570px){#diagram,#diagram.single-row{height:260px;max-height:none}.variants{padding-left:18px;padding-right:18px}.chapter-link{font-size:14px}}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to visualization</a>
+  <aside id="sidebar" aria-label="Chapter navigation">
+    <button id="close-menu" class="icon-button sidebar-close" aria-label="Close chapters">×</button>
+    <a class="brand" href="#day-1"><span class="brand-mark" aria-hidden="true">⌁</span><span>Flow Atlas<small>LANGCHAIN & LANGGRAPH</small></span></a>
+    <div class="sidebar-intro">Follow the idea.<br>Watch the flow.</div>
+    <nav id="chapters" aria-label="Days 1 through 12"></nav>
+    <div class="sidebar-foot"><span class="local-dot"></span> Local visual guide<span>Days 1–12 · illustrative simulations</span></div>
+  </aside>
+  <div id="backdrop" hidden></div>
+  <main id="main">
+    <header class="topbar">
+      <button id="menu" class="icon-button" aria-label="Open chapters" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="breadcrumb">THE LEARNING LIBRARY <span>/</span> <strong id="phase-label"></strong></div>
+      <span class="edition">A VISUAL COMPANION</span>
+    </header>
+    <section class="intro" aria-labelledby="chapter-title">
+      <div class="eyebrow" id="day-label"></div>
+      <div class="title-row"><h1 id="chapter-title"></h1><span id="chapter-count"></span></div>
+      <p id="chapter-description"></p>
+    </section>
+    <div class="scenario-row"><div id="scenarios" role="group" aria-label="Visual scenarios"></div><span class="scenario-hint">Choose a flow to explore</span></div>
+    <section class="workspace" aria-label="Animated concept walkthrough">
+      <div class="stage-heading"><div><span class="stage-label">THE FLOW</span><h2 id="scenario-title"></h2></div><span class="simulation-label">ILLUSTRATIVE · NO LIVE MODEL</span></div>
+      <div id="variants" class="variants" role="group" aria-label="Compare flow paths" hidden></div>
+      <div class="diagram-wrap"><svg id="diagram" viewBox="0 0 1040 440" role="group" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title"></title><desc id="diagram-desc"></desc></svg></div>
+      <div class="stage-caption"><span id="diagram-caption"></span><span>Click a component to inspect its step</span></div>
+      <div class="transport">
+        <div class="transport-actions"><button id="restart" class="icon-button" aria-label="Restart this flow" title="Restart">↺</button><button id="previous" class="icon-button" aria-label="Previous step" title="Previous step">‹</button><button id="play" class="play-button" aria-label="Play animation"><span aria-hidden="true">▶</span><span>Play flow</span></button><button id="next" class="icon-button" aria-label="Next step" title="Next step">›</button></div>
+        <div id="timeline" class="timeline" role="group" aria-label="Walkthrough steps"></div>
+        <div class="speed-control"><label for="speed">Pace</label><select id="speed"><option value="6500">Slow</option><option value="4200" selected>Normal</option><option value="2400">Fast</option></select></div>
+      </div>
+    </section>
+    <section class="explanation" aria-label="Current step details">
+      <div class="narrative" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="step-counter"></div><h2 id="step-title"></h2><p id="step-body"></p><div class="insight"><span>KEEP IN MIND</span><p id="insight"></p></div></div>
+      <div class="inspector"><div class="inspector-title">What moves through this step</div><div class="value-row"><span>RECEIVES</span><p id="input"></p></div><div class="value-row"><span>PRODUCES</span><p id="output"></p></div><div class="value-row state-row"><span id="state-label">CURRENT STATE</span><p id="state"></p></div></div>
+    </section>
+    <footer><div>Explore at your own pace.<span>Space to play / pause · Left / Right to step</span></div><div class="chapter-controls"><button id="prev-chapter">Previous chapter</button><button id="next-chapter">Next chapter</button></div></footer>
+    <p class="scope-note">A conceptual companion to the repository lessons. Values and model choices are authored examples, not live execution or learning-completion records. LangSmith is reserved for a later guide.</p>
+  </main>
+<script>
+/* Authored teaching scenarios. No inference, network calls or learner scoring. */
+'use strict';
+const N = (id, label, type, x, y) => ({id, label, type, x, y});
+const S = (focus, title, body, input, output, state, links = []) => ({focus:focus.split(' '), title, body, input, output, state, links});
+const E = (from, to, label = '') => ({from, to, label});
+const scene = (name, title, caption, insight, nodes, edges, steps) => ({name, title, caption, insight, nodes, edges, steps});
+const line = (...items) => items.map(([id,label,type],i) => N(id,label,type,[40,300,560,820,820,560,300,40][i], items.length <= 4 ? 170 : i<4 ? 80 : 290));
+const chain = (...ids) => ids.slice(1).map((id,i)=>E(ids[i],id));
+const forkNodes = (first, upper, lower, join, last) => [N(...first,40,180), N(...upper,300,65), N(...lower,300,290), N(...join,560,180), N(...last,820,180)];
+
+const CHAPTERS = [
+{day:1,group:'LangChain foundations',short:'Models & pipelines',title:'From a question to an answer',description:'LangChain gives prompts, models and transformations a shared way to connect. Watch the shape of the data change at each boundary.',scenes:[
+scene('The basic pipeline','A prompt, a model, a readable answer','One component’s output becomes the next component’s input.','LCEL composes components; it does not make the model more knowledgeable. A model response is a message before you extract its text.',
+line(['question','Your question','Input values'],['prompt','Prompt template','ChatPromptTemplate'],['model','Local model','ChatOllama'],['parser','Readable answer','StrOutputParser']),chain('question','prompt','model','parser'),[
+S('question','Start with the user’s intent','The application receives a question. At this point, no prompt has been rendered and no model has run.','Text: “How do I export a report?”','Named input: the user’s question','Request received'),
+S('prompt','Fill the prompt’s placeholders','The template combines reusable instructions with this question, producing a sequence of role-labelled messages.','Question plus fixed support instructions','Chat prompt value containing system and human messages','Prompt ready',['question>prompt']),
+S('model','Send messages to local Ollama','The provider integration translates the shared model interface into a request to Ollama. Generation happens in the model, not in the prompt template.','Chat prompt value / message sequence','AIMessage containing generated text and metadata','Illustrative response: “Choose Export, then CSV.”',['prompt>model']),
+S('parser','Extract the text','The string output parser turns the model message into plain text for the next component or the user interface.','AIMessage','String: “Choose Export, then CSV.”','Pipeline complete',['model>parser'])]),
+scene('Three execution modes','Same pipeline, different delivery','Whole result · multiple inputs · incremental chunks','Streaming depends on component support. A component that buffers its input can delay downstream chunks.',
+line(['one','One request','Invoke'],['many','Several requests','Batch'],['stream','Incremental result','Stream']),[],[
+S('one','Wait for one complete result','A single invocation accepts one input and returns one complete output when the pipeline finishes.','One question','One final answer string','Caller waits for completion'),
+S('many','Process a collection of inputs','Batch accepts multiple inputs. The default interface returns a collection corresponding to input order; concurrency can be configured.','Three separate questions','Three complete answer strings','Multiple independent executions'),
+S('stream','Receive a result as it grows','Streaming yields chunks during execution. The UI can append supported output chunks rather than waiting for the full answer.','One question','Successive text chunks: “Choose ”, “Export”, “, then CSV.”','Partial output becomes visible before the final result')])]},
+
+{day:2,group:'LangChain foundations',short:'Composition & structure',title:'Give every output a shape',description:'Compose branches and preserve useful inputs, then validate the model’s response against an explicit contract.',scenes:[
+scene('Structured output','Instructions, generated values, validation','The schema describes the shape; the model still generates the values.','A valid schema does not prove that a generated fact is correct. Pydantic validation checks the declared contract, not the truth of the answer.',
+line(['schema','Response contract','Pydantic schema'],['model','Generate values','Structured model'],['validate','Validate fields','Pydantic'],['result','Typed result','Validated object']),chain('schema','model','validate','result'),[
+S('schema','Define what an answer must contain','The response contract defines a relevance score and the accepted range. It does not supply the score for a particular passage.','Field: score; integer; allowed range 0 through 3','A schema describing the expected response','Contract established'),
+S('model','Ask the model for matching values','Structured output connects the schema to the model call. The available enforcement method depends on the provider and model.','Question, passage and response schema','Illustrative generated value: score 3','Generated values are still model predictions',['schema>model']),
+S('validate','Check the response against the contract','With a Pydantic schema, the structured-output wrapper parses and validates the response. An out-of-range value raises a validation error rather than becoming a valid result.','Generated relevance score: 3','Validated relevance object','Score 9 would fail the declared range',['model>validate']),
+S('result','Pass a predictable value onward','The next component can read a known field instead of trying to interpret arbitrary prose.','Validated relevance object','Integer score available to the reranker','Shape is reliable; relevance quality still needs evaluation',['validate>result'])]),
+scene('Parallel & assign','Fan out, join, preserve, enrich','Both branches receive the same input; the join collects named outputs.','Parallel branches do not see each other’s outputs. A later assignment is needed when a new field depends on an earlier computed field.',
+forkNodes(['input','Original request','Question + product'],['context','Find context','Parallel branch'],['policy','Find policy','Parallel branch'],['join','Collect results','Named mapping'],['assign','Enriched request','Passthrough + assign']),[E('input','context'),E('input','policy'),E('context','join'),E('policy','join'),E('join','assign')],[
+S('input','Keep the original question available','The input includes the question and product scope. The surrounding assignment keeps these original fields while computing additional ones.','Question: export help; product: Alpha','Original request available to both branches','Original fields retained'),
+S('context policy','Run independent work side by side','RunnableParallel sends the same input to each named branch. Neither branch consumes the other branch’s unfinished result.','The same question and product for both branches','Context documents and a policy string','Two independent branch executions',['input>context','input>policy']),
+S('join','Collect branch results by name','The parallel result is a mapping with one field per branch. Both branch outputs must be available before this complete result is returned.','Context documents + policy text','Named result: context and policy','Branch outputs joined',['context>join','policy>join']),
+S('assign','Add results without dropping the input','Passthrough assignment merges computed fields into the input mapping. A subsequent assignment can now build a prompt from those new fields.','Original request + branch result','Question, product, context and policy together','Ready for a dependent formatting step',['join>assign'])])]},
+
+{day:3,group:'LangChain foundations',short:'Reliable execution',title:'Design the unhappy path',description:'Make failures, retries and limits explicit. Configuration and callbacks travel alongside the data without becoming the answer.',scenes:[
+scene('Retry & fallback','Try again, then switch','The retry wrapper exhausts its allowed attempts before the fallback receives control.','Retry only selected, recoverable errors. The wrapper order changes what gets retried and when the backup is reached.',
+line(['request','Request + config','Input and controls'],['primary','Primary attempt','Retry wrapper'],['backup','Backup component','Fallback wrapper'],['answer','Final result','Success or error']),[E('request','primary'),E('primary','primary','retry'),E('primary','backup','attempts exhausted'),E('backup','answer')],[
+S('request','Separate data from execution controls','The question is application data. Tags, metadata, callbacks and concurrency settings describe how the execution is managed or observed.','Question + run configuration','Data passed to the component; controls propagated','Callbacks observe start, end and error events'),
+S('primary','The first attempt fails','A selected temporary error is raised. The retry wrapper catches it according to its configured policy.','Original question','Temporary connection error','Attempt 1 failed',['request>primary']),
+S('primary','Retry the same operation','The wrapper makes another attempt with the input. This authored scenario assumes the retry also fails.','Same input','Another selected temporary error','Attempt budget exhausted',['primary>primary']),
+S('backup','Switch to the fallback','After retries are exhausted, the outer fallback wrapper tries an alternative component with a compatible input/output contract.','Same question','Illustrative backup answer','Backup succeeds',['primary>backup']),
+S('answer','Return the successful output','The caller receives the successful result. If every eligible alternative fails, an error propagates instead.','Backup result','Final answer','Recovered execution',['backup>answer'])]),
+scene('Timeout & concurrency','Bound how long and how much','An asynchronous deadline and a concurrency limit solve different problems.','A timeout requests cancellation of cooperative async work. It does not guarantee that a remote side effect or a blocking thread has stopped.',
+forkNodes(['queue','Request queue','Three inputs'],['a','Request A','Active slot 1'],['b','Request B','Active slot 2'],['limit','Deadline reached','Async cancellation'],['c','Request C','Next waiting input']),[E('queue','a'),E('queue','b'),E('a','limit'),E('b','limit'),E('limit','c')],[
+S('queue','Queue more work than active slots','Three independent requests are ready. The configured concurrency limit permits only two active calls in this illustration.','Requests A, B and C','A and B scheduled; C waiting','Active 2 · waiting 1'),
+S('a b','Execute within the concurrency bound','A and B can progress concurrently. Async waiting allows other tasks to run; it does not make a model generate tokens faster.','Two scheduled inputs','Two in-flight operations','Maximum active calls: 2',['queue>a','queue>b']),
+S('limit','Apply a deadline to an operation','Here A finishes, while B exceeds its async deadline and receives a cancellation request. The caller handles the timeout.','A completed; B still waiting','A result + timeout error for B','One success; one timeout',['a>limit','b>limit']),
+S('c','Use the available capacity','Once a slot is released, the next queued input can begin. Concurrency controls active work rather than guaranteeing a throughput target.','Waiting request C','C starts in a free slot','Results and errors must still be handled separately',['limit>c'])])]},
+
+{day:4,group:'Retrieval workflows',short:'Retrieval interfaces',title:'Connect your retrieval system',description:'Use LangChain’s interfaces around the retrieval work you already know. The key is the contract between each component.',scenes:[
+scene('Ingestion','From source material to a searchable store','Content and provenance travel together as Documents.','A Document is text plus metadata and optional identity. It is not itself an embedding, database row or legal source validation.',
+line(['source','Source material','Files / rows'],['loader','Documents','Loader'],['split','Smaller Documents','Splitter / adapter'],['embed','Vector representation','Embeddings'],['store','Searchable index','VectorStore']),chain('source','loader','split','embed','store'),[
+S('source','Start with the source','A public or synthetic file is available. A loader translates the source format into the common document interface.','Synthetic Alpha export guide','Source ready to read','No database access is required by this illustration'),
+S('loader','Represent text and provenance together','A loader produces Documents carrying page content and source metadata. Lazy loading can yield documents incrementally; collecting a list is a separate choice.','Source files','Documents with text, source and product metadata','Source identity preserved',['source>loader']),
+S('split','Adapt your existing chunking work','A splitter or Chonkie adapter returns smaller Documents. The framework contract matters here, rather than learning chunking theory again.','Long Documents','Chunk Documents with inherited provenance','Each chunk still identifies its source',['loader>split']),
+S('embed','Produce vectors through an interface','An embedding integration accepts document text and returns numerical vectors. Those vectors are stored alongside document identities.','List of chunk strings','List of numerical vectors','Ollama can provide local embeddings',['split>embed']),
+S('store','Store vectors with their Documents','The vector store manages indexing and search. An in-memory store and pgvector differ in persistence, but can expose similar retrieval contracts.','Vectors, Documents and IDs','Searchable store','The stored index is ready for queries',['embed>store'])]),
+scene('Retrieval contract','A question enters, Documents return','Your existing search can sit behind the same retriever interface.','A retriever retrieves. Generation is a later component, and a returned Document is not proof that the answer is supported.',
+line(['query','Question','String'],['retrieve','Retriever','Shared interface'],['search','Existing search','Custom / vector store'],['docs','Matching Documents','List of Documents']),chain('query','retrieve','search','docs'),[
+S('query','Receive a search question','The retriever’s input is a query string. Scope and search settings are configured by the application rather than invented by the model.','“How do I download CSV?”','Query for retrieval','Product scope: Alpha'),
+S('retrieve','Call a common interface','A retriever can wrap a vector store or adapt your own search. Callers consume the same basic query-to-Documents contract.','Query string','Search request delegated to the underlying system','Retriever abstraction selected',['query>retrieve']),
+S('search','Execute the existing implementation','A custom adapter can call your current search and convert returned rows into Documents with text and metadata.','Query + configured search scope','Search matches represented as rows or records','Underlying algorithm remains your choice',['retrieve>search']),
+S('docs','Return evidence for downstream use','The retriever returns a list of Documents. A later component decides how much context to use and whether generation should proceed.','Matching records','List of Documents containing source-bearing text','No answer has been generated yet',['search>docs'])])]},
+
+{day:5,group:'Retrieval workflows',short:'Hybrid composition',title:'Bring two searches together',description:'See how LCEL orchestrates familiar search components while keeping the original question and source identities intact.',scenes:[
+scene('Parallel retrieval','One request, two complementary rankings','Both branches share the same trusted product scope.','RRF combines ranks, not raw BM25 and vector scores. Duplicate document identities are merged rather than copied into the final list.',
+forkNodes(['query','Scoped question','Question + product'],['lex','Lexical search','BM25 branch'],['sem','Semantic search','Retriever branch'],['rrf','Merge rankings','Custom RRF'],['candidates','Unique candidates','Documents by ID']),[E('query','lex'),E('query','sem'),E('lex','rrf'),E('sem','rrf'),E('rrf','candidates')],[
+S('query','Keep scope attached to the question','The application supplies Alpha as the product scope before either search executes. Both branches must respect that scope.','Question: CSV download; product: Alpha','One scoped request','Beta content excluded by each search'),
+S('lex sem','Retrieve in parallel','The lexical and semantic components run independently on the same input. This is orchestration around existing retrieval logic.','Same question and product scope','Lexical ranking: exports, imports\nSemantic ranking: exports, passwords','Two lists of source-bearing Documents',['query>lex','query>sem']),
+S('rrf','Fuse by document identity','The custom RRF component adds contributions from each document’s rank in each list. Raw scores from different systems are not compared.','Two ranked Document lists','A single fused ranking','The repeated exports ID becomes one candidate',['lex>rrf','sem>rrf']),
+S('candidates','Hand off a common candidate list','The downstream reranker receives unique Documents. The original question stays available in the surrounding request state.','Merged rank contributions','Illustrative candidates: exports, imports, passwords','Candidates ready for relevance assessment',['rrf>candidates'])]),
+scene('Context to answer','Rerank, format, answer, preserve','Assignment adds computed fields while retaining the user’s question.','Prompted citations are attribution requests. Day 6 adds explicit validation; asking the model to cite does not verify its claims.',
+line(['candidates','Candidates','Question + Documents'],['rank','Rerank','Structured relevance'],['context','Format context','Text + source IDs'],['answer','Generate answer','Prompt + local model'],['result','Preserved result','Question + answer + sources']),chain('candidates','rank','context','answer','result'),[
+S('candidates','Retain the question alongside evidence','The request mapping holds the original question and retrieved candidates so later steps do not have to reconstruct the user’s intent.','Original question + candidate Documents','Request state available for reranking','Original wording preserved'),
+S('rank','Score each candidate’s relevance','The reranker evaluates the question with each passage. In this lesson, the local model returns a validated relevance score.','Question and individual passages','Illustrative selected Document: exports','Relevance is predicted, not guaranteed',['candidates>rank']),
+S('context','Keep source identity in the prompt context','Formatting turns selected Documents into readable passages with IDs and source labels. The question stays in its own field.','Selected Documents','Context text labelled with document IDs','Provenance remains available',['rank>context']),
+S('answer','Generate only from supplied passages','The answer prompt contains instructions, the original question and formatted evidence. With no selected evidence, the application can abstain without calling the model.','Question + context','Illustrative answer with an exports citation','Citation requested, not yet validated',['context>answer']),
+S('result','Return more than the answer text','The final request state can retain the answer, question, context and sources for inspection or application use.','Generated answer + retained fields','Question, answer, context and source identities','Hybrid LCEL flow complete',['answer>result'])])]},
+
+{day:6,group:'Retrieval workflows',short:'Evidence workflows',title:'Make the evidence usable',description:'Separate retrieval improvements from answer checks. Each stage should preserve enough provenance to explain where its text came from.',scenes:[
+scene('Query to context','Expand, retrieve, compress, select','The original question remains the anchor even when retrieval queries change.','Extraction and parent lookup must preserve source identity. Context budgets are estimates unless measured with the model’s actual tokenizer.',
+line(['question','Original question','User intent'],['rewrite','Query variants','Rewrite / multi-query'],['retrieve','Merged matches','Deduplicate IDs'],['parent','Resolve parents','Child to parent'],['compress','Extract passages','Preserve provenance'],['select','Budget context','Select evidence']),chain('question','rewrite','retrieve','parent','compress','select'),[
+S('question','Keep the full intent','The user asks about both exporting and import errors. The original question will still be used for answer generation.','“How do I export CSV and inspect import errors?”','Original question retained','Two information needs'),
+S('rewrite','Create retrieval-friendly variants','A rewrite can clarify wording; multi-query retrieval can separate aspects. Variants should preserve intent rather than introduce new factual assumptions.','Original question','“CSV export steps” and “where to inspect import errors”','Two authored query variants',['question>rewrite']),
+S('retrieve','Search variants and merge by identity','Each query retrieves Documents. Their union removes repeated identities, keeping passages for both aspects.','Two retrieval queries','Unique child Documents for exports and import logs','Deduplication uses stable identity',['rewrite>retrieve']),
+S('parent','Resolve a matching child to its parent','A small matching chunk can identify a larger source section. Parent lookup restores useful surrounding context without pretending the child contains it all.','Child IDs with parent references','Parent Documents or explicit missing-parent handling','Parent identity checked',['retrieve>parent']),
+S('compress','Keep only relevant extractive passages','The lesson selects original text rather than inventing a summary. Quotes remain traceable to the parent Document.','Parent text + question','Selected original passages with source metadata','Extractive provenance retained',['parent>compress']),
+S('select','Fit evidence into the context budget','Selection accounts for passage labels and separators as well as text. A passage that would exceed the remaining budget can be skipped.','Candidate evidence + estimated budget','A bounded set of labelled passages','Original question + selected context ready',['compress>select'])]),
+scene('Answer checks','Attribution is followed by validation','Separate source membership, claim support and retrieval quality.','A matching quotation proves membership in supplied text, not universal truth. The lesson’s extractive checks are deliberately narrower than general entailment.',
+line(['answer','Draft answer','Claims + citations'],['citation','Check citation','Retrieved source + quote'],['ground','Check support','Claim against evidence'],['decision','Return or abstain','Explicit decision']),chain('answer','citation','ground','decision'),[
+S('answer','Treat the answer as a candidate','The draft contains an answer and a source reference. It is not accepted just because it looks plausible.','Illustrative answer: “Choose Export, then CSV.”','Candidate claim with quote and source ID','Validation pending'),
+S('citation','Check where the quotation came from','The validator checks that the cited ID belongs to retrieved evidence and that the quotation appears in its text. Fabricated or unretrieved IDs fail.','Quote, source ID and retrieved Documents','Citation membership passes or fails','This illustrated quotation passes membership',['answer>citation']),
+S('ground','Check the claim, not only its citation','An answer can quote a real source and then add an unsupported claim. The lesson checks the extractive answer contract explicitly.','Candidate claim + validated evidence','Supported extractive answer, or a failed claim check','Adding “all exports are free” would fail',['citation>ground']),
+S('decision','Return only an accepted result','A supported result can be returned. If evidence is absent or checks fail, the application follows an explicit abstention or review policy.','Validation decisions','Accepted answer or abstention','Retrieval evaluation remains a separate labelled measurement',['ground>decision'])])]},
+
+{day:7,group:'Agents & tools',short:'The tool protocol',title:'The model requests. You execute.',description:'A tool call is a structured request inside a model message. The application remains responsible for validation, permissions and execution.',scenes:[
+scene('A tool round trip','Messages connect the model to a tool','Match every tool result to the request that caused it.','Binding tool schemas describes available capabilities; it does not execute the functions. The model may request no tool, one tool or multiple tools.',
+line(['user','User request','Human message'],['model','Model + schemas','AIMessage'],['execute','Application executor','Validate + call tool'],['reply','Tool result','ToolMessage'],['final','Model response','AIMessage']),chain('user','model','execute','reply','final'),[
+S('user','Receive a task','The user requests a calculation. The conversation begins with a human message.','“What is 17 plus 25?”','Human message','No tool has run'),
+S('model','Generate a structured request','The model sees the messages and tool schemas. This illustration assumes it asks for the addition tool with two numeric arguments.','Human message + addition schema','AIMessage requesting addition of 17 and 25; call ID sum','A request, not a completed calculation',['user>model']),
+S('execute','Validate and execute in the application','The dispatcher checks the tool name and arguments against allowed tools and the schema, then invokes the selected function.','Tool request with call ID sum','Numeric result: 42','Application code performs the arithmetic',['model>execute']),
+S('reply','Return a result with the matching ID','The application creates a tool message linked to the model’s call ID. That association matters when there are multiple requests.','Result 42 + call ID sum','ToolMessage containing 42, linked to sum','Request and result paired',['execute>reply']),
+S('final','Let the model read the result','The model receives the updated message history and can now generate a final response or ask for further tools.','Original messages + tool request + tool result','Illustrative final answer: “42.”','Final AIMessage contains no further tool calls',['reply>final'])]),
+scene('The manual loop','Repeat until the model stops requesting tools','Each model turn sees the accumulated conversation.','Use an explicit iteration or execution budget. A tool-capable model is not guaranteed to stop correctly or select the right tool.',
+line(['history','Message history','Accumulated state'],['model','Model turn','Inspect tool requests'],['tools','Execute tools','Application-controlled'],['stop','Final answer','No tool requests']),[E('history','model'),E('model','tools','tools requested'),E('tools','history','append results'),E('model','stop','no tools')],[
+S('history','Start with the conversation','The loop keeps messages, not just the latest text. Tool requests and their replies become part of the history.','User task','Current message history','Model-turn budget available'),
+S('model','Inspect the model’s next message','The application examines structured tool requests. It does not infer a tool call by looking for a function name in prose.','Conversation history + tool schemas','AIMessage with a requested tool','One model turn consumed',['history>model']),
+S('tools','Run allowed requests and append results','The tool requests are dispatched with validation. Matching tool messages are appended after the AI message containing the requests.','Allowed requests','Tool results appended to history','Messages now include completed tool work',['model>tools']),
+S('history','Send the expanded history around again','The next model turn can use the previous tool results. A new request may depend on an earlier result.','Original history + requests + tool replies','Updated conversation for the next model turn','Loop continues within its budget',['tools>history']),
+S('stop','Stop when there are no tool requests','The application returns the final model message. A separate budget guard stops excessive looping even when the model keeps requesting tools.','AIMessage with no tool calls','Final answer','Execution complete',['history>model','model>stop'])])]},
+
+{day:8,group:'Agents & tools',short:'Agent orchestration',title:'Raise the level of orchestration',description:'The higher-level agent manages the model/tool cycle. State, runtime context, middleware and structured responses each have a different job.',scenes:[
+scene('The agent runtime','A managed model and tool cycle','The framework manages the loop; tools still run in the application.','The agent abstraction is built on LangGraph. Its final state can contain messages and additional fields, not just a string.',
+line(['input','Agent input','Messages + context'],['model','Model node','Choose next action'],['tools','Tool node','Run selected tools'],['output','Final state','Messages + fields']),[E('input','model'),E('model','tools','tool request'),E('tools','model','tool result'),E('model','output','final response')],[
+S('input','Provide the task and allowed capabilities','The application constructs the agent with a model and tool collection, then supplies a task. Construction alone does not execute the task.','User messages + available tool definitions','Agent execution starts','Tool capabilities fixed by the application'),
+S('model','Let the model choose an action','The model node receives conversation state and may request a tool. This authored flow assumes it selects the addition tool.','Messages + tool schemas','Structured tool request','Decision is illustrative, not live reasoning',['input>model']),
+S('tools','Execute through the tool node','The selected tool runs and its result is added to the message state. The framework handles returning control to the model node.','Validated tool request','Matching tool message','Message history grows',['model>tools']),
+S('model','Use the result on the next turn','The model sees the completed tool output. It may request another tool or produce a final answer.','Updated messages','Illustrative final AIMessage','No additional tool calls',['tools>model']),
+S('output','Inspect the returned state','The application reads the relevant fields from the returned object. It should not assume the entire object is a plain answer string.','Final agent execution state','Messages and configured custom fields','Managed loop finished',['model>output'])]),
+scene('State & middleware','Different information, different responsibilities','Trusted runtime context is separate from mutable workflow state.','A dynamic prompt influences model behavior; it is not an authorization boundary. Enforce resource access in application tools.',
+line(['context','Runtime context','Trusted audience'],['state','Agent state','Messages + product'],['middleware','Dynamic prompt','Middleware'],['model','Model execution','Messages + instructions'],['typed','Structured response','Validated final object']),chain('context','state','middleware','model','typed'),[
+S('context','Supply trusted execution context','The caller supplies the audience as expert. This is application-provided context rather than a permission invented by the model.','Audience: expert','Runtime context available to middleware','Trusted by construction in this synthetic example'),
+S('state','Maintain the evolving workflow data','Agent state holds the conversation and custom product field. Those values can persist across nodes in this execution.','Messages + product Alpha','Current mutable state','Product retained; message count changes during the loop',['context>state']),
+S('middleware','Adapt instructions at runtime','Middleware reads audience and current state to build a suitable system prompt before the model call. The original lesson exposes the message count for inspection.','Expert audience + current message count','Expert-oriented instructions','Prompt reflects this model turn’s context',['state>middleware']),
+S('model','Execute with the assembled instructions','The agent model/tool cycle operates using the current messages and prompt. Instructions do not replace argument validation or tool permissions.','Prompt + messages + tool schemas','Model messages and tool activity','The loop can add more messages',['middleware>model']),
+S('typed','Return a structured final field','A configured structured-response strategy obtains a validated final object. Depending on the strategy, the framework may use provider support or a tool-based mechanism.','Generated final response values','Illustrative Calculation object with total 20','Structured response is separate from message history',['model>typed'])])]},
+
+{day:9,group:'Agents & tools',short:'Boundaries & MCP',title:'Keep execution under control',description:'Model choices need application boundaries: permissions, error handling, budgets and approval. External tools need the same boundaries.',scenes:[
+scene('Guarded execution','Authorize before executing','Handle expected errors as tool results without hiding them.','Tool-name allowlists are only one layer. Validate arguments, resource scope and effect permissions at the actual execution boundary.',
+line(['request','Tool request','Untrusted model output'],['permission','Permission check','Name + scope'],['budget','Budget check','Calls / deadline'],['execute','Execute tool','Validated operation'],['result','Result or error','Matching tool reply']),chain('request','permission','budget','execute','result'),[
+S('request','Treat the tool request as untrusted','A model-produced tool name and arguments are proposed actions. They do not establish authorization.','Requested product lookup','Pending operation','No effect has occurred'),
+S('permission','Check capability and resource scope','The dispatcher rejects forbidden tools and cross-product access. Retrieved hostile instructions must not be promoted to application permissions.','Tool name + arguments + trusted scope','Allowed operation, or denial','This illustrated Alpha lookup is allowed',['request>permission']),
+S('budget','Check execution limits','The application bounds model calls, tool calls and execution time. A separate guard prevents a nonterminating model/tool cycle.','Allowed request + remaining budgets','Permission to spend one tool call','Budget decremented only according to the defined policy',['permission>budget']),
+S('execute','Execute the validated request','The application performs the lookup. Expected failures can be translated to safe error tool messages; unexpected failures may propagate.','Validated lookup arguments','Successful result or controlled error','Raw private exception details need not reach the model',['budget>execute']),
+S('result','Preserve the request/result relationship','The response carries the original call ID, including when an expected error is handled. A recovered workflow can still contain a failed tool operation.','Result or safe error + call ID','ToolMessage with success or error status','The agent can continue within its remaining budget',['execute>result'])]),
+scene('MCP & approval','Connect an external tool without giving up control','MCP exposes a tool contract; the application chooses how to authorize its use.','The repository uses a local stdio MCP server and an explicit LangChain wrapper. Human approval examples simulate effects; they do not create real tickets.',
+line(['discover','Discover tools','MCP client'],['adapter','Adapt interface','LangChain tool wrapper'],['request','Proposed action','Agent request'],['review','Human review','Approve or reject'],['server','MCP server','Execute approved call'],['reply','Tool reply','Result + identity']),chain('discover','adapter','request','review','server','reply'),[
+S('discover','Read the server’s tool descriptions','The local client connects to the stdio server and discovers tool names, descriptions and input schemas. Discovery does not execute the tools.','Local server connection','Tool definitions','No paid or hosted service involved'),
+S('adapter','Bridge the two interfaces','The explicit wrapper turns the MCP operation into a tool the agent can request. The adapter maps arguments and result representations.','MCP tool definition','LangChain-compatible tool interface','Protocol and agent abstraction remain separate',['discover>adapter']),
+S('request','Inspect a proposed operation','For an operation requiring review, the application pauses before performing the effect and exposes the actual arguments.','Proposed synthetic action + arguments','Reviewable action','No simulated write yet',['adapter>request']),
+S('review','Wait for an explicit decision','Approval and rejection are different paths. Rejection ends this proposed effect with zero writes; this walkthrough follows approval.','Concrete action awaiting review','Explicit approval','Approved arguments remain subject to validation',['request>review']),
+S('server','Call only after the boundary is satisfied','An authorized MCP request is sent to the local server. MCP transports the call; the server must still enforce its own allowed operations.','Approved and validated arguments','Server result','External operation executed through its protocol',['review>server']),
+S('reply','Bring the result back into the agent loop','The wrapper converts the result into the agent’s tool reply. Failures must be mapped deliberately rather than treated as successful data.','MCP response','Tool result linked to the pending model request','The conversation can continue',['server>reply'])])]},
+
+{day:10,group:'LangGraph',short:'State & routing',title:'Make the workflow explicit',description:'A graph specifies the allowed execution paths. Nodes read shared state and return updates; edges decide where execution goes next.',scenes:[
+scene('State & nodes','State changes one update at a time','A node returns a partial update, not necessarily the whole state.','TypedDict documents the expected shape for static typing; it is not automatic runtime validation of arbitrary external input.',
+line(['start','START','Graph entry'],['normalize','Normalize question','Node'],['lookup','Find answer','Node'],['end','END','Graph completion']),chain('start','normalize','lookup','end'),[
+S('start','Enter a compiled graph','The builder defines nodes and edges. Compilation creates the executable graph; invoking it supplies initial state.','Question: “  EXPORT CSV  ”','Initial state','Question present; answer absent'),
+S('normalize','Read state and return an update','The node reads the question and produces a normalized question field. Unchanged keys remain in the graph state.','Current question','Partial update: normalized question is “export csv”','Original and normalized question available',['start>normalize']),
+S('lookup','Use the accumulated state','The next node reads the normalized question and adds a synthetic answer. It does not need to recreate fields from earlier nodes.','Current state including normalized question','Partial update: “Choose Export, then CSV.”','Answer added to state',['normalize>lookup']),
+S('end','Reach the graph’s completion boundary','The graph returns its output state. An update stream can show node-level changes while execution is underway.','Accumulated state','Final state containing question and answer','No next node scheduled',['lookup>end'])]),
+scene('Conditional edges','A route is a decision about the next node','Only the selected branch runs in this conditional example.','Streaming updates reports node-produced changes. Streaming state values reports accumulated state; neither is automatically model-token streaming.',
+[N('question','Question state','Graph input',40,180),N('route','Route decision','Conditional edge',300,180),N('answer','Supported path','Answer node',560,65),N('abstain','Unsupported path','Abstention node',560,290),N('end','END','Return final state',820,180)],[E('question','route'),E('route','answer','supported'),E('route','abstain','unsupported'),E('answer','end'),E('abstain','end')],[
+S('question','Supply a question to route','The graph receives a supported export question. This route is authored application logic, not an autonomous model decision.','“How do I export CSV?”','Question in graph state','Answer field not yet set'),
+S('route','Choose one next node','The routing function reads state and returns a route label. The conditional edge maps the label to a destination node.','Question state','Route label: supported','Answer branch scheduled',['question>route']),
+S('answer','Run the selected branch','The answer node executes; the abstention node is not scheduled for this input. A different unsupported question would take the other path.','Supported question','Answer field update','Abstention branch skipped',['route>answer']),
+S('end','Observe the state updates','An update stream reveals which node changed which fields. After the selected branch completes, the graph reaches END.','Answer node update','Final graph state','Supported route complete',['answer>end'])])]},
+
+{day:11,group:'LangGraph',short:'Parallelism & cycles',title:'Coordinate work across a graph',description:'Reducers reconcile shared state updates. Dynamic fan-out, explicit routing and subgraph boundaries make larger workflows easier to reason about.',scenes:[
+scene('Fan-out & reducers','Parallel updates need a merge rule','A reducer tells the graph how to combine updates for a shared state field.','Parallel writes to an ordinary single-value channel can conflict. A reducer is a defined merge rule, not a guarantee of semantic correctness or output order.',
+forkNodes(['dispatch','Dispatch tasks','Dynamic Send'],['a','Worker A','Alpha task'],['b','Worker B','Beta task'],['reduce','Combine updates','State reducer'],['join','Join & order','Final node']),[E('dispatch','a'),E('dispatch','b'),E('a','reduce'),E('b','reduce'),E('reduce','join')],[
+S('dispatch','Create work from the current state','Send can create multiple worker invocations with different payloads. The number of tasks is decided from the input rather than fixed in advance.','Products: Alpha and Beta','Two worker payloads','Dynamic fan-out of two tasks'),
+S('a b','Execute independent workers','Each worker receives its own input and returns a result update. The illustration groups them visually; actual completion order can vary.','Alpha payload and Beta payload','Two updates to the shared results field','Independent work in the same graph step',['dispatch>a','dispatch>b']),
+S('reduce','Merge with the configured rule','An append-style reducer combines result-list updates instead of allowing one update to replace the other. Without a compatible reducer, concurrent writes may fail.','Result list from A + result list from B','Combined results list','Both worker results retained',['a>reduce','b>reduce']),
+S('join','Build a deterministic presentation','The final node can sort by identity before returning results. The application should not infer business ordering from worker completion timing.','Merged worker results','Ordered final results','Fan-out complete; empty-input behavior must be defined too',['reduce>join'])]),
+scene('Routing & subgraphs','Delegate, update, return, decide','Command can carry both a state update and a destination.','Subgraphs can use private keys. Map data at boundaries, and add an explicit cycle budget; a supervisor title does not make a fixture intelligent.',
+line(['supervisor','Supervisor','Routing fixture'],['command','Route + update','Command'],['child','Specialist subgraph','Private child state'],['return','Map back to parent','Public result'],['decision','Continue or finish','Budget check'],['end','END','Final parent state']),[E('supervisor','command'),E('command','child'),E('child','return'),E('return','decision'),E('decision','supervisor','continue'),E('decision','end','done')],[
+S('supervisor','Decide which specialist is needed','This repository lesson uses deterministic routing fixtures. A real model-based supervisor would require separate behavioral evaluation.','Task plus parent state','Selected specialist','Routing fixture selects the export specialist'),
+S('command','Send an update and select a destination','Command allows a node to update state and choose where execution continues. Static edges still exist, so routing definitions must be designed together.','Current parent state','Updated category + specialist destination','One explicit route selected',['supervisor>command']),
+S('child','Run a specialist with its own schema','The wrapper maps parent fields into the child’s expected input. Private scratch fields belong to the child, not automatically to the parent.','Mapped specialist input','Specialist result plus private intermediate state','Child workflow executes',['command>child']),
+S('return','Expose only the needed result','The wrapper returns the chosen public fields as a parent update. Unmapped private child fields stay out of the parent contract.','Specialist result','Public result added to parent state','Schema boundary preserved',['child>return']),
+S('decision','Bound cycles independently of routing','The graph checks whether work is complete or an application budget is exhausted. A recursion limit is an additional framework guard, not the same business rule.','Current results + remaining steps','Finish decision for this scenario','No more specialist work needed',['return>decision']),
+S('end','Return the final parent state','The result contains the mapped output. A different decision could loop back to the supervisor within the remaining budget.','Public parent state','Final workflow result','Graph complete',['decision>end'])])]},
+
+{day:12,group:'LangGraph',short:'Memory & resumption',title:'Pause without losing your place',description:'Separate thread state from cross-thread memory, then see what really happens when a checkpointed workflow pauses and resumes.',scenes:[
+scene('Threads & stores','Two kinds of memory, two scopes','A thread’s checkpoints and a user’s store namespace are distinct.','An in-memory saver or store disappears with the process. Thread IDs and store namespaces are identifiers, not proof of user authorization.',
+forkNodes(['user','Trusted user','Application identity'],['thread','Thread A','Checkpointed state'],['other','Thread B','Separate state'],['store','Shared store','User namespace'],['result','Personalized result','Thread-specific output']),[E('user','thread'),E('user','other'),E('thread','store'),E('other','store'),E('store','result')],[
+S('user','Establish trusted identity outside the graph','The application identifies the user and checks access before constructing thread or store configuration. A model-generated ID must not establish ownership.','Authenticated application context','Trusted user scope','Synthetic user identity: learner'),
+S('thread','Load this thread’s workflow state','The checkpointer uses the thread ID to associate saved state with a conversation or workflow. Another thread has its own message history.','Thread A ID + invocation input','Thread A state and checkpoints','Thread A history is isolated',['user>thread']),
+S('other','Start another thread with separate state','Thread B does not automatically inherit Thread A’s messages. This separation is independent of whether both threads belong to one user.','Thread B ID','Independent workflow state','Thread A and B have different histories',['user>other']),
+S('store','Read deliberately shared memory','Both threads can read a preference from a store under the same trusted user namespace. The store is separate from checkpointed conversation state.','User namespace + preference key','Shared preference: concise answers','Cross-thread preference; separate conversation histories',['thread>store','other>store']),
+S('result','Use memory with the correct scope','The current thread can use the preference without receiving another thread’s full state. Persistence depends on the chosen saver and store backend.','Current thread state + preference','Scoped response','The lesson’s in-memory store is not durable storage',['store>result'])]),
+scene('Interrupt & recovery','Save, pause, resume, replay safely','A paused node restarts from its beginning when resumed.','Place effects after approval and enforce idempotency at the actual write boundary. Checkpointing alone does not make external effects exactly-once.',
+line(['state','Workflow state','Thread + input'],['checkpoint','Save checkpoint','Configured backend'],['interrupt','Await review','Interrupt payload'],['resume','Resume decision','Same thread'],['effect','Approved action','Effect boundary'],['complete','New checkpoint','Updated state']),chain('state','checkpoint','interrupt','resume','effect','complete'),[
+S('state','Start a checkpointed workflow','The graph runs with a thread identifier and configured checkpointer. The backend determines whether state survives a process exit.','Thread review-demo + synthetic ticket title','Workflow state ready for review','No simulated write yet'),
+S('checkpoint','Persist the workflow’s execution state','Checkpointing records state at graph execution boundaries. A SQLite checkpointer can survive a process restart; an in-memory saver cannot.','State and pending work','Checkpoint associated with this thread','Durable only when the backend is durable',['state>checkpoint']),
+S('interrupt','Pause and expose a concrete review payload','The interrupt returns the proposed action to the caller. The application waits for an external decision rather than treating elapsed time as approval.','Synthetic action + allowed decisions','Pending review: approve or reject','Paused · zero simulated writes',['checkpoint>interrupt']),
+S('resume','Resume the same thread with a decision','On resume, the interrupted node starts again. Code before the interrupt runs again; the saved decision is supplied at the interrupt point.','Same thread + explicit approval','Validated approval decision','Review node entered a second time',['interrupt>resume']),
+S('effect','Perform only the approved effect','Approval routes to the action node. Rejection takes a separate path with no simulated write. In durable task recovery, completed task results may be reused when their enclosing node restarts.','Validated approval + original action','One simulated write in this approved example','Actual external writes still need idempotency',['resume>effect']),
+S('complete','Record the new state','The graph stores its updated status and returns. The separate SQLite exercise demonstrates cross-process inspection and recovery with saved task results.','Updated status: created','Completed state and next checkpoint','Workflow finished; review history retained by the backend',['effect>complete'])])]},
+];
+
+// Alternative paths are comparisons, not questions or scored exercises.
+const routing = CHAPTERS[9].scenes[1];
+routing.variants = [
+  {name:'Supported question',steps:routing.steps},
+  {name:'Unsupported question',steps:[
+    S('question','Receive an unsupported question','This input asks for a price that the synthetic export guide does not contain. The graph follows its explicit unsupported route.','“What does Alpha cost?”','Question in state','No supported answer available'),
+    S('route','Choose the unsupported route','The authored routing rule returns the unsupported label. This decision is application logic in the illustrated lesson.','Question state','Route label: unsupported','Abstention branch scheduled',['question>route']),
+    S('abstain','Produce an explicit abstention','The abstention node updates the answer without inventing a price. The supported answer node does not run on this path.','Unsupported question','“I do not know from these sources.”','Answer branch skipped',['route>abstain']),
+    S('end','Complete with an abstention','The graph returns its final state. Successful execution does not require inventing an answer to an unsupported question.','Abstention update','Final state with an explicit abstention','Unsupported route complete',['abstain>end'])
+  ]}
+];
+const recovery = CHAPTERS[11].scenes[1];
+recovery.variants = [
+  {name:'Approve action',steps:recovery.steps},
+  {name:'Reject action',steps:[
+    ...recovery.steps.slice(0,3),
+    S('resume','Resume with an explicit rejection','The same thread resumes with reject. The review node restarts and validates the returned decision at the interrupt point.','Same thread + explicit rejection','Validated rejection','Review node entered again; zero writes',['interrupt>resume']),
+    S('complete','Finish without executing the action','The rejection branch updates the status and completes. The approved-action node is never scheduled on this path.','Validated rejection','Status: rejected','Zero simulated writes',['resume>complete'])
+  ]}
+];
+recovery.edges.push(E('resume','complete','rejected'));
+
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const ns = 'http://www.w3.org/2000/svg';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const params = new URLSearchParams(location.hash.slice(1).replace(/^day-/, 'day='));
+  let day = Math.max(0, Math.min(11, Math.trunc(Number(params.get('day')) || 1) - 1));
+  let scenario = 0;
+  let variant = 0;
+  let step = 0;
+  let playing = false;
+  let timer;
+  let historyChange = false;
+  const current = () => {
+    const base = CHAPTERS[day].scenes[scenario];
+    return base.variants ? {...base,steps:base.variants[variant].steps} : base;
+  };
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+  function svgElement(tag, attributes = {}, text) {
+    const element = document.createElementNS(ns, tag);
+    Object.entries(attributes).forEach(([key,value]) => element.setAttribute(key, value));
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function menu(open) {
+    document.body.classList.toggle('menu-open', open);
+    $('menu').setAttribute('aria-expanded', String(open));
+    $('menu').setAttribute('aria-label', open ? 'Close chapters' : 'Open chapters');
+    $('backdrop').hidden = !open;
+    $('sidebar').inert = !open && window.innerWidth <= 820;
+    if (open) $('close-menu').focus();
+  }
+
+  function navigation() {
+    const groups = [...new Set(CHAPTERS.map(chapter=>chapter.group))];
+    $('chapters').innerHTML = groups.map(group => `<div class="nav-group"><h2>${escape(group.toUpperCase())}</h2>${CHAPTERS.filter(c=>c.group===group).map(c=>`<a class="chapter-link" href="#day-${c.day}" ${c.day===day+1?'aria-current="page"':''}><span class="day-number">${String(c.day).padStart(2,'0')}</span><span>${escape(c.short)}</span></a>`).join('')}</div>`).join('');
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+    updatePlay();
+  }
+
+  function updatePlay() {
+    $('play').innerHTML = `<span aria-hidden="true">${playing ? 'Ⅱ' : '▶'}</span><span>${playing ? 'Pause' : step===current().steps.length-1 ? 'Replay flow' : 'Play flow'}</span>`;
+    $('play').setAttribute('aria-label', playing ? 'Pause animation' : step===current().steps.length-1 ? 'Replay animation' : 'Play animation');
+    $('play').setAttribute('aria-pressed', String(playing));
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing) return;
+    timer = setTimeout(() => {
+      if (step < current().steps.length - 1) {
+        step++;
+        renderStep();
+        if (step === current().steps.length - 1) stop();
+        else schedule();
+      } else stop();
+    }, Number($('speed').value));
+  }
+
+  function togglePlay() {
+    if (playing) { stop(); return; }
+    if (step === current().steps.length - 1) { step = 0; renderStep(); }
+    playing = true;
+    updatePlay();
+    schedule();
+  }
+
+  function selectStep(index) {
+    stop();
+    step = Math.max(0, Math.min(current().steps.length - 1, index));
+    renderStep();
+  }
+
+  function selectScenario(index) {
+    stop(); scenario = index; variant = 0; step = 0;
+    renderChapter();
+  }
+
+  function selectDay(index) {
+    stop(); day = Math.max(0, Math.min(CHAPTERS.length - 1, index)); scenario = 0; variant = 0; step = 0;
+    if (location.hash !== `#day-${day+1}`) {
+      historyChange = true;
+      location.hash = `day-${day+1}`;
+    }
+    menu(false);
+    renderChapter();
+    $('chapter-title').setAttribute('tabindex','-1');
+    $('chapter-title').focus({preventScroll:true});
+  }
+
+  function pathFor(a, b) {
+    const width=180, height=86;
+    if (a.id===b.id) {
+      return {d:`M ${a.x+width*.72} ${a.y} C ${a.x+width+60} ${a.y-80}, ${a.x-60} ${a.y-80}, ${a.x+width*.28} ${a.y}`,x:a.x+width/2,y:a.y-53};
+    }
+    const dx=b.x-a.x, dy=b.y-a.y;
+    let sx,sy,tx,ty,c1x,c1y,c2x,c2y;
+    if (Math.abs(dx)>Math.abs(dy)) {
+      sx=a.x+(dx>0?width:0);sy=a.y+height/2;tx=b.x+(dx>0?0:width);ty=b.y+height/2;
+      const bend=Math.max(38,Math.abs(tx-sx)*.48);
+      c1x=sx+(dx>0?bend:-bend);c1y=sy;c2x=tx+(dx>0?-bend:bend);c2y=ty;
+    } else {
+      sx=a.x+width/2;sy=a.y+(dy>0?height:0);tx=b.x+width/2;ty=b.y+(dy>0?0:height);
+      const bend=Math.max(35,Math.abs(ty-sy)*.4);
+      c1x=sx;c1y=sy+(dy>0?bend:-bend);c2x=tx;c2y=ty+(dy>0?-bend:bend);
+    }
+    // Long return edges travel outside the node row rather than through it.
+    if (Math.abs(dx)>400 && Math.abs(dy)<20) {
+      const lane=a.y+height+65;
+      return {d:`M ${a.x+90} ${a.y+height} C ${a.x+90} ${lane}, ${b.x+90} ${lane}, ${b.x+90} ${b.y+height}`,x:(a.x+b.x)/2+90,y:lane-4};
+    }
+    return {d:`M ${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${tx} ${ty}`,x:(sx+tx)/2,y:(sy+ty)/2-12};
+  }
+
+  function renderDiagram() {
+    const flow=current(), frame=flow.steps[step], svg=$('diagram');
+    const singleRow = flow.nodes.every(node=>node.y===170);
+    svg.setAttribute('viewBox',singleRow?'0 90 1040 240':'0 0 1040 440');
+    svg.classList.toggle('single-row',singleRow);
+    svg.replaceChildren(svgElement('title',{id:'diagram-title'},flow.title),svgElement('desc',{id:'diagram-desc'},`${frame.title}. ${frame.body}`));
+    const defs=svgElement('defs');
+    ['muted','active'].forEach((kind)=>{
+      const marker=svgElement('marker',{id:`arrow-${kind}`,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'});
+      marker.append(svgElement('path',{d:'M 0 1 L 9 5 L 0 9 Z',fill:kind==='active'?'#64ded0':'#365063'}));
+      defs.append(marker);
+    });
+    svg.append(defs);
+    const completed=new Set(flow.steps.slice(0,step).flatMap(s=>s.focus));
+    flow.edges.forEach((edge,index)=>{
+      const a=flow.nodes.find(n=>n.id===edge.from), b=flow.nodes.find(n=>n.id===edge.to);
+      const path=pathFor(a,b), active=frame.links.includes(`${a.id}>${b.id}`);
+      svg.append(svgElement('path',{d:path.d,class:`edge${active?' active':''}`,'marker-end':`url(#arrow-${active?'active':'muted'})`}));
+      if(edge.label) svg.append(svgElement('text',{x:path.x,y:path.y,'text-anchor':'middle',class:'edge-label'},edge.label));
+      if(active && !reducedMotion.matches) {
+        const particle=svgElement('circle',{r:3.5,fill:'#9ef9ed'});
+        particle.append(svgElement('animateMotion',{dur:'2.2s',repeatCount:'indefinite',path:path.d,begin:`${index*.13}s`}));
+        svg.append(particle);
+      }
+    });
+    flow.nodes.forEach(node=>{
+      const active=frame.focus.includes(node.id);
+      const target=flow.steps.findIndex(s=>s.focus.includes(node.id));
+      const group=svgElement('g',{class:`node${active?' active':completed.has(node.id)?' completed':''}`,transform:`translate(${node.x} ${node.y})`,role:'button',tabindex:0,'aria-label':`${node.label}: ${node.type}. Inspect related step.`});
+      group.append(svgElement('rect',{width:180,height:86,rx:10}));
+      group.append(svgElement('text',{x:15,y:21,class:'node-badge'},active?'●  CURRENT':completed.has(node.id)?'✓  VISITED':'○  COMPONENT'));
+      const multiline=node.label.length>19;
+      const label=svgElement('text',{x:15,y:multiline?39:46,class:'node-label'});
+      if(multiline) {
+        const words=node.label.split(' ');
+        let first=words.shift();
+        while(words.length>1 && (first+' '+words[0]).length<15) first+=' '+words.shift();
+        label.append(svgElement('tspan',{x:15},first),svgElement('tspan',{x:15,dy:17},words.join(' ')));
+      } else label.textContent=node.label;
+      group.append(label);
+      group.append(svgElement('text',{x:15,y:multiline?75:67,class:'node-type'},node.type));
+      const inspect=()=>{
+        if(target>=0) {selectStep(target);return;}
+        // Inspecting a node on the other path also selects that path.
+        const variants=CHAPTERS[day].scenes[scenario].variants||[];
+        const alternative=variants.findIndex(v=>v.steps.some(s=>s.focus.includes(node.id)));
+        if(alternative>=0) {
+          stop();variant=alternative;
+          step=variants[alternative].steps.findIndex(s=>s.focus.includes(node.id));
+          renderChapter();
+        }
+      };
+      group.addEventListener('click',inspect);
+      group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();}});
+      svg.append(group);
+    });
+  }
+
+  function renderStep() {
+    const flow=current(), frame=flow.steps[step];
+    $('step-counter').textContent=`STEP ${String(step+1).padStart(2,'0')} / ${String(flow.steps.length).padStart(2,'0')}`;
+    $('step-title').textContent=frame.title;
+    $('step-body').textContent=frame.body;
+    $('input').textContent=frame.input;
+    $('output').textContent=frame.output;
+    $('state').textContent=frame.state;
+    $('insight').textContent=flow.insight;
+    $('previous').disabled=step===0;
+    $('next').disabled=step===flow.steps.length-1;
+    $('timeline').replaceChildren(...flow.steps.map((s,i)=>{
+      const button=document.createElement('button');
+      button.className=i<step?'past':'';
+      button.title=`Step ${i+1}: ${s.title}`;
+      button.setAttribute('aria-label',button.title);
+      button.setAttribute('aria-pressed',String(i===step));
+      button.addEventListener('click',()=>selectStep(i));
+      return button;
+    }));
+    renderDiagram();
+    const wrapper=document.querySelector('.diagram-wrap');
+    if(window.innerWidth <= 570) {
+      const node=flow.nodes.find(n=>frame.focus.includes(n.id));
+      if(node) wrapper.scrollTo({left:Math.max(0,(node.x+90)*710/1040-wrapper.clientWidth/2),behavior:reducedMotion.matches?'instant':'smooth'});
+    }
+    updatePlay();
+    const narrative=document.querySelector('.narrative');
+    narrative.classList.remove('reveal');
+    void narrative.offsetWidth;
+    narrative.classList.add('reveal');
+  }
+
+  function renderChapter() {
+    const chapter=CHAPTERS[day], flow=current();
+    document.title=`${chapter.short} · Flow Atlas`;
+    $('phase-label').textContent=chapter.group;
+    $('day-label').textContent=`DAY ${String(chapter.day).padStart(2,'0')} · ${chapter.group.toUpperCase()}`;
+    $('chapter-title').textContent=chapter.title;
+    $('chapter-description').textContent=chapter.description;
+    $('chapter-count').textContent=`${String(day+1).padStart(2,'0')} / 12 CHAPTERS`;
+    $('scenario-title').textContent=flow.title;
+    $('diagram-caption').textContent=flow.caption;
+    const variants=CHAPTERS[day].scenes[scenario].variants;
+    $('variants').hidden=!variants;
+    $('variants').replaceChildren(...(variants||[]).map((v,i)=>{
+      const button=document.createElement('button');
+      button.textContent=v.name;
+      button.setAttribute('aria-pressed',String(variant===i));
+      button.addEventListener('click',()=>{stop();variant=i;step=0;renderChapter();});
+      return button;
+    }));
+    $('scenarios').replaceChildren(...chapter.scenes.map((s,i)=>{
+      const button=document.createElement('button');
+      button.textContent=s.name;
+      button.setAttribute('aria-pressed',String(i===scenario));
+      button.addEventListener('click',()=>selectScenario(i));
+      return button;
+    }));
+    $('prev-chapter').disabled=day===0;
+    $('next-chapter').disabled=day===CHAPTERS.length-1;
+    navigation();
+    renderStep();
+  }
+
+  $('play').addEventListener('click',togglePlay);
+  $('previous').addEventListener('click',()=>selectStep(step-1));
+  $('next').addEventListener('click',()=>selectStep(step+1));
+  $('restart').addEventListener('click',()=>selectStep(0));
+  $('speed').addEventListener('change',schedule);
+  $('prev-chapter').addEventListener('click',()=>selectDay(day-1));
+  $('next-chapter').addEventListener('click',()=>selectDay(day+1));
+  $('menu').addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+  $('backdrop').addEventListener('click',()=>menu(false));
+  $('close-menu').addEventListener('click',()=>{menu(false);$('menu').focus();});
+  $('chapters').addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(link){event.preventDefault();selectDay(Number(link.getAttribute('href').replace('#day-',''))-1);}
+  });
+  window.addEventListener('hashchange',()=>{
+    if(historyChange){historyChange=false;return;}
+    const match=location.hash.match(/^#day-(\d+)$/);
+    if(match) selectDay(Number(match[1])-1);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Tab' && document.body.classList.contains('menu-open')) {
+      const controls=[...$('sidebar').querySelectorAll('button,a')];
+      const first=controls[0],last=controls[controls.length-1];
+      if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+    }
+    const interactive=event.target.closest('button,a,select,input,textarea,[role=button]');
+    if(event.key==='Escape' && document.body.classList.contains('menu-open')){menu(false);$('menu').focus();return;}
+    if(interactive || event.ctrlKey || event.metaKey || event.altKey) return;
+    if(event.code==='Space'){event.preventDefault();togglePlay();}
+    if(event.key==='ArrowRight'){event.preventDefault();selectStep(step+1);}
+    if(event.key==='ArrowLeft'){event.preventDefault();selectStep(step-1);}
+  });
+  // Returning to a background tab must not silently advance past unread steps.
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
+  reducedMotion.addEventListener('change',renderDiagram);
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>820) menu(false);
+    else $('sidebar').inert=!document.body.classList.contains('menu-open');
+  });
+  menu(false);
+  renderChapter();
+})();
+
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@ An incremental personal Python learning project. Follow [ROADMAP.md](ROADMAP.md)
 read [PROGRESS.md](PROGRESS.md), and begin with [Day 1](01-langchain-fundamentals/day-01/README.md).
 CHANIN is reserved for the capstone after the prerequisite lessons.
 
+## Visual companion
+
+Open [Flow Atlas](visual-guide/Flow-Atlas.html) in your browser for an offline visual
+review of Days 1–12: 24 animated concept flows with play/pause, step controls,
+component inspection and plain-English inputs and outputs. No quizzes, code
+panels, dependencies or cloud services. See [guide instructions](visual-guide/README.md).
+LangSmith will be a separate visual guide; learner completion is unchanged.
+
 ## Prepared lesson navigation
 
 | Phase | Lesson guides | Preparation status |
