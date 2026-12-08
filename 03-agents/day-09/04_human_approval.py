@@ -63,7 +63,13 @@ def main():
     # Start execution.
     paused = agent.invoke({"messages": [{"role": "user", "content": "Create a support ticket."}]}, config)
     print("paused", paused)
-    print("Pending review:", paused["__interrupt__"][0].value)
+    pending = paused["__interrupt__"][0].value
+    print("Pending type:", type(pending))
+    print("Pending keys:", pending.keys())
+    print("Action requests:", pending["action_requests"])
+    print("Action requests type:", type(pending["action_requests"]))
+    print("Pending review_configs:", pending["review_configs"])
+
     print("Writes before decision:", writes)
     assert writes == []
     decision = {"type": args.decision}
