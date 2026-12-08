@@ -25,9 +25,13 @@ def ping() -> str:
 
 def build_agent(limit_kind):
     # A one-response fake cycles forever. This tests enforcement, not reasoning.
-    model = LoopingModel(responses=[AIMessage(content="", tool_calls=[
-        {"name": "ping", "args": {}, "id": "ping1", "type": "tool_call"},
-    ])])
+    model = LoopingModel(responses=[
+        AIMessage(
+            content="",
+            tool_calls=[
+                {"name": "ping", "args": {}, "id": "ping1", "type": "tool_call"}
+            ]),
+    ])
     limiter = (ModelCallLimitMiddleware(run_limit=2, exit_behavior="error")
                if limit_kind == "model" else
                ToolCallLimitMiddleware(run_limit=2, exit_behavior="error"))
