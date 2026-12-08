@@ -3,6 +3,99 @@
 Synthetic fixture: no model, files, credentials, or external services are used.
 """
 
+"""
+Day 9 - Exercise 03: Permissions and Prompt Injection
+
+OBJECTIVE
+---------
+Understand how deterministic application policies protect AI agents
+from unauthorized tool execution, even when an LLM is manipulated.
+
+SEMANTIC PROTECTION
+-------------------
+Protection based on natural language instructions interpreted by an LLM.
+
+Example:
+    system_prompt = "Never delete records."
+
+Advantages:
+- Easy to implement.
+- Flexible and context-aware.
+- Helps the model identify suspicious instructions.
+- Guides the model toward appropriate behavior.
+
+Limitations:
+- Depends on model interpretation.
+- Can be vulnerable to prompt injection.
+- Does not guarantee compliance.
+- Must not be treated as an authorization boundary.
+
+DETERMINISTIC PROTECTION
+------------------------
+Protection enforced by application code independently of LLM behavior.
+
+Example:
+    if call["name"] != "read_note":
+        return denied_message
+
+Advantages:
+- Predictable and reproducible.
+- Independent of LLM interpretation.
+- Enforces application permissions.
+- Easy to test using predefined requests.
+- Prevents unauthorized tool execution through this dispatcher.
+- Supports resource-level access control.
+
+PERMISSION LEVELS
+-----------------
+1. Tool-level authorization:
+   Determines which operations the user can perform.
+
+2. Resource-level authorization:
+   Determines which resources the user can access.
+
+Example:
+    read_note("alpha") -> Allowed
+    read_note("beta")  -> Denied
+    delete_records()  -> Denied
+
+TRUST BOUNDARY
+--------------
+Trusted:
+- Authenticated application context.
+- Server-side permissions.
+- Application authorization policies.
+
+Untrusted:
+- User messages.
+- LLM-generated tool requests.
+- Retrieved documents.
+- Tool response content.
+
+PRODUCTION ARCHITECTURE
+-----------------------
+Use semantic and deterministic protection together.
+
+Semantic protection guides the model.
+Deterministic protection enforces application policies.
+
+The LLM proposes an action.
+The application authorizes or rejects the action.
+
+LIMITATIONS
+-----------
+This exercise does not detect or remove prompt injections.
+It prevents unauthorized operations through the dispatcher.
+
+It does not guarantee factual accuracy or prevent every possible
+security vulnerability.
+
+In production, authorization must be enforced on every execution
+path, including backend services and external APIs.
+
+No actual LLM inference or external services are used here.
+"""
+
 import os
 
 os.environ["LANGSMITH_TRACING"] = "false"
