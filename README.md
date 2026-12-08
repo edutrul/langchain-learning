@@ -4,7 +4,22 @@ An incremental personal Python learning project. Follow [ROADMAP.md](ROADMAP.md)
 read [PROGRESS.md](PROGRESS.md), and begin with [Day 1](01-langchain-fundamentals/day-01/README.md).
 CHANIN is reserved for the capstone after the prerequisite lessons.
 
-## Setup
+## Prepared lesson navigation
+
+| Phase | Lesson guides | Preparation status |
+| --- | --- | --- |
+| Fundamentals | [Day 1](01-langchain-fundamentals/day-01/README.md), [Day 2](01-langchain-fundamentals/day-02/README.md), [Day 3](01-langchain-fundamentals/day-03/README.md) | Incremental examples; earlier roadmap gaps remain recorded in progress |
+| Advanced RAG | [Day 4](02-advanced-rag/day-04/README.md), [Day 5](02-advanced-rag/day-05/README.md), [Day 6](02-advanced-rag/day-06/README.md) | Prepared; learner confirmation tracked separately |
+| Agents | [Days 7–9](03-agents/README.md) | Prepared |
+| LangGraph | [Overview](04-langgraph/README.md), [Day 10](04-langgraph/day-10/README.md), [Day 11](04-langgraph/day-11/README.md), [Day 12](04-langgraph/day-12/README.md) | Prepared at explicit request; 13 independent scripts |
+| LangSmith and production | Days 13–14 in [roadmap](ROADMAP.md) | Not prepared; cloud tracing stays disabled |
+
+For LangGraph, start with Day 10's state/node comparison. These scripts need no
+Ollama or other server. Day 12 includes a local SQLite restart example; its guide
+explains exactly which memory survives process exit. Preparing later lessons
+does not change the learner's current day or mark earlier exercises complete.
+
+## Setup instructions
 
 Use Python 3.11 or newer and local Ollama. Initial verification on 2026-12-02
 found Python 3.14.0 and an existing `.venv`, which was preserved.
@@ -70,8 +85,9 @@ learner completion or advance the current day.
 
 ## Deterministic checks
 
-The 18 retrieval and agent checks run without Ollama or external services and
-are also discoverable by pytest. MCP checks use an in-process synthetic server.
+The 35 retrieval, agent and graph checks run without Ollama or external services
+and are also discoverable by pytest. MCP checks use an in-process synthetic server;
+SQLite recovery checks launch separate processes with a temporary local database.
 No extra testing dependency is required for this standard-library command:
 
 ```bash
@@ -82,11 +98,12 @@ rtk proxy .venv/bin/python -m unittest discover -s tests -v
 
 `requirements.txt` pins the direct dependencies for the prepared lessons:
 LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg, pgvector,
-rank-bm25 and the MCP SDK.
+rank-bm25, the MCP SDK, LangGraph and its SQLite checkpointer.
 `requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
-LangGraph and LangSmith packages are dependencies of LangChain; their presence
-does not enable a cloud service or advance the course.
+LangGraph was already installed through LangChain and is now a direct dependency
+for Days 10–12. The installed LangSmith package does not enable cloud tracing;
+cloud services remain disabled until approved.
 
 ## Official references
 

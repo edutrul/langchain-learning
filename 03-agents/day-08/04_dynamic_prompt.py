@@ -19,13 +19,22 @@ class TutorContext:
 
 @dynamic_prompt
 def tutor_prompt(request: ModelRequest) -> str:
-    # Context is supplied by the application, not inferred from user text.
+
     audience = request.runtime.context.audience
-    style = "Use familiar words and explain the result." if audience == "beginner" else "Be concise."
-    prompt = "You are a tutor. Use add for addition, then answer and stop. " + style
+    count = len(request.state["messages"])
+    style = (
+        "Use familiar words and explain the result."
+        if audience == "beginner"
+        else "Be concise."
+    )
+    prompt = (
+        "You are a tutor. "
+        "Use add for addition, then answer and stop. "
+        + style +
+        "\nConversation message count..: " + str(count)
+    )
     print("Dynamic system prompt:", prompt)
     return prompt
-
 
 @tool
 def add(a: int, b: int) -> int:
@@ -34,16 +43,20 @@ def add(a: int, b: int) -> int:
 
 
 def main():
+    model = ChatOllama(model=os.getenv("OLLAMA_AGENT_MODEL", "qwen3:8b"),
+               temperature=0, reasoning=False, num_predict=256,
+               client_kwargs={"timeout": 120})
     agent = create_agent(
-        model=ChatOllama(model=os.getenv("OLLAMA_AGENT_MODEL", "qwen3:8b"),
-                         temperature=0, reasoning=False, num_predict=256,
-                         client_kwargs={"timeout": 120}),
-        tools=[add], context_schema=TutorContext,
+        model=model,
+        tools=[add],
+        context_schema=TutorContext,
         middleware=[tutor_prompt, ModelCallLimitMiddleware(run_limit=4, exit_behavior="error")],
     )
+    context = TutorContext(audience="expert")
+    print("context.audience..:", context.audience)
     state = agent.invoke(
         {"messages": [{"role": "user", "content": "What is 9 plus 6?"}]},
-        context=TutorContext(audience="beginner"),
+        context=context,
     )
     print("Final:", state["messages"][-1].content)
 

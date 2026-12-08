@@ -93,4 +93,46 @@ Only update learning progress after the learner confirms understanding or comple
   comparisons, exercises, assessment questions, sources, and observed outputs.
 - The full regression suite now passes 18 checks, including eight new agent/MCP
   checks. Dependency compatibility and lesson-file links were also verified.
-- Learner mastery of Days 7–9 remains pending. Day 10 is not implemented.
+- Learner mastery of Days 7–9 remains pending. Days 10–12 are now prepared at
+  explicit learner request; see the preparation record below.
+
+## Days 10–12 preparation
+
+- Learner explicitly requested completing LangGraph, filling specific missing
+  documentation and pushing the changes. This authorizes preparing the three
+  LangGraph units together, without declaring understanding or advancing the
+  current learning day.
+- Day 10 has three independent scripts covering TypedDict state, partial updates,
+  native Python comparison, nodes/edges, START/END, compilation, conditional
+  routing and update streaming.
+- Day 11 has six scripts covering reducers and parallel joins, bounded cycles,
+  Command, dynamic Send fan-out, schema-mapped subgraphs and a deterministic
+  supervisor fixture, followed by an explicit model/tool graph agent.
+- Day 12 has four scripts covering thread-scoped short-term memory, state/history
+  inspection, cross-thread stores, interrupts with approve/reject paths and
+  replay behavior, and local SQLite recovery in a separate process. Completed
+  task results are reused after the enclosing node fails and restarts.
+- All 13 scripts were executed successfully, including both approval decisions
+  and separate-process SQLite start/inspect/resume. Graph examples use native
+  computation or scripted model fixtures: no actual model reasoning is claimed.
+- Added 17 graph checks. The full standard-library suite passes 35 tests,
+  including reducer conflict detection, loop boundaries, empty/duplicate fan-out,
+  private child schema keys, matched tool IDs, thread/store isolation, invalid
+  approval rejection, and cross-process persisted task-result reuse.
+- Daily READMEs explain the problem, Python equivalent, component types,
+  execution behavior, diagrams, commands, observed outputs, exercises,
+  assessment questions, production limitations and official references.
+- Preserved the learner's Day 8 inspection edits and documented the current
+  expert-audience dynamic prompt, state message count and returned object types.
+  Reran all four Day 8 scripts successfully with existing local qwen3:8b:
+  arithmetic returned 20, custom state retained Alpha, structured output returned
+  Calculation(total=20), and expert middleware printed counts 1/3 then answered 15.
+- Reused the existing virtual environment and LangGraph 1.2.25. Added only
+  langgraph-checkpoint-sqlite 3.1.3 and its required aiosqlite/sqlite-vec packages;
+  existing package versions were preserved. LangGraph is now a direct dependency.
+  Dependency compatibility passed; the lock matches the installed environment,
+  and all 148 local Markdown links resolve.
+- No cloud tracing, paid API, new model, existing database, confidential data or
+  CHANIN implementation was used. SQLite lab files are ignored by Git.
+- Days 10–12 are prepared and mentor-verified, not learner-completed. Days 13–14,
+  earlier pending exercises and the CHANIN capstone remain separate future work.

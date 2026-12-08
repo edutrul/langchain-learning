@@ -14,3 +14,7 @@ rank-bm25==0.2.2
 
 # Day 9 local MCP client and server (stable SDK).
 mcp==2.3.0
+
+# Days 10–12: graph orchestration and local durable checkpoints.
+langgraph==1.2.25
+langgraph-checkpoint-sqlite==3.1.3

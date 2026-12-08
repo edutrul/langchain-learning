@@ -168,6 +168,26 @@ Expected outcome: build a reliable agent that interacts with external tools safe
 
 ## PHASE 4 — LangGraph
 
+Prepared material: [LangGraph overview](04-langgraph/README.md). Preparation was
+explicitly requested for this whole phase; learner completion is recorded only
+after confirmation in [PROGRESS.md](PROGRESS.md).
+
+| Roadmap topics | Executable lesson |
+| --- | --- |
+| LangChain versus LangGraph, StateGraph, TypedDict, state, nodes, edges, START/END, compile | [Day 10 guide](04-langgraph/day-10/README.md), [state and nodes](04-langgraph/day-10/01_state_and_nodes.py) |
+| Conditional edges | [Conditional workflow](04-langgraph/day-10/02_conditional_edges.py) |
+| Inspect execution updates | [Update streaming](04-langgraph/day-10/03_stream_updates.py) |
+| State reducers and parallel execution | [Parallel branches and join](04-langgraph/day-11/01_reducers_and_parallel.py) |
+| Conditional routing, cycles and loops | [Bounded loop](04-langgraph/day-11/02_bounded_loop.py) |
+| Dynamic routing and Command | [Command routing](04-langgraph/day-11/03_command_routing.py) |
+| Send | [Dynamic map/reduce](04-langgraph/day-11/04_send_map_reduce.py) |
+| Subgraphs and supervisor patterns | [Schema boundaries and delegation fixture](04-langgraph/day-11/05_subgraphs_and_supervisor.py) |
+| Agent architectures | [Explicit scripted model/tool graph](04-langgraph/day-11/06_graph_agent.py) |
+| Checkpointers, thread IDs, short-term memory, state inspection | [Thread memory](04-langgraph/day-12/01_thread_memory.py) |
+| Long-term memory and stores | [Cross-thread store interface](04-langgraph/day-12/02_cross_thread_store.py); RAM-backed demonstration, persistence limits explained |
+| Interrupts, human approval and resuming workflows | [Interrupt and resume](04-langgraph/day-12/03_interrupt_and_resume.py) |
+| Durable execution and process restart | [SQLite recovery and task replay](04-langgraph/day-12/04_sqlite_recovery.py) |
+
 ### Day 10 — Graph fundamentals
 
 Topics:

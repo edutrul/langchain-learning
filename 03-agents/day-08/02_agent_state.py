@@ -43,6 +43,7 @@ def main():
         "product": "Alpha",
         "messages": [{"role": "user", "content": "How can I download a CSV report?"}],
     })
+    print("result", result)
     print("State keys:", sorted(result))
     print("Preserved product:", result["product"])
     print("Final message:", result["messages"][-1].content)

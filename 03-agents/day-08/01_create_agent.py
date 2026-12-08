@@ -38,6 +38,7 @@ def main():
                       "When you have the final result, answer briefly and stop.",
         middleware=[ModelCallLimitMiddleware(run_limit=5, exit_behavior="error")],
     )
+    print("type(agent)", type(agent))
     # The model now chooses the tool names and arguments at runtime.
     state = agent.invoke({"messages": [
         {"role": "user", "content": "Add 2 and 3, then multiply the result by 4."},

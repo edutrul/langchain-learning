@@ -38,11 +38,12 @@ def main():
                       "the Calculation structured response. Do not call add again.",
     )
     state = agent.invoke({"messages": [{"role": "user", "content": "What is 12 plus 8?"}]})
+    print("state", state)
     answer = state["structured_response"]  # Calculation instance, not an AIMessage.
     print("Type:", type(answer).__name__)
     print("Total:", answer.total)
     print("Explanation:", answer.explanation)
-
+    print(type(state["structured_response"]))
 
 if __name__ == "__main__":
     main()

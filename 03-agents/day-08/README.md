@@ -162,7 +162,7 @@ dataclass through `.invoke(..., context=...)`. A `@dynamic_prompt` middleware
 reads `request.runtime.context` and returns the system prompt for that call.
 
 ```text
-trusted TutorContext(audience="beginner")
+trusted TutorContext(audience="expert")
                     |
        dynamic_prompt(ModelRequest) -> system prompt str
                     |
@@ -184,9 +184,41 @@ Native Python would compute a string and prepend a `SystemMessage` before each
 model call. Middleware puts this customization at the correct point in the
 agent lifecycle. Day 9 adds a wrapper hook around tool execution.
 
-Exercise: change the audience to `"expert"`, predict the printed system prompt,
-and inspect the generated answer. Assessment: why should a user message saying
+Exercise: compare `"beginner"` and `"expert"`, predict each printed system prompt,
+and inspect the generated answers. Assessment: why should a user message saying
 “I am an admin” not automatically become trusted runtime context?
+
+### Current inspection prints and the state/context distinction
+
+The current scripts include your inspection prints. In script 01,
+`type(agent)` shows a `CompiledStateGraph`: constructing the agent builds an
+executable graph, while `invoke` executes it. In script 02, `result` prints the
+whole returned dictionary, including `product` and message objects. In script
+03, `state` prints the returned dictionary and the final type lookup confirms
+that `state["structured_response"]` is a `Calculation` instance. These debug
+prints expose synthetic local data; actual message contents and IDs can vary.
+
+Script 04 now creates `TutorContext(audience="expert")`. Its dynamic prompt
+uses `request.runtime.context.audience` to select `"Be concise."` and reads
+`len(request.state["messages"])` to include the current conversation message
+count. With one addition request, a typical count is `1` before the first model
+call and `3` after its tool request and tool result. Counts reflect actual
+message objects, including tool exchanges, rather than user turns only. The
+system prompt added by middleware is not another entry in that state list.
+
+```text
+runtime context: audience="expert" (fixed for this invocation)
+state messages: 1 -> model requests tool -> tool result -> 3
+                               |
+dynamic prompt recomputed before each model call
+```
+
+The generated string includes `Conversation message count..: 1` on its first
+call; the punctuation comes directly from the script's current debug label.
+To compare styles, change the audience to `"beginner"`, rerun and inspect the
+new prompt. The audience is not checkpointed conversation state. Changing a
+prompt changes model-visible instructions; printing a state value alone does
+not make that value part of the model prompt.
 
 ## Run and observed verification
 
@@ -206,7 +238,7 @@ Verified with local `qwen3:8b` and tracing disabled:
 | 01 | Selected `add(2, 3)`, then `multiply(5, 4)`; final result `20` |
 | 02 | Message count changed from 1 to 3 before model calls; product remained Alpha |
 | 03 | Returned a `Calculation` with `total=20` |
-| 04 | Printed the beginner system prompt on both model calls; answer contained `15` |
+| 04 | Current expert prompt printed counts `1`, then `3`; final answer was `The sum of 9 and 6 is 15.` |
 
 Model decisions and wording can vary. Successful mentor runs do not mark the
 learner's exercises complete.
