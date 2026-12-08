@@ -12,7 +12,7 @@ CHANIN is reserved for the capstone after the prerequisite lessons.
 | Advanced RAG | [Day 4](02-advanced-rag/day-04/README.md), [Day 5](02-advanced-rag/day-05/README.md), [Day 6](02-advanced-rag/day-06/README.md) | Prepared; learner confirmation tracked separately |
 | Agents | [Days 7–9](03-agents/README.md) | Prepared |
 | LangGraph | [Overview](04-langgraph/README.md), [Day 10](04-langgraph/day-10/README.md), [Day 11](04-langgraph/day-11/README.md), [Day 12](04-langgraph/day-12/README.md) | Prepared at explicit request; 13 independent scripts |
-| LangSmith and production | Days 13–14 in [roadmap](ROADMAP.md) | Not prepared; cloud tracing stays disabled |
+| LangSmith and production | [Overview](05-langsmith-production/README.md), [Day 13](05-langsmith-production/day-13/README.md), [Day 14](05-langsmith-production/day-14/README.md) | Prepared at explicit request; 12 runnable examples, cloud uploads opt-in |
 
 For LangGraph, start with Day 10's state/node comparison. These scripts need no
 Ollama or other server. Day 12 includes a local SQLite restart example; its guide
@@ -85,9 +85,10 @@ learner completion or advance the current day.
 
 ## Deterministic checks
 
-The 35 retrieval, agent and graph checks run without Ollama or external services
+The 51 retrieval, agent, graph, observability and evaluation checks run without Ollama or external services
 and are also discoverable by pytest. MCP checks use an in-process synthetic server;
 SQLite recovery checks launch separate processes with a temporary local database.
+The Day 13–14 defaults are checked with network and upload methods blocked.
 No extra testing dependency is required for this standard-library command:
 
 ```bash
@@ -98,12 +99,14 @@ rtk proxy .venv/bin/python -m unittest discover -s tests -v
 
 `requirements.txt` pins the direct dependencies for the prepared lessons:
 LangChain, Ollama, Pydantic, text splitters, Chonkie, NumPy, psycopg, pgvector,
-rank-bm25, the MCP SDK, LangGraph and its SQLite checkpointer.
+rank-bm25, the MCP SDK, LangGraph, its SQLite checkpointer and LangSmith.
 `requirements-lock.txt`
 records the full installed environment, including transitive dependencies.
 LangGraph was already installed through LangChain and is now a direct dependency
-for Days 10–12. The installed LangSmith package does not enable cloud tracing;
-cloud services remain disabled until approved.
+for Days 10–12. The already installed LangSmith SDK is now also a direct dependency
+for Days 13–14. Its local run trees and evaluator contracts require no cloud account.
+The two hosted examples print plans by default; cloud use remains disabled until
+separately approved. Optional local Ollama usage/judge examples need no paid API.
 
 ## Official references
 

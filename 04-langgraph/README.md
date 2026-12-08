@@ -56,8 +56,9 @@ store demonstrates cross-thread scope, without durable long-term storage.
 Production authentication, retention, distributed workers and external-effect
 idempotency remain application responsibilities.
 
-Days 13–14 and the CHANIN capstone are still future work. Earlier unconfirmed
-exercises remain listed in [progress](../PROGRESS.md).
+[Days 13–14](../05-langsmith-production/README.md) are now prepared separately.
+The CHANIN capstone and earlier unconfirmed exercises remain pending in
+[progress](../PROGRESS.md).
 
 Official starting point: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview).
 

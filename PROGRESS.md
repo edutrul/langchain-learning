@@ -134,5 +134,50 @@ Only update learning progress after the learner confirms understanding or comple
   and all 148 local Markdown links resolve.
 - No cloud tracing, paid API, new model, existing database, confidential data or
   CHANIN implementation was used. SQLite lab files are ignored by Git.
-- Days 10–12 are prepared and mentor-verified, not learner-completed. Days 13–14,
-  earlier pending exercises and the CHANIN capstone remain separate future work.
+- Days 10–12 are prepared and mentor-verified, not learner-completed. Days 13–14
+  now have a separate preparation record below; earlier pending exercises and
+  the CHANIN capstone remain pending.
+
+## Days 13–14 preparation
+
+- Learner explicitly requested implementation of both final learning units.
+  Materials are prepared together without changing the current learner day or
+  inferring understanding of earlier or newly prepared lessons.
+- Day 13 has five runnable examples: actual LangSmith SDK run trees in RAM,
+  local agent/model/tool inspection with a recovered tool error, token usage and
+  latency with explicit cost arithmetic, recording-field allowlists, and a
+  hosted tracing script whose default mode prints a plan without any upload.
+- Day 14 has seven runnable examples: versioned SDK Example fixtures, stable
+  RunEvaluator scoring, separate retrieval/citation/extractive-grounding/tool
+  metrics, a structured local Ollama judge, a regression gate, synthetic
+  production metrics/alerts, and a hosted dataset/experiment integration whose
+  default is a local plan. Two small sibling helpers hold shared fixtures/rules.
+- The dataset contains four regression and two holdout cases with authored
+  expected answers, source labels and tool names. The deterministic baseline
+  scores 1.0; an intentionally wrong-product candidate scores 0.75 and causes
+  the release gate to fail with exit code 1 on beta-export.
+- Added 16 observability/evaluation regression tests; all 51 repository tests
+  pass. The 12 default entrypoints execute with socket, HTTP and upload methods
+  blocked, confirming no cloud or other network calls in those paths.
+- Verified both optional local Ollama modes using existing gemma3:4b. The
+  arithmetic request reported 18 input and 19 output tokens (37 total) and
+  approximately 2508 ms in this observed run. Counts/timing are variable.
+  The judge returned supported=true for the CSV statement and supported=false
+  for the unsupported XML/free statement; this is a wiring observation, not
+  a benchmark of judge reliability.
+- Added detailed ordered guides with component types, native Python comparisons,
+  diagrams, observed outputs, exercises, assessment questions, official sources,
+  metric limitations and a production architecture exercise.
+- Reused installed LangSmith 0.16.6 and pinned it as a direct dependency. No
+  packages, models or cloud services were installed or enabled. Existing virtual
+  environment and lock versions were preserved.
+  Dependency compatibility and installed-version checks passed; all 185 local
+  Markdown links resolve.
+- Hosted --upload branches are implemented but not executed. They require a
+  private API key and a separately approved cloud session; default execution
+  creates no hosted client, dataset or trace. Authentication, ingestion and UI
+  verification remain pending that approval. No confidential or legal data was
+  used, and no CHANIN capstone or production deployment was implemented.
+- Days 13–14 are prepared and locally mentor-verified, not learner-completed.
+  Earlier unconfirmed exercises remain open. Completing prerequisite learning
+  still requires learner confirmation before the CHANIN capstone.
