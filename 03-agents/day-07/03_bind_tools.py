@@ -22,6 +22,7 @@ def main():
                        temperature=0, reasoning=False, num_predict=256,
                        client_kwargs={"timeout": 120})
     bound_model = model.bind_tools([add])  # Sends schemas, not Python source.
+    print("bound_model: ", bound_model)
     response = bound_model.invoke([
         SystemMessage(content="Use the add tool for addition. Do not calculate it yourself."),
         HumanMessage(content="What is 17 plus 25?"),

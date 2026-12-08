@@ -23,6 +23,7 @@ def add(a: int, b: int) -> int:
 def run_loop(model, messages, max_turns=4):
     registry = {"add": add}  # Explicit allowlist; never eval() a model's tool name.
     for turn in range(max_turns):
+        print("model", model)
         response = model.invoke(messages)
         messages.append(response)  # Preserve the model's tool requests.
         print("Model turn:", turn + 1, "calls:", response.tool_calls)
@@ -34,8 +35,10 @@ def run_loop(model, messages, max_turns=4):
             if call["name"] not in registry:
                 reply = ToolMessage(content="Tool not allowed.", tool_call_id=call["id"], status="error")
             else:
+                print("Call:", call)
                 # Python executes the tool; the LLM only requested it.
                 reply = registry[call["name"]].invoke(call)
+                print("reply:", reply)
             messages.append(reply)
             print("Tool reply:", reply.content)
     raise RuntimeError("Model-turn budget exhausted; no final answer produced.")
