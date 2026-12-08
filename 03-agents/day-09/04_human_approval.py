@@ -12,7 +12,7 @@ os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 from langchain.agents import create_agent
-from langchain.agents.middleware import HumanInTheLoopMiddleware, ModelCallLimitMiddleware
+from langchain.agents.middleware import HumanInTheLoopMiddleware, ModelCallLimitMiddleware, human_in_the_loop
 from langchain.tools import tool
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
@@ -40,11 +40,16 @@ def build_agent(writes):
         # Neutral wording works for either decision; this is not model reasoning.
         AIMessage(content="The approval decision has been processed."),
     ])
+    human_in_the_loop = HumanInTheLoopMiddleware(
+        interrupt_on={
+            "create_ticket": {
+                "allowed_decisions": ["approve", "reject"]
+            }
+        }
+    )
     return create_agent(
         model=model, tools=[create_ticket], checkpointer=InMemorySaver(),
-        middleware=[HumanInTheLoopMiddleware(interrupt_on={
-            "create_ticket": {"allowed_decisions": ["approve", "reject"]},
-        }), ModelCallLimitMiddleware(run_limit=4, exit_behavior="error")],
+        middleware=[human_in_the_loop, ModelCallLimitMiddleware(run_limit=4, exit_behavior="error")],
     )
 
 
@@ -55,13 +60,16 @@ def main():
     writes = []
     agent = build_agent(writes)
     config = {"configurable": {"thread_id": "approval-demo"}}
+    # Start execution.
     paused = agent.invoke({"messages": [{"role": "user", "content": "Create a support ticket."}]}, config)
+    print("paused", paused)
     print("Pending review:", paused["__interrupt__"][0].value)
     print("Writes before decision:", writes)
     assert writes == []
     decision = {"type": args.decision}
     if args.decision == "reject":
         decision["message"] = "Do not create this ticket."
+    # Resume execution.
     result = agent.invoke(Command(resume={"decisions": [decision]}), config)
     print("Decision:", args.decision)
     print("Writes after decision:", writes)
