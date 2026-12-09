@@ -20,5 +20,29 @@ def lookup_product(product: str) -> str:
     return notes.get(product.lower(), "Unknown synthetic product.")
 
 
+# Return multiple responses.
+# from mcp.types import TextContent
+#
+# @server.tool()
+# def lookup_product(product: str) -> list[TextContent]:
+#
+#     notes = {
+#         "alpha": [
+#             "Alpha: download CSV reports.",
+#             "Alpha: administrator permissions required."
+#         ],
+#         "beta": [
+#             "Beta: reset passwords.",
+#             "Beta: check your email."
+#         ]
+#     }
+#
+#     texts = notes.get(product.lower(), ["Unknown product."])
+#
+#     return [
+#         TextContent(type="text", text=text)
+#         for text in texts
+#     ]
+
 if __name__ == "__main__":
     server.run(transport="stdio")
