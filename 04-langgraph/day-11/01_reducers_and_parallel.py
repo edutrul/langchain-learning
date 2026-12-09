@@ -43,7 +43,19 @@ def build_graph():
 
 def main():
     initial = {"number": 4, "results": []}
-    native = double(initial)["results"] + square(initial)["results"]
+    print("Initial state:", initial)
+    first = double(initial)
+    second = square(initial)
+    print("first...: ", first)
+    print("second..: ", second)
+    native = first["results"] + second["results"]
+    print("native...: ", native)
+    print("it is the same as first['results'] + second['results')")
+    print(first["results"] + second["results"])
+    print("it is the same as using operator.add(first['results'], second['results')")
+    print(operator.add(first["results"], second["results"]))
+    print("")
+
     result = build_graph().invoke(initial)
     print("Input:", initial)
     print("Native combined:", sorted(native))
