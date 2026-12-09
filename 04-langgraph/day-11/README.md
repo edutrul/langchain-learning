@@ -102,6 +102,15 @@ target? Why isn't a graph recursion ceiling an application deadline?
 
 ## 3. Update state and route using Command
 
+Choose `add_conditional_edges` when a router only reads existing state to select
+the next node: for example, read a previously saved `category="large"` and route
+to extra review. The preceding node can still return ordinary state updates.
+Choose `Command` when the same node should compute the category, save it and
+select the destination: `amount=100` becomes `category="large"` and routes to
+`large`, which reads that updated category. Both designs can implement this
+workflow; `Command` keeps update and routing together. Conditional edges can
+also select multiple destinations, so they are not restricted to one redirect.
+
 Problem: one decision computes both a classification and the next node. A
 separate routing function would need to repeat the decision or read its result.
 Run [03_command_routing.py](03_command_routing.py):
