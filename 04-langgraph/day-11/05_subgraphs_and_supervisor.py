@@ -52,9 +52,22 @@ def fallback(state: ParentState) -> dict:
 def build_graph():
     specialist = build_specialist()
 
-    def delegate(state: ParentState) -> dict:
+    def delegate(parent_state: ParentState) -> dict:
         # Explicit schema boundary: only raw goes in, only reply comes out.
-        result = specialist.invoke({"raw": state["question"]})
+        initial = {"raw": parent_state["question"]}
+        result = specialist.invoke(initial)
+
+        # These are separate specialist executions, not replays of invoke().
+        # This diagnostic output repeats whenever the parent runs delegate.
+        print("\n  Specialist -- using stream_mode='values':")
+        for state in specialist.stream(initial, stream_mode="values"):
+            print("  Specialist state:", state)
+
+        print("\n  Specialist -- using stream_mode='updates':")
+        for update in specialist.stream(initial, stream_mode="updates"):
+            print("  Specialist update:", update)
+
+        print()
         return {"answer": result["reply"]}
 
     builder = StateGraph(ParentState)
@@ -67,9 +80,11 @@ def build_graph():
 
 
 def main():
+    graph = build_graph()
     for question in ["  EXPORT Alpha  ", "Billing?"]:
-        result = build_graph().invoke({"question": question})
+        initial = {"question": question}
         print("Question:", repr(question))
+        result = graph.invoke(initial)
         print("Parent output:", result)
         assert "cleaned" not in result
 
