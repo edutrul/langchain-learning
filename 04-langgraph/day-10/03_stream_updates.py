@@ -36,6 +36,8 @@ def main():
     graph = build_graph()
     initial = {"text": "  graph state updates  "}
     print("Input:", initial)
+    # "updates" = Partial update.
+    # "values" = Complete state snapshot.
     for update in graph.stream(initial, stream_mode="updates"):
         print("Update:", update)
     # This starts another independent run; stream already executed the first.

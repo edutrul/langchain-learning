@@ -51,6 +51,7 @@ def main():
         print("Answer:", result["answer"])
         assert result == native(question)
 
+    print(graph.get_graph().draw_mermaid())
 
 if __name__ == "__main__":
     main()
