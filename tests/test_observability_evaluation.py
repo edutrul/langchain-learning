@@ -18,7 +18,7 @@ from pydantic import ValidationError
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PHASE = ROOT / "05-langsmith-production"
+PHASE = ROOT / "05-langsmith"
 DAY14 = PHASE / "day-14"
 
 

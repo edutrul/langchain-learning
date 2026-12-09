@@ -284,7 +284,7 @@ SQLite persist that `InMemorySaver` cannot retain after process exit?
 
 Run checks with `rtk proxy .venv/bin/python -m unittest discover -s tests -v`.
 Preparation and passing tests do not record Day 12 mastery. Review the exercises
-before proceeding. Cloud tracing remains disabled. [Days 13–14](../../05-langsmith-production/README.md)
+before proceeding. Cloud tracing remains disabled. [Days 13–14](../../05-langsmith/README.md)
 are prepared separately; the CHANIN capstone remains pending.
 
 ## Official references

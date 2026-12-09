@@ -15,7 +15,7 @@ from the repository root, importing the small local helpers
 Run [01_dataset_and_expected_outputs.py](01_dataset_and_expected_outputs.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/01_dataset_and_expected_outputs.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/01_dataset_and_expected_outputs.py
 ```
 
 ```text
@@ -62,7 +62,7 @@ Problem: repeatable code checks should not depend on an LLM's opinion. Run
 [02_deterministic_evaluation.py](02_deterministic_evaluation.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/02_deterministic_evaluation.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/02_deterministic_evaluation.py
 ```
 
 ```text
@@ -113,7 +113,7 @@ Problem: a single answer score cannot explain which subsystem regressed. Run
 [03_retrieval_grounding_tools.py](03_retrieval_grounding_tools.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/03_retrieval_grounding_tools.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/03_retrieval_grounding_tools.py
 ```
 
 ```text
@@ -166,7 +166,7 @@ support. A local model can provide an additional judgment, with its own errors.
 Run [04_local_llm_judge.py](04_local_llm_judge.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/04_local_llm_judge.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/04_local_llm_judge.py
 ```
 
 Default mode validates two authored rubric verdicts and makes no inference.
@@ -174,7 +174,7 @@ It labels them as fixtures. To perform real inference with an already installed
 local Ollama model:
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/04_local_llm_judge.py --ollama
+rtk proxy .venv/bin/python 05-langsmith/day-14/04_local_llm_judge.py --ollama
 ```
 
 ```text
@@ -228,8 +228,8 @@ Problem: an improved average can hide a critical individual failure. Run
 [05_regression_gate.py](05_regression_gate.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/05_regression_gate.py
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/05_regression_gate.py --candidate broken
+rtk proxy .venv/bin/python 05-langsmith/day-14/05_regression_gate.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/05_regression_gate.py --candidate broken
 ```
 
 | Component | Input | Output |
@@ -265,7 +265,7 @@ Problem: offline datasets cannot predict every request distribution or outage.
 Run [06_production_monitoring.py](06_production_monitoring.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/06_production_monitoring.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/06_production_monitoring.py
 ```
 
 ```text
@@ -314,7 +314,7 @@ experiment history. [07_hosted_experiment_opt_in.py](07_hosted_experiment_opt_in
 implements the integration without enabling it by default:
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/07_hosted_experiment_opt_in.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/07_hosted_experiment_opt_in.py
 ```
 
 Default output describes four synthetic regression examples, one deterministic
@@ -323,7 +323,7 @@ and private API-key setup as described in [Day 13](../day-13/README.md):
 
 ```bash
 # Only after cloud approval and securely supplying LANGSMITH_API_KEY:
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/07_hosted_experiment_opt_in.py --upload
+rtk proxy .venv/bin/python 05-langsmith/day-14/07_hosted_experiment_opt_in.py --upload
 ```
 
 ```text

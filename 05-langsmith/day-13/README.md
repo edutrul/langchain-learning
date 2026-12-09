@@ -10,7 +10,7 @@ Study one script at a time after reviewing the earlier agent and graph units.
 Run [01_trace_hierarchy.py](01_trace_hierarchy.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/01_trace_hierarchy.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/01_trace_hierarchy.py
 ```
 
 Native Python would assign a request ID, record start/end times around each
@@ -63,7 +63,7 @@ Problem: successful graph completion can conceal a failed intermediate tool.
 Run [02_agent_inspection.py](02_agent_inspection.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/02_agent_inspection.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/02_agent_inspection.py
 ```
 
 ```text
@@ -112,7 +112,7 @@ Problem: a timing number does not tell you token usage or what you paid. Run
 [03_usage_latency_cost.py](03_usage_latency_cost.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/03_usage_latency_cost.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/03_usage_latency_cost.py
 ```
 
 | Component | Input | Output |
@@ -147,7 +147,7 @@ is implemented here. Default fixture timings mostly measure Python overhead.
 Optional real local call, using an already installed model:
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/03_usage_latency_cost.py --ollama
+rtk proxy .venv/bin/python 05-langsmith/day-13/03_usage_latency_cost.py --ollama
 ```
 
 `OLLAMA_MODEL` can select another already installed chat model. No model is
@@ -169,7 +169,7 @@ Problem: application inputs may contain fields you do not want in observability
 records. Run [04_trace_privacy.py](04_trace_privacy.py):
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/04_trace_privacy.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/04_trace_privacy.py
 ```
 
 ```text
@@ -217,7 +217,7 @@ dashboard. [05_hosted_trace_opt_in.py](05_hosted_trace_opt_in.py) prepares the
 smallest actual hosted integration. Its default is safe to execute locally:
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/05_hosted_trace_opt_in.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/05_hosted_trace_opt_in.py
 ```
 
 It prints a plan, creates no client and uploads nothing, even if API keys happen
@@ -232,7 +232,7 @@ regional or self-hosted endpoint. The default is the public hosted endpoint.
 
 ```bash
 # Only after cloud approval and securely supplying the API key:
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/05_hosted_trace_opt_in.py --upload
+rtk proxy .venv/bin/python 05-langsmith/day-13/05_hosted_trace_opt_in.py --upload
 ```
 
 | Component | Input | Output |

@@ -20,7 +20,7 @@ LangSmith will be a separate visual guide; learner completion is unchanged.
 | Advanced RAG | [Day 4](02-advanced-rag/day-04/README.md), [Day 5](02-advanced-rag/day-05/README.md), [Day 6](02-advanced-rag/day-06/README.md) | Prepared; learner confirmation tracked separately |
 | Agents | [Days 7–9](03-agents/README.md) | Prepared |
 | LangGraph | [Overview](04-langgraph/README.md), [Day 10](04-langgraph/day-10/README.md), [Day 11](04-langgraph/day-11/README.md), [Day 12](04-langgraph/day-12/README.md) | Prepared at explicit request; 13 independent scripts |
-| LangSmith and production | [Overview](05-langsmith-production/README.md), [Day 13](05-langsmith-production/day-13/README.md), [Day 14](05-langsmith-production/day-14/README.md) | Prepared at explicit request; 12 runnable examples, cloud uploads opt-in |
+| LangSmith and production | [Overview](05-langsmith/README.md), [Day 13](05-langsmith/day-13/README.md), [Day 14](05-langsmith/day-14/README.md) | Prepared at explicit request; 12 runnable examples, cloud uploads opt-in |
 
 For LangGraph, start with Day 10's state/node comparison. These scripts need no
 Ollama or other server. Day 12 includes a local SQLite restart example; its guide

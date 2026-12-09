@@ -56,7 +56,7 @@ store demonstrates cross-thread scope, without durable long-term storage.
 Production authentication, retention, distributed workers and external-effect
 idempotency remain application responsibilities.
 
-[Days 13–14](../05-langsmith-production/README.md) are now prepared separately.
+[Days 13–14](../05-langsmith/README.md) are now prepared separately.
 The CHANIN capstone and earlier unconfirmed exercises remain pending in
 [progress](../PROGRESS.md).
 

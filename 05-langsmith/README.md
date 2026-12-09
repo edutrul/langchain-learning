@@ -1,5 +1,9 @@
 # LangSmith and production — Days 13–14
 
+This is the canonical LangSmith lesson directory. It contains the completed
+examples previously stored under `05-langsmith-production`; the original
+empty Day 13–14 placeholders have been replaced with these actual lessons.
+
 Problem: a workflow can complete while giving a poor answer, using the wrong
 source, or recovering from a failed tool invisibly. You need execution evidence
 to debug it and repeatable evaluations to decide whether a change is better.
@@ -26,8 +30,8 @@ production: sanitized events -> monitoring -> review failures -> regression case
 Use the existing virtual environment from the repository root:
 
 ```bash
-rtk proxy .venv/bin/python 05-langsmith-production/day-13/01_trace_hierarchy.py
-rtk proxy .venv/bin/python 05-langsmith-production/day-14/01_dataset_and_expected_outputs.py
+rtk proxy .venv/bin/python 05-langsmith/day-13/01_trace_hierarchy.py
+rtk proxy .venv/bin/python 05-langsmith/day-14/01_dataset_and_expected_outputs.py
 rtk proxy .venv/bin/python -m unittest discover -s tests -v
 ```
 

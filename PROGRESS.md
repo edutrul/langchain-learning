@@ -140,6 +140,10 @@ Only update learning progress after the learner confirms understanding or comple
 
 ## Days 13–14 preparation
 
+- Lesson files are consolidated under `05-langsmith/day-13` and
+  `05-langsmith/day-14`. The original empty placeholders and duplicate directory
+  layout were removed; navigation, run commands and tests use this single path.
+
 - Learner explicitly requested implementation of both final learning units.
   Materials are prepared together without changing the current learner day or
   inferring understanding of earlier or newly prepared lessons.

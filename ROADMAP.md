@@ -241,25 +241,25 @@ Expected outcome: build a persistent agent that can be interrupted, inspected an
 
 ## PHASE 5 — LangSmith and production
 
-Prepared material: [Days 13–14 overview](05-langsmith-production/README.md).
+Prepared material: [Days 13–14 overview](05-langsmith/README.md).
 All default examples run locally. Hosted tracing and experiments are implemented
 as explicitly opt-in paths and remain unexecuted pending cloud approval.
 
 | Roadmap topics | Executable lesson or guide |
 | --- | --- |
-| LangSmith, traces, runs and hierarchy | [SDK local run trees](05-langsmith-production/day-13/01_trace_hierarchy.py) |
-| Agent inspection, tool monitoring and failure debugging | [Local callback collector](05-langsmith-production/day-13/02_agent_inspection.py) |
-| Token usage, latency and cost tracking | [Usage and cost arithmetic](05-langsmith-production/day-13/03_usage_latency_cost.py), optional real local Ollama mode |
-| Sensitive data and tracing privacy | [Trace field allowlists](05-langsmith-production/day-13/04_trace_privacy.py) |
-| Hosted trace inspection | [Opt-in hosted trace](05-langsmith-production/day-13/05_hosted_trace_opt_in.py), default plan only |
-| Evaluation datasets and expected outputs | [Versioned examples](05-langsmith-production/day-14/01_dataset_and_expected_outputs.py) |
-| Deterministic evaluators | [SDK RunEvaluator](05-langsmith-production/day-14/02_deterministic_evaluation.py) |
-| Retrieval, groundedness, citation and tool selection accuracy | [Separate evidence scores](05-langsmith-production/day-14/03_retrieval_grounding_tools.py) |
-| LLM-as-a-judge | [Rubric and optional local Ollama judge](05-langsmith-production/day-14/04_local_llm_judge.py) |
-| Regression testing | [Release gate with failing candidate](05-langsmith-production/day-14/05_regression_gate.py) |
-| Production monitoring | [Metric/alert arithmetic](05-langsmith-production/day-14/06_production_monitoring.py) |
-| Hosted evaluation experiments | [Opt-in experiment](05-langsmith-production/day-14/07_hosted_experiment_opt_in.py), default plan only |
-| Deployment architecture | [Production design and exercise](05-langsmith-production/day-14/README.md#production-architecture) |
+| LangSmith, traces, runs and hierarchy | [SDK local run trees](05-langsmith/day-13/01_trace_hierarchy.py) |
+| Agent inspection, tool monitoring and failure debugging | [Local callback collector](05-langsmith/day-13/02_agent_inspection.py) |
+| Token usage, latency and cost tracking | [Usage and cost arithmetic](05-langsmith/day-13/03_usage_latency_cost.py), optional real local Ollama mode |
+| Sensitive data and tracing privacy | [Trace field allowlists](05-langsmith/day-13/04_trace_privacy.py) |
+| Hosted trace inspection | [Opt-in hosted trace](05-langsmith/day-13/05_hosted_trace_opt_in.py), default plan only |
+| Evaluation datasets and expected outputs | [Versioned examples](05-langsmith/day-14/01_dataset_and_expected_outputs.py) |
+| Deterministic evaluators | [SDK RunEvaluator](05-langsmith/day-14/02_deterministic_evaluation.py) |
+| Retrieval, groundedness, citation and tool selection accuracy | [Separate evidence scores](05-langsmith/day-14/03_retrieval_grounding_tools.py) |
+| LLM-as-a-judge | [Rubric and optional local Ollama judge](05-langsmith/day-14/04_local_llm_judge.py) |
+| Regression testing | [Release gate with failing candidate](05-langsmith/day-14/05_regression_gate.py) |
+| Production monitoring | [Metric/alert arithmetic](05-langsmith/day-14/06_production_monitoring.py) |
+| Hosted evaluation experiments | [Opt-in experiment](05-langsmith/day-14/07_hosted_experiment_opt_in.py), default plan only |
+| Deployment architecture | [Production design and exercise](05-langsmith/day-14/README.md#production-architecture) |
 
 ### Day 13 — Observability and debugging
 
