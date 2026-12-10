@@ -33,7 +33,8 @@ class State(TypedDict):
     draft: str
     receipt: str
 
-
+# Manage this function as an individual task. Persist its successful result so that, if the enclosing node fails,
+# I can recover that result without executing the function again.
 @task
 def prepare_receipt(draft: str) -> str:
     print("Receipt task executed")
@@ -47,7 +48,9 @@ def draft(state: State) -> dict:
 
 def finish(state: State, runtime: Runtime[RecoveryContext]) -> dict:
     # .result() waits for the task; successful task results can survive node replay.
-    receipt = prepare_receipt(state["draft"]).result()
+    future = prepare_receipt(state["draft"])
+    # thanks to the decorator @task we can use the .result method.
+    receipt = future.result()
     if runtime.context.fail:
         raise RuntimeError("Simulated failure after receipt task")
     return {"receipt": receipt}
