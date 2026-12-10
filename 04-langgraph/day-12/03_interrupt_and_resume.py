@@ -45,6 +45,7 @@ def build_graph(writes: list[str], visits: list[str]):
 
 def main():
     parser = argparse.ArgumentParser()
+    # e.g: /Users/edutrul/Projects/langchain-learning/.venv/bin/python /Users/edutrul/Projects/langchain-learning/04-langgraph/day-12/03_interrupt_and_resume.py  --decision=approve
     parser.add_argument("--decision", choices=["approve", "reject"], default="reject")
     args = parser.parse_args()
     writes, visits = [], []
