@@ -2,12 +2,16 @@
 
 Run start then resume with the same --db and --thread. No real action executes.
 A completed @task result is reused when the enclosing failed node restarts.
+With no arguments, run the complete demo in separate processes automatically.
 """
 
 import argparse
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 from typing import TypedDict
 
 os.environ["LANGSMITH_TRACING"] = "false"
@@ -61,11 +65,24 @@ def build_graph(checkpointer):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["start", "inspect", "resume"])
-    parser.add_argument("--db", default=".local/langgraph/recovery.sqlite")
+    parser.add_argument("mode", nargs="?", default="demo",
+                        choices=["demo", "start", "inspect", "resume"],
+                        help="Default: run start, inspect and resume automatically.")
+    parser.add_argument("--db", help="SQLite path; demo uses a fresh temporary database by default.")
     parser.add_argument("--thread", default="recovery-demo")
     args = parser.parse_args()
-    path = Path(args.db)
+    if args.mode == "demo":
+        # PyCharm's Run button supplies no arguments. Launch each phase in a
+        # separate Python process so recovery still demonstrates a real restart.
+        with TemporaryDirectory(prefix="langgraph-recovery-") as directory:
+            db = args.db or str(Path(directory) / "recovery.sqlite")
+            for mode in ["start", "inspect", "resume"]:
+                print(f"\n--- {mode.upper()} (separate process) ---", flush=True)
+                subprocess.run([sys.executable, str(Path(__file__).resolve()), mode,
+                                "--db", db, "--thread", args.thread], check=True)
+        return
+
+    path = Path(args.db or ".local/langgraph/recovery.sqlite")
     path.parent.mkdir(parents=True, exist_ok=True)
     config = {"configurable": {"thread_id": args.thread}}
     with SqliteSaver.from_conn_string(str(path)) as saver:

@@ -180,7 +180,19 @@ thread? Does a pending action mean it has already executed?
 
 Problem: RAM-backed checkpoints disappear when the process exits. Also, a failed
 node may repeat previously completed work when restarted. Run
-[04_sqlite_recovery.py](04_sqlite_recovery.py) in separate commands:
+[04_sqlite_recovery.py](04_sqlite_recovery.py) using PyCharm's Run button or
+without arguments:
+
+```bash
+rtk proxy .venv/bin/python 04-langgraph/day-12/04_sqlite_recovery.py
+```
+
+This defaults to `demo`: it launches `start`, `inspect` and `resume` in separate
+Python processes using the same temporary SQLite database and thread. The
+temporary database is removed afterward, so pressing Run again starts fresh.
+The demo still demonstrates recovery across actual process exits.
+
+For manual inspection with a retained database, run the individual modes:
 
 ```bash
 rtk proxy .venv/bin/python 04-langgraph/day-12/04_sqlite_recovery.py start

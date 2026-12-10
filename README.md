@@ -93,7 +93,7 @@ learner completion or advance the current day.
 
 ## Deterministic checks
 
-The 51 retrieval, agent, graph, observability and evaluation checks run without Ollama or external services
+The 52 retrieval, agent, graph, observability and evaluation checks run without Ollama or external services
 and are also discoverable by pytest. MCP checks use an in-process synthetic server;
 SQLite recovery checks launch separate processes with a temporary local database.
 The Day 13–14 defaults are checked with network and upload methods blocked.

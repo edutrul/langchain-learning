@@ -192,6 +192,20 @@ class GraphWorkflowTests(unittest.TestCase):
             graph.invoke(Command(resume="unexpected"), config)
         self.assertEqual(writes, [])
 
+    def test_sqlite_default_demo_runs_from_any_directory_and_is_repeatable(self):
+        script = ROOT / "04-langgraph/day-12/04_sqlite_recovery.py"
+        with tempfile.TemporaryDirectory() as directory:
+            for _ in range(2):
+                result = subprocess.run([sys.executable, str(script)], cwd=directory,
+                                        capture_output=True, text=True, check=True, timeout=30)
+                self.assertIn("--- START (separate process) ---", result.stdout)
+                self.assertIn("--- INSPECT (separate process) ---", result.stdout)
+                self.assertIn("--- RESUME (separate process) ---", result.stdout)
+                self.assertEqual(result.stdout.count("Receipt task executed"), 1)
+                self.assertIn("Receipt: receipt:ALPHA EXPORT", result.stdout)
+                self.assertTrue(result.stdout.rstrip().endswith("Pending nodes: ()"))
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
     def test_sqlite_recovers_across_processes_and_reuses_completed_task(self):
         script = ROOT / "04-langgraph/day-12/04_sqlite_recovery.py"
         with tempfile.TemporaryDirectory() as directory:
