@@ -27,14 +27,24 @@ def main():
     graph = build_graph()
     for thread, text in [("alpha", "Hello"), ("alpha", "Again"), ("beta", "Hello")]:
         config = {"configurable": {"thread_id": thread}}
+        print("thread:", thread)
+        print("text:", text)
         result = graph.invoke({"messages": [HumanMessage(content=text)]}, config)
         print("Thread:", thread, "Reply:", result["messages"][-1].content)
     config = {"configurable": {"thread_id": "alpha"}}
     snapshot = graph.get_state(config)
+    print(type(snapshot))
+    print("Snapshot:", snapshot)
     print("Alpha message count:", len(snapshot.values["messages"]))
+    print(snapshot.values["messages"])
     print("Pending nodes:", snapshot.next)
     print("Has checkpoint ID:", bool(snapshot.config["configurable"]["checkpoint_id"]))
     print("History snapshots:", len(list(graph.get_state_history(config))))
+    for checkpoint in graph.get_state_history(config):
+        print("Step:", checkpoint.metadata["step"])
+        print("Values:", checkpoint.values)
+        print("Next:", checkpoint.next)
+        print()
 
 
 if __name__ == "__main__":

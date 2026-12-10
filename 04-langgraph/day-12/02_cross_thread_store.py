@@ -27,6 +27,7 @@ def answer(state: State, runtime: Runtime[UserContext]) -> dict:
     # Application-owned namespace scopes data to this user, independently of thread.
     namespace = ("preferences", runtime.context.user_id)
     item = runtime.store.get(namespace, "style")
+    print("item:", item)
     style = item.value["style"] if item else "default"
     return {"answer": f"Style={style}; question={state['question']}"}
 
