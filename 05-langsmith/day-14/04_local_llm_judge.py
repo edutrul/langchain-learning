@@ -38,6 +38,7 @@ def judge_case(case: dict, judge=None) -> Verdict:
                 HumanMessage(content=json.dumps({"evidence": case["evidence"],
                                                  "candidate": case["candidate"]}))]
     with tracing_context(enabled=False):
+        print("messages:", messages)
         return judge.invoke(messages)
 
 
@@ -52,6 +53,7 @@ def main():
                            num_predict=256, client_kwargs={"timeout": 120}).with_structured_output(
                                Verdict, method="json_schema")
     print("Mode:", "local Ollama judge" if judge else "authored rubric fixtures")
+    print("judge", judge)
     for case in CASES:
         verdict = judge_case(case, judge)
         print("Candidate:", case["candidate"])
