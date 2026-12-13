@@ -24,29 +24,83 @@ def exact_answer(run: Run, example: Example) -> dict:
         )
     }
 
-def score_evidence(prediction: dict, reference: dict, product: str) -> dict:
+def score_evidence(
+    prediction: dict,
+    reference: dict,
+    product: str
+) -> dict:
+    """Evaluate retrieval, citations, grounding and tool selection.
+    Args:
+        prediction: Actual application outputs.
+        reference: Expected outputs (Ground Truth).
+        product: Expected product for the test case.
+    Returns:
+        A dictionary containing five evaluation metrics.
+        Scores range from 0 to 1.
+        None means a metric is not applicable.
+    """
+    # Expected and actually retrieved document IDs.
     expected = set(reference["source_ids"])
     retrieved = set(prediction.get("retrieved_ids", []))
     citations = prediction.get("citations", [])
-    # Validate every claim/citation in this deliberately extractive fixture.
+    # Validate each citation against the original documents.
     valid = []
     for citation in citations:
         source_id = citation.get("source_id")
         quote = citation.get("quote", "")
         document = DOCUMENTS.get(source_id)
-        valid.append(bool(document and source_id in retrieved and quote
-                          and document["product"] == product and quote in document["text"]
-                          and prediction.get("answer") == quote))
+        # A citation is valid only if all conditions are met:
+        # - The document exists and was retrieved.
+        # - The quote is not empty.
+        # - The document belongs to the expected product.
+        # - The quote exists in the original document.
+        # - The generated answer exactly matches the quote.
+        valid.append(bool(
+            document
+            and source_id in retrieved
+            and quote
+            and document["product"] == product
+            and quote in document["text"]
+            and prediction.get("answer") == quote
+        ))
     if expected:
+        # RETRIEVAL RECALL:
+        # Fraction of expected documents successfully retrieved.
         recall = len(expected & retrieved) / len(expected)
-        citation_accuracy = sum(valid) / len(valid) if valid else 0.0
+        # CITATION ACCURACY:
+        # Fraction of citations that passed validation.
+        citation_accuracy = (
+            sum(valid) / len(valid) if valid else 0.0
+        )
+        # EXTRACTIVE GROUNDEDNESS:
+        # At least one citation exists and all citations are valid.
         grounded = bool(citations) and all(valid)
     else:
-        # A no-evidence case is a separate abstention task, not recall=1.
+        # ABSTENTION:
+        # No supporting documents are expected for this case.
+        # Retrieval recall is therefore not applicable.
         recall = None
+        # Unexpected citations are considered invalid.
         citation_accuracy = None if not citations else 0.0
-        grounded = prediction.get("answer") == ABSTAIN and not citations
-    return {"retrieval_recall": recall, "citation_accuracy": citation_accuracy,
-            "extractive_groundedness": int(grounded),
-            "source_set_match": int(set(prediction.get("source_ids", [])) == expected),
-            "tool_selection": int(prediction.get("tool") == reference["tool"])}
+        # Verify that the application correctly abstains
+        # instead of generating an unsupported answer.
+        grounded = (
+            prediction.get("answer") == ABSTAIN
+            and not citations
+        )
+    return {
+        "retrieval_recall": recall,
+        "citation_accuracy": citation_accuracy,
+        "extractive_groundedness": int(grounded),
+        # SOURCE SET MATCH:
+        # Verify that reported sources exactly match
+        # the expected sources.
+        "source_set_match": int(
+            set(prediction.get("source_ids", [])) == expected
+        ),
+        # TOOL SELECTION:
+        # Verify that the correct tool was selected.
+        "tool_selection": int(
+            prediction.get("tool") == reference["tool"]
+        )
+    }
