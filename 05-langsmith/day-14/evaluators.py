@@ -8,10 +8,21 @@ from lab_data import ABSTAIN, DOCUMENTS
 
 @run_evaluator
 def exact_answer(run: Run, example: Example) -> dict:
+    """Compare the actual answer against the reference answer.
+    Run: represents the actual application execution.
+    Example: represents the reference test case (ground truth).
+    Returns a binary score:
+        1 = exact match
+        0 = mismatch
+    """
     actual = (run.outputs or {}).get("answer")
     expected = (example.outputs or {}).get("answer")
-    return {"key": "exact_answer", "score": int(isinstance(actual, str) and actual == expected)}
-
+    return {
+        "key": "exact_answer",
+        "score": int(
+            isinstance(actual, str) and actual == expected
+        )
+    }
 
 def score_evidence(prediction: dict, reference: dict, product: str) -> dict:
     expected = set(reference["source_ids"])
