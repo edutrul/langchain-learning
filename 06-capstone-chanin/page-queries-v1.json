@@ -1,0 +1,13 @@
+[
+  {"query":"denegación de pensión por invalidez","target":"05996-2025-AA#2"},
+  {"query":"monto de la pensión del demandante","target":"05943-2025-AA#3"},
+  {"query":"enfermedades profesionales del trabajador","target":"05997-2025-AA#5"},
+  {"query":"suspensión de la ejecución de la pena","target":"06034-2025-HC#4"},
+  {"query":"graduación de la pena y competencia de la judicatura ordinaria","target":"05930-2025-HC#5"},
+  {"query":"libertad individual y derechos conexos","target":"05919-2025-HC#3"},
+  {"query":"conexión entre el petitorio y el contenido protegido","target":"05989-2025-AA#5"},
+  {"query":"obstáculos a la libertad de locomoción","target":"02663-2003-HC#4"},
+  {"query":"agravamiento de las condiciones de reclusión","target":"02663-2003-HC#5"},
+  {"query":"demora en un proceso judicial","target":"02663-2003-HC#6"},
+  {"query":"paradero de un detenido desaparecido","target":"02663-2003-HC#7"}
+]

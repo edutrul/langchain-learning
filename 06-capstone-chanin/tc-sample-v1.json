@@ -1,0 +1,371 @@
+[
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2004/02663-2003-HC.pdf",
+    "sha256": "af79dc5ad3f90fc364e60270edda9b6cb794cdfc48649bf2b67b4d6c08dcabce",
+    "pages": 9,
+    "retrieved_at": "2026-12-14T02:43:16.253125+00:00",
+    "header_id": "2663-2003-HC/TC",
+    "header_date": "23 días del mes de marzo de 2004",
+    "text_sha256": "9b6bc3185ebced95a28700d01ff6336a87f3eb69f262b632cd3d88b71e589c30"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05009-2025-HC.pdf",
+    "sha256": "c0bc2298e365f9fb0a9ad0d8586e4d270cfd486a8abbe1a43a72e04ec2d90751",
+    "pages": 7,
+    "retrieved_at": "2026-12-14T02:50:13.824297+00:00",
+    "header_id": "05009-2025-PHC/TC",
+    "header_date": "23 días del mes de noviembre de 2026",
+    "text_sha256": "885a391a80e1a3e794d083948cd00b5173dbaa06f9e755fa12b67d39ef0c6318"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05014-2025-HC.pdf",
+    "sha256": "bba97eb7d73540c00301ee6c4e06bb6db3b401af536dbaf29291770c045cf72d",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:50:09.497124+00:00",
+    "header_id": "05014-2025-PHC/TC",
+    "header_date": "23 días del mes de noviembre de 2026",
+    "text_sha256": "762ac61620dd16639cb5a84722d33a0a41ce418bb4e40c51ee5536cdeb138963"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05020-2025-HC.pdf",
+    "sha256": "86eba85c10920fc13a3735b5774d29e2b2a835a9fc5194e4732a38c819fec49d",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:50:07.335458+00:00",
+    "header_id": "05020-2025-PHC/TC",
+    "header_date": "11 días del mes de noviembre de 2026",
+    "text_sha256": "71cb88349cf5666b4018e66c9e1a1021ca87989358403d62f83d54aab3513bc5"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05080-2025-HC.pdf",
+    "sha256": "1fa47693396e2421c2ba70c08fe0e6dca1aa9105a45a4496ec731026732ea9d9",
+    "pages": 9,
+    "retrieved_at": "2026-12-14T02:50:05.472776+00:00",
+    "header_id": "05080-2025-PHC/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "b9caf6a9ca4d0e3f2087b32a9bbd1e93c394a3689724938deda8bc4b35b5652b"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05230-2025-HC.pdf",
+    "sha256": "71bac6391835e405b1f3c9b1a68dd8af8a1668f528e60bea0859a46ff66cb7a3",
+    "pages": 10,
+    "retrieved_at": "2026-12-14T02:50:03.500487+00:00",
+    "header_id": "05230-2025-PHC/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "497b7976dec347ae7c323e66b6f29c42d4a8d54fd50f60ed8a64c550ee19e56e"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05341-2025-HC.pdf",
+    "sha256": "925c0a171ffb4f6d690543913eb40e0117a9d64f84c34934515336d758badcb9",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:50:01.541031+00:00",
+    "header_id": "05341-2025-PHC/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "7959bbf100fa2e2a8d10d85f559c2479e97589ec97560c74b6261dd847808cfe"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05474-2025-HC.pdf",
+    "sha256": "21ddc3c88df3d598586b11f32cf3ceb10fabca47238e6ace54fa244adc1d00b4",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:59.658323+00:00",
+    "header_id": "05474-2025-PHC/TC",
+    "header_date": "11 días del mes de setiembre de 2026",
+    "text_sha256": "5d07a7833a731d7c93f2354b5f0f1b25ff8655cc488340e3cd64d36fc5d8cedd"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05522-2025-AA.pdf",
+    "sha256": "31427373acb788f0859eebb3ac5c9e506678736a7bf7d871032f610db1b14b05",
+    "pages": 10,
+    "retrieved_at": "2026-12-14T02:49:18.777362+00:00",
+    "header_id": "05522-2025-PA/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "034baf3b8c388cf77bbe71a4b574bd4de12396819cafe0ba95276b584c961719"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05526-2025-AA.pdf",
+    "sha256": "2fe9b7b13d139d36ec1655e87aa4b54c9c79566e354ec00d9af6ca9bd1410f99",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:49:16.846860+00:00",
+    "header_id": "05526-2025-PA/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "51043ee26bea23047ca0a5cb0be3cd33e35801d73ec5544c98a1ef90efb263a5"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05538-2025-AA.pdf",
+    "sha256": "521b4ed4a944399f938d9ccd13dc8f1669ef34fa2438cc6a2a113e4e38f30316",
+    "pages": 11,
+    "retrieved_at": "2026-12-14T02:49:14.870870+00:00",
+    "header_id": "05538-2025-PA/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "d2bec98beda34e10eb458f98142fbdf18696dca2e143c2448c4c4553d8d9a533"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05566-2025-HC.pdf",
+    "sha256": "31101f2a2cf24cfefdc01cff83cb7fb2183a6b6753d0d278f55573a75a595b5a",
+    "pages": 7,
+    "retrieved_at": "2026-12-14T02:49:57.686271+00:00",
+    "header_id": "05566-2025-PHC/TC",
+    "header_date": "23 días del mes de octubre de 2026",
+    "text_sha256": "23ff73b2767601faa015316effe66796718037a41d5fe77076694582e9d2b8be"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05583-2025-HC.pdf",
+    "sha256": "676c687d397b74d744ebf08d62d2d34ce61b4ceeecfaae2be730a49b68beadb5",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:55.602367+00:00",
+    "header_id": "05583-2025-PHC/TC",
+    "header_date": "26 días del mes de octubre de 2026",
+    "text_sha256": "e0059b35e4f8791bd9b2b8b0297e42ddc45b7c87e88af3278ce818c68297dcaf"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05606-2025-HC.pdf",
+    "sha256": "27fc4181e816f86b67705f898924feb7655d2cf6f570d9cd2f9bda419c3509a8",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:49:53.429180+00:00",
+    "header_id": "05606-2025-PHC/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "b5f37630f45c6158def6f1ff16948198003c2a15a13dc3d9a47ae7242da8597f"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05616-2025-HC.pdf",
+    "sha256": "01e9f61b5e37940daa216b2f74248ed5f2840db68c5d6c9178b32ae4f40ea230",
+    "pages": 8,
+    "retrieved_at": "2026-12-14T02:49:47.832652+00:00",
+    "header_id": "05616-2025-PHC/TC",
+    "header_date": "29 días del mes de octubre de 2026",
+    "text_sha256": "7b0703bc32209e655634620e6338e35c6e04e0550878cd5ecaa256b21fb6486c"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05635-2025-HC.pdf",
+    "sha256": "18042bb99947eb62e78dd216ae76de694cae7d4d3bf557f83f70ae054d503376",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:45.934211+00:00",
+    "header_id": "05635-2025-PHC/TC",
+    "header_date": "11 días del mes de noviembre de 2026",
+    "text_sha256": "5651508a7de6dbafd3c7eea87242fbf055c4f8445eb715a4aab56d62620daa63"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05653-2025-HC.pdf",
+    "sha256": "a19d033cf059f00080a748ce68690b49ca5247ffa1fb539fb92772b2b0c91b9d",
+    "pages": 8,
+    "retrieved_at": "2026-12-14T02:49:43.806993+00:00",
+    "header_id": "05653-2025-PHC/TC",
+    "header_date": "25 días del mes de setiembre de 2026",
+    "text_sha256": "2517b67606af95ad3af92e7d5f49b9a82f19288c3f45acbcb9eb0efdeefe6e5f"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05655-2025-HC.pdf",
+    "sha256": "a78db7b9a22eb7d6809c0e9affbea7e7f7b9c5bb0d2d40afa78849fb28355832",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:41.888886+00:00",
+    "header_id": "05655-2025-PHC/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "0b449a27c35d39771ab184de67626314ae54ef4d0bf649b2f1f0ebc5e803a477"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05684-2025-AA.pdf",
+    "sha256": "dc7bf55124ffab42a930fb9f57cc587cd45b1d6c8183b136d4153d23fe063bd6",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:12.963447+00:00",
+    "header_id": "05684-2025-PA/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "5be88a0043c9504dcf8bd6759469e1e5bd2296dd46a308aee37d599510f472ee"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05700-2025-AA.pdf",
+    "sha256": "92a08ca37f2962998a22d24bb1b0f77970287d96c3073abb266ee9c88def8770",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:49:10.903765+00:00",
+    "header_id": "05700-2025-PA/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "8eb0ea469fd2d1bef49f8dddb1ac9e7b4a4b4a9ffeb9b582fc42bab2829a322b"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05728-2025-AA.pdf",
+    "sha256": "f47f678997ad323490446bd61aa078685eefcda74ec0b20eac4f8042b7aa3749",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:09.018406+00:00",
+    "header_id": "05728-2025-PA/TC",
+    "header_date": "2 días del mes de noviembre de 2026",
+    "text_sha256": "073f004a286771718a2e4c34993a7ef1710b8dac7ba544b86c0f39886d957162"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05749-2025-AA.pdf",
+    "sha256": "9a1f9d8f01fbba85477340ad6d2c6b0eaa3d89c66127fc5cc01de79883192eef",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:49:07.132858+00:00",
+    "header_id": "05749-2025-PA/TC",
+    "header_date": "7 días del mes de octubre de 2026",
+    "text_sha256": "30f025f585132b137abb3ebb54ae2dfa9323653543fa9be30bf96bc3f18e2843"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05760-2025-AA.pdf",
+    "sha256": "a868d6786c214102415670ff0943f87e318a8bc25195fa1dcf497c4f895839cc",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:05.170422+00:00",
+    "header_id": "05760-2025-PA/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "9ff428ec63f0c0ea3358f2b7a340a0ffa5706959d71c84486ce7aa11d9a8cfc2"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05784-2025-AA.pdf",
+    "sha256": "542d48f604094ff7bd0c338931b28c9d2fc0931ea1cb51120ebbaad50205c494",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:48:58.269135+00:00",
+    "header_id": "05784-2025-PA/TC",
+    "header_date": "7 días del mes de octubre de 2026",
+    "text_sha256": "e17425c3727c7fa9ddf27632b77f0b3a0cc43caa9b3afc36d82c433746a78b4b"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05809-2025-HC.pdf",
+    "sha256": "97b4f9838dfc036005d9c1cfc7902651e62eb1aea4b422eecd463a767350f32c",
+    "pages": 8,
+    "retrieved_at": "2026-12-14T02:49:30.908850+00:00",
+    "header_id": "05809-2025-PHC/TC",
+    "header_date": "17 días del mes de noviembre de 2026",
+    "text_sha256": "505f2c3bc33bc4e80e8e2ec07b33c7d7bad46ebf6cf21707670ca1d0cecb45e8"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05829-2025-AA.pdf",
+    "sha256": "316b2564f68f3152ce5109f1ee47c524342e79ec93718ef6bab3895caffaa646",
+    "pages": 7,
+    "retrieved_at": "2026-12-14T02:48:56.390973+00:00",
+    "header_id": "05829-2025-PA/TC",
+    "header_date": "23 días del mes de noviembre de 2026",
+    "text_sha256": "d08fbb67239d62f7bc1fa4de51c5d93dfcc66e24ba4a64135c3926c99db2ed4a"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05835-2025-AA.pdf",
+    "sha256": "25e4cba0bf50001c5db964729559143023f2309b4e2ea53b13d01fca3dfaa87d",
+    "pages": 9,
+    "retrieved_at": "2026-12-14T02:48:54.478833+00:00",
+    "header_id": "05835-2025-PA/TC",
+    "header_date": "11 días del mes de septiembre de 2026",
+    "text_sha256": "b341424dcd591bdf4fd52fa4880cab39f4fccc5aebec55b0a3b758ae19527abc"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05837-2025-AA.pdf",
+    "sha256": "72f32aa823543ad661c102a6bee51cd52fb212765df4de4e6ebdcc3c7c35273d",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:48:52.393660+00:00",
+    "header_id": "05837-2025-PA/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "ee2f9ad96826f0c66cb4b272aac27743c454dc83d75b892943ab17d0a933d4a1"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05843-2025-AA.pdf",
+    "sha256": "1b5fcc9313691ccd5ce017aaed6cdd3c2a946ef5d53be4af951cee496ef9fee7",
+    "pages": 4,
+    "retrieved_at": "2026-12-14T02:48:50.507072+00:00",
+    "header_id": "05843-2025-PA/TC",
+    "header_date": "11 de noviembre de 2026",
+    "text_sha256": "6c8cb4838f027dea710f70eef9456db230c469239bcfb585cf84db846a14b484"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05863-2025-AA.pdf",
+    "sha256": "e8abcd5b790f4ebfe399a68aaa4e950eddb8c0d2e805ca237fd3010a82126edb",
+    "pages": 9,
+    "retrieved_at": "2026-12-14T02:48:48.610122+00:00",
+    "header_id": "05863-2025-PA/TC",
+    "header_date": "22 días del mes de septiembre de 2026",
+    "text_sha256": "7ecbac1f850008f908d3d9d23933f7c8f8cf9beca4637a078a006fb9ee5b8e46"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05870-2025-HC.pdf",
+    "sha256": "5b770740d8344cd8990910ebd2eb13beb41fb2f1738cd601519dba493709df98",
+    "pages": 5,
+    "retrieved_at": "2026-12-14T02:49:28.787346+00:00",
+    "header_id": "05870-2025-PHC/TC",
+    "header_date": "20 días del mes de octubre de 2026",
+    "text_sha256": "1a0b05b788bf2b5fc29558e53b53efd0e945e50f6ddcb5cd6854657a2ca1eed0"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05871-2025-AA.pdf",
+    "sha256": "03ad0956c37634933cec6052a30c6767504e8f34bb9c930b0fd4ca0dc1a48be3",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:48:40.089409+00:00",
+    "header_id": "05871-2025-PA/TC",
+    "header_date": "23 días del mes de noviembre de 2026",
+    "text_sha256": "f0a80b0ec964bba4b9df95654c614e90043f115f5f0b4e669560b492ed139344"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05876-2025-HC.pdf",
+    "sha256": "3b8d4199a6bbca0383f54e5b721ce3734866d833efd058012cb6bf0dc6c2982e",
+    "pages": 6,
+    "retrieved_at": "2026-12-14T02:49:20.734768+00:00",
+    "header_id": "05876-2025-PHC/TC",
+    "header_date": "5 días del mes de octubre de 2026",
+    "text_sha256": "7358999c67a8437bc29efe14eac120b51743e0e8ccd4b939d971fb5c3471f27b"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05887-2025-AA.pdf",
+    "sha256": "fc4146013a52f882694ff9a57f2ad5e0c4286180eda567c836fd8d39eef0989b",
+    "pages": 9,
+    "retrieved_at": "2026-12-14T02:48:38.215638+00:00",
+    "header_id": "05887-2025-PA/TC",
+    "header_date": "10 días del mes de agosto de 2026",
+    "text_sha256": "bcf153102e7e31aa163d2ce90cbf7c643f486e6f58251e854bbeb47d1c4557b0"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05919-2025-HC.pdf",
+    "sha256": "7adf4b62bebec81f0e18ce76732de47af0382e8f329feae2a105c54caaa75030",
+    "pages": 4,
+    "retrieved_at": "2026-12-13T23:46:39.225600+00:00",
+    "header_id": "05919-2025-PHC/TC",
+    "header_date": "23 días del mes de noviembre de 2026",
+    "text_sha256": "b6e5bff8716da477f87ba08b4b70b071bba819dab6ffd0ff254646e69498a944"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05930-2025-HC.pdf",
+    "sha256": "150768fe1dec8d554c8cff49be1085b38e343316e850a6960902ae31b1f80542",
+    "pages": 6,
+    "retrieved_at": "2026-12-13T23:46:37.346036+00:00",
+    "header_id": "05930-2025-PHC/TC",
+    "header_date": "18 días del mes de noviembre de 2026",
+    "text_sha256": "7ee1f87d0e6b3d0a155f9d168953e69b9b146a8ce33ccce8e7c71c2df5c99254"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05943-2025-AA.pdf",
+    "sha256": "cbff3e243e2dc7340df5b239a4716934deb17a47a30a89ba58e6708fe3109621",
+    "pages": 6,
+    "retrieved_at": "2026-12-13T23:46:35.483620+00:00",
+    "header_id": "05943-2025-PA/TC",
+    "header_date": "7 días del mes de octubre de 2026",
+    "text_sha256": "6449615e206d62d88031a38d007b44385d5612df6e78b1473632418d71951119"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05989-2025-AA.pdf",
+    "sha256": "36e83dbf783d381777596d4578b1644a38d99ad485b816562d628120657ee445",
+    "pages": 6,
+    "retrieved_at": "2026-12-13T23:46:33.537965+00:00",
+    "header_id": "05989-2025-PA/TC",
+    "header_date": "2 días del mes de noviembre de 2026",
+    "text_sha256": "b71386322b2be6c8f8e6490f19dd8ca43f72df5ac0c076b2a6c7185ed6732252"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05996-2025-AA.pdf",
+    "sha256": "0abf1ae3553c46cf93fe264865a0c5a42da0fd7714730847d493ad14456c0d67",
+    "pages": 8,
+    "retrieved_at": "2026-12-13T23:46:31.680040+00:00",
+    "header_id": "05996-2025-PA/TC",
+    "header_date": "14 días del mes de octubre de 2026",
+    "text_sha256": "8a235f4fe10a5dee06036a709413a8d1676a340a209d61ea6c9087bd65bffdc8"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/05997-2025-AA.pdf",
+    "sha256": "e0a50510a23bed78eab81213934268c081ac1f1394bb6a32f15cf0ddfca93b74",
+    "pages": 8,
+    "retrieved_at": "2026-12-13T23:46:29.727583+00:00",
+    "header_id": "05997-2025-PA/TC",
+    "header_date": "14 días del mes de octubre de 2026",
+    "text_sha256": "40ce3a1dcd0e6ea860fd54ed541b421afe9401210bcdfa1bc123a0a901e1de36"
+  },
+  {
+    "url": "https://www.tc.gob.pe/jurisprudencia/2026/06034-2025-HC.pdf",
+    "sha256": "b15d0296bc681d909fa0cec105c32e6bf6b230926ff5efc94f5a6ccfd06ffa55",
+    "pages": 5,
+    "retrieved_at": "2026-12-13T23:46:27.748593+00:00",
+    "header_id": "06034-2025-PHC/TC",
+    "header_date": "11 días del mes de setiembre de 2026",
+    "text_sha256": "23f79b161f2b749bcc4dac2766e9b190ba5ac6d9d28aa026f4634273ccfdfb17"
+  }
+]

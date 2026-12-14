@@ -11,7 +11,7 @@ to debug it and repeatable evaluations to decide whether a change is better.
 These lessons implement the final two learning units at your explicit request.
 They are prepared materials, not confirmation that earlier lessons or these
 exercises are understood. Read one numbered script and complete its exercise
-before moving on. The CHANIN capstone remains separate future work.
+before moving on. The [CHANIN capstone](../06-capstone-chanin/README.md) is available for later study.
 
 | Unit | Runnable examples | Focus |
 | --- | --- | --- |

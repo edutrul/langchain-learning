@@ -437,5 +437,5 @@ rtk proxy .venv/bin/python -m unittest discover -s tests -v
 - [LLM judge configuration](https://docs.langchain.com/langsmith/llm-as-judge)
 - [Privacy controls](https://docs.langchain.com/langsmith/mask-inputs-outputs)
 
-These materials finish preparation of Days 13–14. Review exercises one at a time;
-the CHANIN capstone still waits for prerequisite learner completion.
+These materials finish preparation of Days 13–14. Review exercises one at a time
+before studying the [CHANIN capstone](../../06-capstone-chanin/README.md).

@@ -185,3 +185,56 @@ Only update learning progress after the learner confirms understanding or comple
 - Days 13–14 are prepared and locally mentor-verified, not learner-completed.
   Earlier unconfirmed exercises remain open. Completing prerequisite learning
   still requires learner confirmation before the CHANIN capstone.
+
+## CHANIN capstone preparation
+
+- The learner authorized early implementation and prioritized jurisprudence.
+  [Start with the TC search walkthrough](06-capstone-chanin/README.md).
+  Current study remains Day 5. No prerequisite or capstone completion is recorded.
+- Mentor staged eight public TC decisions (52 pages) and checked 14 selected
+  excerpts against page text and PDF hashes. Seven new decisions came from
+  a partial daily index. This is a small teaching corpus with manual selection.
+- Offline scripts, SQLite inspection and separate-process approval and rejection
+  were exercised. All 69 repository tests passed, including 17 capstone checks.
+  The 23-case offline evaluation scored 23/23 routing, 14/14 TC first hits,
+  15/15 complete retrieval, citation IDs, quotes and topic support each, and
+  6/6 required abstentions. These are closed-set regression results.
+- Live local Qwen3 8B and Nomic embeddings reached review on a TC search and
+  two combined searches with the discovered SPIJ stdio get_norm_article tool.
+  The amparo lookup passed after allowing indentation differences in amendment
+  notes. Gemma had misclassified combined requests and was replaced.
+- Legal applicability, current validity and precedent status are unassessed.
+  Review decisions are lab actions only. Hosted LangSmith stays disabled.
+  The existing environment and installed models were reused.
+
+### Jurisprudence expansion
+
+- The complete TC daily index yielded 247 unique AA and 164 HC PDF links.
+  Staged and indexed a fixed sample of 41 decisions (273 pages) with local
+  Nomic embeddings. [Page discovery](06-capstone-chanin/README.md#6-search-across-complete-decisions)
+  is separate from the 14 curated TC passages available for draft answers.
+- Eleven Spanish known-page probes without topic expansion retrieved their
+  target in the top five 9 times with BM25, 2 with cosine and 8 with RRF.
+  Each probe labels one page only. Other relevant pages may exist.
+- All 74 repository tests passed, including 22 capstone checks. Mentor
+  verification only. Current learner day and completion remain unchanged.
+
+### Jurisprudence passage experiment
+
+- Indexed 1,249 windows across the same 273 pages using local Nomic embeddings.
+  Verified grouped BM25, cosine and RRF ranks plus opt-in passage previews.
+- On the original 11 queries, passage RRF recovered 9 targets in five results
+  versus 8 for page RRF. On 12 new phrase probes it recovered 9 versus 10.
+  Passage BM25 found 11 of 12. These are search diagnostics only.
+- All 79 tests passed, including 27 capstone checks. No learner completion
+  recorded. The reviewed evidence set and approval requirements are unchanged.
+
+### Literal TC lookup and review
+
+- Added a separate offline literal search across the 41 pinned public decisions.
+  It checks extracted-text hashes and exact page offsets, pauses for human
+  review and rechecks the source on approval. Topic lookup stays curated.
+- Mentor observed three matching pages for «libre tránsito» and verified
+  inspection and rejection across processes. The literal regression set
+  passed 15 page counts, 12 citation lists and quote checks, 12 review pauses
+  and three abstentions. All 84 repository tests passed. No learner advancement.

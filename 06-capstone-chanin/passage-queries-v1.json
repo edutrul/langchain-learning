@@ -1,0 +1,14 @@
+[
+  {"query":"efectos de una resolución con autoridad de cosa juzgada","phrase":"cosa juzgada"},
+  {"query":"privación preventiva de libertad durante la investigación","phrase":"prisión preventiva"},
+  {"query":"derecho a ofrecer y actuar medios de prueba","phrase":"derecho a la prueba"},
+  {"query":"reconocimiento de una pensión al jubilarse","phrase":"pensión de jubilación"},
+  {"query":"despido sin causa justificada","phrase":"despido arbitrario"},
+  {"query":"orden judicial de detención en fase preliminar","phrase":"detención preliminar"},
+  {"query":"notificación enviada al buzón electrónico","phrase":"casilla electrónica"},
+  {"query":"restricción del derecho a transitar libremente","phrase":"libre tránsito"},
+  {"query":"cumplimiento y ejecución de la sentencia","phrase":"ejecución de sentencia"},
+  {"query":"asistencia de abogado para la defensa del imputado","phrase":"defensa técnica"},
+  {"query":"declaración de un testigo","phrase":"declaración testimonial"},
+  {"query":"duración razonable del proceso","phrase":"plazo razonable"}
+]

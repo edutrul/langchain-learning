@@ -322,7 +322,8 @@ The proposed architecture should include:
 
 Use synthetic or public legal examples during development. Never invent legal citations or use confidential client information.
 
-Do not implement this capstone until we complete the prerequisite lessons.
+The learner explicitly authorized early preparation of the [capstone](06-capstone-chanin/README.md).
+Prerequisite study and capstone completion still require learner confirmation.
 
 
 Treat days as learning units, not deadlines. Advance only after confirmation.

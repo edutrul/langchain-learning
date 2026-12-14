@@ -2,7 +2,8 @@
 
 An incremental personal Python learning project. Follow [ROADMAP.md](ROADMAP.md),
 read [PROGRESS.md](PROGRESS.md), and begin with [Day 1](01-langchain-fundamentals/day-01/README.md).
-CHANIN is reserved for the capstone after the prerequisite lessons.
+The [CHANIN capstone](06-capstone-chanin/README.md) is prepared for later study.
+Start with its TC jurisprudence search example when ready.
 
 ## Visual companion
 
@@ -93,7 +94,7 @@ learner completion or advance the current day.
 
 ## Deterministic checks
 
-The 52 retrieval, agent, graph, observability and evaluation checks run without Ollama or external services
+The retrieval, agent, graph, observability, evaluation and capstone checks run without Ollama or external services
 and are also discoverable by pytest. MCP checks use an in-process synthetic server;
 SQLite recovery checks launch separate processes with a temporary local database.
 The Day 13–14 defaults are checked with network and upload methods blocked.
