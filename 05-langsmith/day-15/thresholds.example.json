@@ -1,0 +1,14 @@
+{
+  "minimum_means": {
+    "exact_answer": 1,
+    "retrieval_recall": 1,
+    "citation_accuracy": 1,
+    "extractive_groundedness": 1,
+    "source_set_match": 1,
+    "tool_selection": 1
+  },
+  "required_exact_cases": [
+    "beta-export",
+    "unsupported-price"
+  ]
+}

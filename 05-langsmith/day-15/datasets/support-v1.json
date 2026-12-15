@@ -1,0 +1,11 @@
+{
+  "version": "support-v1",
+  "examples": [
+    {"id": "alpha-export", "split": "regression", "inputs": {"question": "How do I export Alpha?", "product": "alpha"}, "outputs": {"answer": "Choose Export, then CSV.", "source_ids": ["alpha-guide"], "tool": "lookup"}},
+    {"id": "alpha-uppercase", "split": "regression", "inputs": {"question": "EXPORT please", "product": "alpha"}, "outputs": {"answer": "Choose Export, then CSV.", "source_ids": ["alpha-guide"], "tool": "lookup"}},
+    {"id": "beta-export", "split": "regression", "inputs": {"question": "Export Beta", "product": "beta"}, "outputs": {"answer": "Choose Reports, then Download.", "source_ids": ["beta-guide"], "tool": "lookup"}},
+    {"id": "unsupported-price", "split": "regression", "inputs": {"question": "What is the price?", "product": "alpha"}, "outputs": {"answer": "I do not have supported documentation.", "source_ids": [], "tool": "none"}},
+    {"id": "unknown-product", "split": "holdout", "inputs": {"question": "Export Gamma", "product": "gamma"}, "outputs": {"answer": "I do not have supported documentation.", "source_ids": [], "tool": "none"}},
+    {"id": "unrelated", "split": "holdout", "inputs": {"question": "Reset password", "product": "beta"}, "outputs": {"answer": "I do not have supported documentation.", "source_ids": [], "tool": "none"}}
+  ]
+}

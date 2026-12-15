@@ -1,5 +1,10 @@
 # LangSmith and production — Days 13–14
 
+New consolidation unit: [Day 15 — application architecture](day-15/README.md)
+separates graph execution from offline evaluation, release decisions and online
+monitoring. Its defaults remain local even when an existing root `.env` enables
+tracing for Day 14 script 08.
+
 This is the canonical LangSmith lesson directory. It contains the completed
 examples previously stored under `05-langsmith-production`; the original
 empty Day 13–14 placeholders have been replaced with these actual lessons.

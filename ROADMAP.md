@@ -297,6 +297,22 @@ Topics:
 
 Expected outcome: understand how to evaluate and operate a production-ready agent.
 
+# Day 15 — Production-oriented application architecture
+
+At the learner's explicit request, consolidate Days 1–14 before studying CHANIN.
+[Day 15](05-langsmith/day-15/README.md) reuses the Alpha/Beta support domain.
+
+- Modular services, tools and thin graph nodes with structured state/outputs.
+- Four primary nodes: retrieve, generate, validate and finalize; conditional abstention.
+- Local-first execution, optional local Ollama generation and structured judging.
+- SQLite checkpoints, unique threads and durable generation tasks across restarts.
+- Separate application execution, offline evaluation, release gate and asynchronous
+  post-response evaluation; monitoring, coverage and configurable alerts.
+- Optional hosted traces/experiments, local no-network tests and a guided study order.
+
+Expected outcome: trace how a maintainable application connects the isolated
+concepts. Preparation does not imply Day 15 learner mastery.
+
 # Final capstone project — CHANIN
 
 Use my existing LegalTech project, CHANIN, as the final practical application.

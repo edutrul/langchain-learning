@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132525">
+<meta name="description" content="A visual, step-by-step introduction to the Day 15 Alpha/Beta AI application: its problem, architecture, request flow and quality checks.">
+<title>From script to application · Day 15</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132525'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%23f38e66' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to the walkthrough</a>
+<header class="masthead"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">⌘</span> Architecture Atlas <span class="edition">DAY 15</span></a><span class="header-note">A field guide to your support application</span></header>
+<main>
+<section class="hero" id="top" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">FROM EXERCISES TO ONE APPLICATION</p><h1 id="hero-title">You know the pieces.<br>See the system.</h1><p class="lede">Follow one question through your Day 15 project. Understand the problem first, then why every part has a place.</p><a class="primary-link" href="#problem">Begin the walkthrough</a><p class="hero-foot">Start with the visuals. Open the code when the boundaries make sense.</p></div>
+<div class="hero-visual" aria-label="One request passes through retrieval, generation, validation and a response">
+<svg viewBox="0 0 670 420" role="img" aria-labelledby="hero-diagram-title"><title id="hero-diagram-title">The question moves through a bounded support workflow</title>
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#31504c"/></pattern></defs>
+<rect width="670" height="420" fill="url(#grid)"/>
+<path d="M55 76H570V185H105V300H570" class="hero-wire"/>
+<g class="hero-node" style="--delay:0s"><rect x="30" y="46" width="245" height="62" rx="4"/><text x="52" y="83">“How do I export Alpha?”</text></g>
+<g class="hero-node" style="--delay:.15s"><rect x="395" y="46" width="205" height="62" rx="4"/><text x="419" y="83">Retrieve evidence</text></g>
+<g class="hero-node" style="--delay:.3s"><rect x="270" y="154" width="230" height="62" rx="4"/><text x="293" y="191">Generate a candidate</text></g>
+<g class="hero-node" style="--delay:.45s"><rect x="30" y="270" width="220" height="62" rx="4"/><text x="53" y="307">Validate its support</text></g>
+<g class="hero-node result-node" style="--delay:.6s"><rect x="365" y="270" width="245" height="62" rx="4"/><text x="389" y="307">Answer with a citation</text></g>
+<circle class="hero-signal" r="5" fill="#fb845e"/>
+<text x="33" y="382" class="diagram-meta">ONE RUNNER</text><text x="260" y="382" class="diagram-meta">CLEAR RESPONSIBILITIES</text>
+</svg>
+<div class="mobile-hero-flow" aria-hidden="true"><span>A question</span><span>Retrieved evidence</span><span>A validated answer</span></div>
+</div>
+</section>
+<nav class="chapter-nav" aria-label="Guide chapters"><div class="chapter-links">
+<a href="#problem">The problem</a><a href="#architecture">The boundaries</a><a href="#request">One request</a><a href="#paths">Three paths</a><a href="#recovery">Recovery</a><a href="#quality">Quality</a><a href="#monitoring">Monitoring</a><a href="#reading">Open the code</a>
+</div><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div></nav>
+
+<section class="chapter" id="problem" aria-labelledby="problem-title">
+<div class="section-intro"><p class="eyebrow">THE PROBLEM</p><h2 id="problem-title">A working script is only<br>the beginning.</h2><p>You can answer a support question in one file. The challenge starts when that same file also creates datasets, judges answers, decides releases, and records traffic.</p></div>
+<div class="problem-layout">
+<div class="problem-copy"><h3>One change now touches everything.</h3><p>Changing answer generation should not require changing how you collect metrics. Answering a user should not create a new evaluation experiment.</p><div class="switch" role="group" aria-label="Compare architecture styles"><button class="selected" data-layout="mixed" aria-pressed="true">One mixed script</button><button data-layout="separated" aria-pressed="false">Separate responsibilities</button></div><p class="insight" id="problem-insight" aria-live="polite">A single execution path does unrelated jobs. You cannot run one job without bringing the others along.</p></div>
+<div class="coupling-board" id="coupling-board"><div class="script-spine" id="script-spine">one_script.py</div><div class="responsibility-list"><div data-job="answer"><span class="job-line"></span><strong>Answer the user</strong><span>Application</span></div><div data-job="evaluate"><span class="job-line"></span><strong>Check expected answers</strong><span>Evaluation</span></div><div data-job="release"><span class="job-line"></span><strong>Approve or reject a release</strong><span>Release policy</span></div><div data-job="monitor"><span class="job-line"></span><strong>Observe real requests</strong><span>Monitoring</span></div></div></div>
+</div>
+<div class="takeaway"><span>THE ARCHITECTURAL GOAL</span><p>Give each job a clear boundary, and let them share the same application runner.</p></div>
+</section>
+
+<section class="chapter shaded" id="architecture" aria-labelledby="architecture-title">
+<div class="section-intro"><p class="eyebrow">THE BOUNDARIES</p><h2 id="architecture-title">Each part gets one job.</h2><p>A module is a home for a responsibility. Select a part to see what belongs there, why it is separate, and what it receives and returns.</p></div>
+<div class="module-explorer"><div id="module-list" class="module-list" role="group" aria-label="Application responsibilities"></div>
+<article class="module-detail" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="module-role"></p><h3 id="module-title"></h3><p id="module-description"></p><dl><div><dt>Why this boundary exists</dt><dd id="module-why"></dd></div><div><dt>Receives</dt><dd id="module-input"></dd></div><div><dt>Returns</dt><dd id="module-output"></dd></div></dl><div class="file-reference"><span>FIND IT IN YOUR PROJECT</span><code id="module-file"></code></div><p class="quiet" id="module-analogy"></p></article></div>
+<p class="section-foot">The folder layout serves these boundaries. More folders alone do not make a system production-ready.</p>
+</section>
+
+<section class="chapter" id="request" aria-labelledby="request-title">
+<div class="section-intro"><p class="eyebrow">ONE REQUEST, STEP BY STEP</p><h2 id="request-title">Watch the data change.</h2><p>The graph controls the order of work. Each node reads the shared state and returns a small update. Start with a supported question, then try the wrong-product candidate.</p></div>
+<div class="request-toolbar"><label for="scenario">Question and configuration</label><select id="scenario"><option value="alpha">Alpha export · baseline</option><option value="beta">Beta export · baseline</option><option value="regressed">Beta export · regressed candidate</option><option value="price">Unsupported price question</option></select><span class="simulation-label">ILLUSTRATIVE · NO MODEL RUNS</span></div>
+<div class="flow-canvas">
+<svg id="request-diagram" viewBox="0 0 1120 270" role="img" aria-labelledby="request-svg-title"><title id="request-svg-title">The request travels through retrieval, generation, validation and finalization</title>
+<g class="connections"><path id="edge-input-retrieve" d="M165 83H215"/><path id="edge-retrieve-generate" d="M380 83H430"/><path id="edge-generate-validate" d="M595 83H645"/><path id="edge-validate-finalize" d="M810 83H860"/><path id="edge-validate-abstain" d="M728 115V193H810"/><path id="edge-abstain-finalize" d="M975 193H1044V83H1025"/></g>
+<g id="node-input" class="flow-node" data-node="input"><rect x="0" y="50" width="165" height="66" rx="4"/><text x="82" y="89">Question</text></g>
+<g id="node-retrieve" class="flow-node" data-node="retrieve"><rect x="215" y="50" width="165" height="66" rx="4"/><text x="297" y="89">Retrieve</text></g>
+<g id="node-generate" class="flow-node" data-node="generate"><rect x="430" y="50" width="165" height="66" rx="4"/><text x="512" y="89">Generate</text></g>
+<g id="node-validate" class="flow-node" data-node="validate"><rect x="645" y="50" width="165" height="66" rx="4"/><text x="727" y="89">Validate</text></g>
+<g id="node-finalize" class="flow-node" data-node="finalize"><rect x="860" y="50" width="165" height="66" rx="4"/><text x="942" y="89">Finalize</text></g>
+<g id="node-abstain" class="flow-node rejection" data-node="abstain"><rect x="810" y="160" width="165" height="66" rx="4"/><text x="892" y="199">Mark abstention</text></g>
+<text x="827" y="66" class="branch-label">yes</text><text x="745" y="152" class="branch-label">no</text>
+</svg>
+</div>
+<div class="flow-controls"><div><button id="flow-previous" class="secondary-button">Previous step</button><button id="flow-next" class="dark-button">Next step</button><button id="flow-play" class="text-button" aria-pressed="false">Play slowly</button><button id="flow-reset" class="text-button">Restart</button></div><span id="flow-count">Step 1 of 5</span></div>
+<div class="step-explanation" aria-live="polite" aria-atomic="true"><article><p class="eyebrow" id="step-label"></p><h3 id="step-title"></h3><p id="step-body"></p><p class="insight" id="step-why"></p><div class="file-reference"><span>THIS STEP LIVES IN</span><code id="step-file"></code></div></article><div class="state-inspector"><h4>What this step receives and adds</h4><dl><div><dt>Receives</dt><dd id="step-input"></dd></div><div><dt>Produces</dt><dd id="step-output"></dd></div><div class="delivery"><dt>The user has received</dt><dd id="step-delivery"></dd></div></dl></div></div>
+<div class="takeaway"><span>ONE IMPORTANT DISTINCTION</span><p>A correctly shaped answer can still be wrong. Structured output checks the shape; validation checks whether the evidence supports it.</p></div>
+</section>
+
+<section class="chapter dark-section" id="paths" aria-labelledby="paths-title">
+<div class="section-intro"><p class="eyebrow">THREE PATHS, ONE APPLICATION</p><h2 id="paths-title">Running it and evaluating it<br>are different jobs.</h2><p>The same runner is reused in three places. Nothing inside the runner calls <code>evaluate()</code>.</p></div>
+<div class="path-tabs" role="tablist" aria-label="Choose an operating path"><button role="tab" id="tab-application" aria-selected="true" aria-controls="path-panel" data-path="application">Answer a user</button><button role="tab" id="tab-offline" aria-selected="false" aria-controls="path-panel" data-path="offline" tabindex="-1">Evaluate before release</button><button role="tab" id="tab-online" aria-selected="false" aria-controls="path-panel" data-path="online" tabindex="-1">Monitor after response</button></div>
+<div id="path-panel" role="tabpanel" aria-labelledby="tab-application"><div class="path-diagram" id="path-diagram"></div><div class="path-note"><h3 id="path-title"></h3><p id="path-description"></p><p class="path-file" id="path-file"></p></div></div>
+<p class="dark-note">A service is business behavior. A node adapts it to graph state. The runner executes the graph. Evaluation asks how well the application performed.</p>
+</section>
+
+<section class="chapter" id="recovery" aria-labelledby="recovery-title">
+<div class="section-intro"><p class="eyebrow">WHAT SURVIVES A FAILURE?</p><h2 id="recovery-title">Restart the work.<br>Keep the completed result.</h2><p>Imagine generation succeeds, then its enclosing node fails before returning. A normal function may run again. A durable task lets the restarted node reuse the saved result.</p></div>
+<div class="recovery-layout"><div class="recovery-track" id="recovery-track"><div data-recovery="0"><span>Generate candidate</span><strong id="generation-state">Not run yet</strong></div><div data-recovery="1"><span>Save task result in SQLite</span><strong id="checkpoint-state">No saved result</strong></div><div data-recovery="2"><span>Fail before the node returns</span><strong id="failure-state">No failure yet</strong></div><div data-recovery="3"><span>Resume the same thread</span><strong id="resume-state">Waiting</strong></div></div>
+<div class="recovery-console"><span class="eyebrow">GENERATION FUNCTION EXECUTIONS</span><div class="execution-counter" id="generation-count">0</div><p id="recovery-description" aria-live="polite">Start the demonstration. We will pause after a successful generation task and a controlled failure.</p><button class="dark-button" id="recovery-run">Generate, save, then fail</button><button class="secondary-button" id="recovery-reset">Reset</button></div></div>
+<div class="storage-strip"><div><h3>SQLite checkpoint</h3><p>Workflow state, pending work and completed task results. A thread ID identifies which workflow to resume.</p></div><div><h3>LangSmith trace</h3><p>A record of calls, inputs, outputs, errors and duration. It explains execution; it does not resume it.</p></div><div><h3>Evaluation dataset</h3><p>Inputs and trusted expected answers. It gives you a repeatable reference, not running application state.</p></div></div>
+<p class="section-foot">Your recovery.py demonstrates three real Python processes. This browser animation explains that observed behavior; it does not run Python or write SQLite. Durable results do not guarantee exactly-once external effects.</p>
+</section>
+
+<section class="chapter shaded" id="quality" aria-labelledby="quality-title">
+<div class="section-intro"><p class="eyebrow">QUALITY BEFORE A RELEASE</p><h2 id="quality-title">A safer answer can still<br>be a worse application.</h2><p>The regressed candidate gives Alpha instructions for Beta. Validation replaces that answer with abstention. Safe delivery succeeds, but a known answerable question is left unanswered.</p></div>
+<div class="comparison-story"><div><span class="eyebrow">WHAT THE REFERENCE EXPECTS</span><p>“Choose Reports, then Download.”</p></div><div><span class="eyebrow">WHAT THE REGRESSED APP DELIVERS</span><p>“I do not have supported documentation.”</p></div></div>
+<p class="body-note">This is why exact match falls to 5/6 even though the guardrail prevented a wrong answer. Retrieval recall stays at 1.0 because the correct Beta document was retrieved.</p>
+<div class="gate-layout"><div class="metrics-table-wrap"><table class="metrics-table"><caption>Recorded six-case fixture results</caption><thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Regressed</th></tr></thead><tbody id="metric-rows"></tbody></table><p class="quiet">These are the verified deterministic Day 15 results. They are not scores from a real LLM. Citation and recall means use only the three applicable cases.</p></div>
+<div class="gate-policy"><p class="eyebrow">TRY A DIFFERENT RELEASE POLICY</p><label for="gate-candidate">Configuration</label><select id="gate-candidate"><option value="regressed">Regressed candidate</option><option value="baseline">Baseline</option></select><label for="gate-threshold">Minimum mean for all six metrics <output id="threshold-value" for="gate-threshold">1.00</output></label><input id="gate-threshold" type="range" min="0.5" max="1" value="1" step="0.01"><label class="check-label"><input id="gate-critical" type="checkbox" checked> Require Beta to pass exact match</label><div class="gate-verdict" id="gate-verdict" aria-live="polite"><strong id="gate-result"></strong><ul id="gate-reasons"></ul></div><p class="quiet">The code supports a separate minimum for each metric. This simplified control changes all six at once. Critical checks remain a separate decision.</p></div></div>
+<div class="takeaway"><span>MEASUREMENT IS NOT POLICY</span><p>Evaluators calculate scores. The Release Gate applies acceptance criteria and returns an approval or rejection.</p></div>
+</section>
+
+<section class="chapter" id="monitoring" aria-labelledby="monitoring-title">
+<div class="section-intro"><p class="eyebrow">QUALITY AFTER A RESPONSE</p><h2 id="monitoring-title">Return the answer now.<br>Assess it afterward.</h2><p>The validation node protects the user before delivery. A separate worker evaluates the delivered response for monitoring. Its work must not hold up the response.</p></div>
+<div class="online-sequence"><div><span>Request</span></div><div><span>Graph + validation</span></div><div class="response-marker"><span>User receives answer</span></div><div><span>Queue</span></div><div><span>Quality worker</span></div></div>
+<div class="monitor-demo"><div class="monitor-actions"><p class="eyebrow">SIMULATED TRAFFIC</p><h3 id="traffic-message" aria-live="polite">Send a request to watch coverage change.</h3><p>The response appears immediately. The assessment arrives two seconds later.</p><div><button class="dark-button" id="traffic-success">Deliver a safe response</button><button class="secondary-button" id="traffic-error">Simulate a request error</button><button class="text-button" id="traffic-reset">Reset traffic</button></div><p class="quiet" id="traffic-queue">No assessments pending.</p></div><dl class="monitor-metrics"><div><dt>Requests</dt><dd id="monitor-requests">0</dd></div><div><dt>Error rate <span>failed / all requests</span></dt><dd id="monitor-errors">Unavailable</dd></div><div><dt>Quality coverage <span>assessed / successful requests</span></dt><dd id="monitor-coverage">Unavailable</dd></div><div><dt>Grounding pass rate <span>grounded / assessed successes</span></dt><dd id="monitor-grounding">Unavailable</dd></div><div><dt>P95 latency <span>nearest-rank request duration</span></dt><dd id="monitor-latency">Unavailable</dd></div></dl></div>
+<p class="section-foot">Illustrative events use fixed 80 ms successful requests and 120 ms errors. Assessment delay is animated, not measured. The real online.py uses asyncio.to_thread for blocking work and drains its managed queue before exit.</p>
+<div class="takeaway"><span>KNOW THE LIMIT</span><p>Online support can recognize safe abstention. Without a reference answer, it cannot tell whether that abstention unnecessarily withheld a known answer.</p></div>
+</section>
+
+<section class="chapter final-chapter dark-section" id="reading" aria-labelledby="reading-title">
+<div class="section-intro"><p class="eyebrow">NOW OPEN THE CODE</p><h2 id="reading-title">Read in the order<br>the ideas connect.</h2><p>You do not need to understand every file in one sitting. Begin with the services, follow one request, then explore what happens around it.</p></div>
+<ol class="reading-list"><li><strong>Start with the business behavior.</strong><span>services/retrieval.py · services/generation.py · services/judge.py</span><p>What can the application do without any graph?</p></li><li><strong>Connect the four primary nodes.</strong><span>workflow/state.py · workflow/nodes/ · workflow/graph.py</span><p>Which values does each node read and which fields does it add?</p></li><li><strong>Follow one application request.</strong><span>main.py · workflow/runner.py</span><p>Find the call to run_graph, then inspect state and the response.</p></li><li><strong>Understand what a restart preserves.</strong><span>persistence/checkpointer.py · workflow/nodes/generate.py · recovery.py</span><p>Watch the node restart while the generation count stays at one.</p></li><li><strong>Measure, compare, then decide.</strong><span>evaluation/evaluators.py · offline.py · release_gate.py</span><p>Separate the score from the acceptance policy.</p></li><li><strong>Observe delivered responses.</strong><span>evaluation/online.py · observability/monitoring.py · online.py</span><p>Watch quality coverage move from pending to assessed.</p></li></ol>
+<div class="start-command"><span>FIRST COMMAND · FROM YOUR REPOSITORY ROOT</span><code>rtk proxy .venv/bin/python 05-langsmith/day-15/main.py</code><button id="copy-command" class="secondary-button">Copy command</button><span id="copy-status" role="status"></span></div>
+<div class="production-boundary"><h3>Production-oriented does not mean production-complete.</h3><p>This project teaches separation, state, recovery, evaluation and observability. Authentication, privacy policies, durable online jobs, deployment operations and realistic quality calibration remain work for a real production system.</p><p>No website interaction changes your Python project, sends a model request, uploads a trace or marks a lesson complete.</p></div>
+</section>
+</main>
+<footer class="site-footer"><a href="#top">Architecture Atlas · Day 15</a><p>Alpha/Beta support application · Local-first learning · Based on the repository implementation</p><span>Read. Trace. Understand.</span></footer>
+</body></html>

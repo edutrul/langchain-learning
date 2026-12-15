@@ -416,6 +416,67 @@ Assessment: which data belongs in workflow state versus telemetry? Which
 component enforces exactly what a tool may access? What evidence would you
 require before increasing production traffic?
 
+## 8. One small graph with configuration, tracing and evaluation
+
+[08_graph_tracing_and_evaluation.py](08_graph_tracing_and_evaluation.py) combines
+the pieces in one runnable file. The root `.env` is ignored by Git. Add your
+private key there, never in the Python file:
+
+```dotenv
+LANGSMITH_API_KEY=your-private-key
+LANGSMITH_TRACING=true
+LANGSMITH_PROJECT=learning-support-graph
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+```
+
+The script loads this file with `python-dotenv`; already exported variables take
+precedence. It never prints the key. Earlier numbered scripts keep their existing
+behavior. Use the endpoint for your account's region.
+
+```text
+run_graph (@traceable)
+  -> LangGraph: START -> retrieve -> answer -> END
+                           |
+                           -> lookup (@traceable, tool)
+```
+
+`run_graph` accepts a dictionary with `question` and `product`, then returns an
+`answer` dictionary. The graph state also holds the selected `source_id`.
+Each node returns a partial state update. `lookup` takes two strings and returns
+a source ID or an empty string. `answer` copies the document text or abstains.
+Native Python would call lookup and answer sequentially; the compiled graph
+orchestrates these calls and exposes node runs to tracing.
+
+Run four questions, upload nested graph traces, and create a scored experiment
+in **Datasets & Experiments**:
+
+```bash
+rtk proxy .venv/bin/python 05-langsmith/day-14/08_graph_tracing_and_evaluation.py
+```
+
+Each run creates a new dataset and experiment. Its traces belong to the
+experiment. The script loads `.env` and lets the SDK handle authentication;
+there are no command-line options or custom environment checks.
+
+The four deterministic answers (verified before removing the offline mode):
+
+```text
+How do I export Alpha? -> Choose Export, then CSV.
+EXPORT please -> Choose Export, then CSV.
+Export Beta -> Choose Reports, then Download.
+What is the price? -> I do not have supported documentation.
+```
+
+This uses deterministic fixture answers, without an LLM or token costs. It
+demonstrates configuration, graph orchestration, instrumentation and evaluation
+in one place. Production would also need authentication, timeouts, durable state,
+privacy controls and monitoring appropriate to the application. No deployment
+or production-readiness claim is made here.
+
+Exercise: deliberately return the Alpha answer for Beta, then compare experiment
+scores. Assessment: why does `@traceable` record a function without evaluating
+its answer, and why are reference outputs needed for exact-match evaluation?
+
 ## Verification and official references
 
 The regression suite covers fixed IDs and split isolation, SDK evaluator scores,
@@ -431,6 +492,7 @@ rtk proxy .venv/bin/python -m unittest discover -s tests -v
 ```
 
 - [Evaluation workflow](https://docs.langchain.com/langsmith/evaluation)
+- [Custom traceable functions](https://reference.langchain.com/python/langsmith/run_helpers/traceable)
 - [RunEvaluator decorator](https://reference.langchain.com/python/langsmith/evaluation/evaluator/run_evaluator)
 - [Hosted evaluate interface](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate)
 - [Evaluating applications](https://docs.langchain.com/langsmith/evaluate-llm-application)

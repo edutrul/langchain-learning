@@ -96,11 +96,14 @@ class ObservabilityTests(unittest.TestCase):
         privacy.safe_inputs(request)
         self.assertIn("email", request["request"])
 
-    def test_all_default_entrypoints_make_no_network_or_upload_calls(self):
+    def test_original_local_default_entrypoints_make_no_network_or_upload_calls(self):
         paths = ["socket.socket.connect", "socket.create_connection", "requests.Session.request",
                  "langsmith.Client.create_run", "langsmith.Client.update_run",
                  "langsmith.Client.create_dataset", "langsmith.Client.create_examples"]
-        scripts = sorted(PHASE.glob("day-*/[0-9]*.py"))
+        # Day 14 script 08 was explicitly changed to always upload by the learner.
+        # Preserve the no-network contract of the original 12 local examples.
+        scripts = (sorted(PHASE.glob("day-13/[0-9]*.py"))
+                   + sorted(PHASE.glob("day-14/0[1-7]_*.py")))
         self.assertEqual(len(scripts), 12)
         for script in scripts:
             with self.subTest(script=script.name), ExitStack() as stack:

@@ -1,13 +1,56 @@
 # Learning progress
 
-- Current phase: 2 — Advanced RAG integration.
-- Current day: 5 (started at the learner's explicit request).
-- Current lesson: Day 5 review starts with 01_parallel_retrieval.py; all Day 5 and Day 6 examples are prepared at explicit learner request. Learner understanding and exercises remain pending.
+## Day 15 transition — learner request on 2026-12-14
+
+- At the learner's request, added a visual architecture guide under Day 15's
+  `visual-guide/` and published an owner-private Site. Browser-verified desktop
+  and 390px mobile layouts, rejection/abstention, task result reuse, release policy
+  changes and delayed quality coverage. Animations are authored explanations,
+  not new application executions or evidence of learner mastery.
+
+- Learner explicitly states that the individual LangChain, LangGraph and
+  LangSmith exercises are completed and requests the complete Day 15 architecture
+  mini capstone. This records learner confirmation, not independent verification
+  of every earlier exercise. Older detailed preparation notes below are historical.
+- Day 15 integrates the synthetic Alpha/Beta application in a separate
+  `05-langsmith/day-15` package. Prior exercises and private `.env` are preserved.
+- Study order, explanations, exercises and assessment questions are in the
+  Day 15 README. Day 15 understanding/completion remains pending.
+- Mentor verification: 33 Day 15 tests plus all 84 existing tests passed. The
+  application, local SDK comparison, baseline/rejected release gates, asynchronous
+  monitoring and separate-process SQLite recovery were executed successfully.
+  Recovery reused one generation-task execution; monitoring reported five requests,
+  error rate 0.2, quality coverage 1.0 and delivered-response grounding 1.0.
+- Baseline scored 1.0 on all six metrics; the wrong-product candidate scored
+  exact match 5/6 and was rejected before delivery and by the release gate.
+  No package installation, paid service, cloud upload or actual model inference
+  was used for Day 15 verification. Optional Ollama/cloud paths remain unverified.
+- An existing no-network test assumed exactly 12 scripts; its selection now
+  explicitly covers those original local-default scripts, excluding the earlier
+  learner-requested cloud-only Day 14 script 08. Previous exercises are unchanged.
+
+## Integrated Day 14 example requested by the learner
+
+- Added script 08: root `.env` loading, a two-node LangGraph, `@traceable`
+  instrumentation, four synthetic answers and optional hosted evaluation.
+- Added python-dotenv 1.2.4 to the existing virtual environment and dependency
+  files. The ignored `.env` contains an empty key for private learner setup.
+- Learner demonstrated the earlier hosted experiment in the UI: four completed
+  runs with exact-answer scores of 1.0. This does not mark the unit mastered.
+- Script 08 hosted verification remains pending private key setup. Learner
+  understanding and independent exercise completion remain unconfirmed.
+- Mentor ran all four script 08 answers successfully with socket connections
+  blocked, and verified `.env` is ignored by Git. No cloud upload was performed
+  during this verification.
+
+- Current phase: 5 — Integration and production architecture.
+- Current day: 15 (explicitly requested by the learner).
+- Current lesson: Day 15 study sequence, beginning with services and main.py.
 - Completed concepts: ChatOllama wraps Ollama for programmatic model calls; model and temperature configuration; invoke() sends a request and returns a response; temperature controls next-token selection randomness; learner confirmed that ge means greater than or equal to; learner confirmed the AIMessage content -> JSON parsing -> dictionary -> Pydantic validation connection; learner confirmed dataclass decorator basics and that dunder means double underscore; learner explained that Pydantic recognizes dataclass structure and that validation methods belong to a separate TypeAdapter; learner traced Runnable output to its wrapped function, explained empty default tags/metadata, and inspected config normalization in installed source; learner confirmed understanding of the function-passing prerequisite and retry example before requesting fallbacks; learner confirmed fallback basics and distinguished tuple-only exception filters from tuple-or-callable retry policies; learner traced retry-then-fallback wrapper execution and requested a two-backup extension; learner confirmed callback registration through configuration and handler inheritance; learner confirmed understanding of the timeout example before requesting additional plain Python async practice.
 - Completed exercises: first model-call script executed successfully by the learner; learner tested the async practice timeout at 1, 2, 3, 4, 5 and 6 seconds, observing cancellation through 5 and normal completion at 6. Other independent modifications remain unconfirmed.
 - Concepts requiring additional practice: not assessed yet.
 - Assessment results: learner correctly summarized the wrapper, configuration, programmatic invocation and response flow; temperature intuition confirmed. Learner connected JSON response content to a parsed Python dictionary and declared Pydantic validation rules; independent validation cases remain pending.
-- Next recommended step: work through Day 5 scripts 01–06 in order and discuss each assessment, then study the prepared Day 6 scripts 01–08. Preparation does not mark these lessons complete.
+- Next recommended step: study Day 15 one session at a time, starting with configuration, retrieval and the application entry point; confirm understanding before advancing within its study sequence.
 - Pending learner request: a larger Field example with a list of constraints and accepted/rejected cases, after the dataclass explanation. Remaining Day 1 topics are not marked complete.
 
 Environment preparation and mentor verification do not count as learner completion.
