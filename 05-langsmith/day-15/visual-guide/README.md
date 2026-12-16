@@ -9,6 +9,19 @@ The guide covers the problem, responsibilities, request/state flow, execution
 versus evaluation, durable recovery, release criteria and online monitoring.
 File paths and behavior are grounded in the sibling Day 15 source.
 
+Selecting a file in Folder map displays its actual source snapshot with line
+numbers and a copy button. After changing a listed source file, refresh the
+explicit snapshots before republishing:
+
+```bash
+rtk proxy node 05-langsmith/day-15/visual-guide/refresh-sources.mjs
+```
+
+The generator reads only the 47 files explicitly listed in folders.js, rejects
+private .env paths and possible credential strings, and records content hashes.
+Source is displayed as text, never executed by the browser. Runtime files are
+not included.
+
 Visual direction: dark ink, clear off-white reading sections and a restrained
 orange accent; diagrams and moving data are the visual material.
 

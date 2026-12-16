@@ -20,5 +20,7 @@ def main():
         print("Report:", path)
     print("Candidate minus baseline:", compare(*reports))
 
+
+print(__name__)
 if __name__ == "__main__":
     main()

@@ -6,6 +6,10 @@ flow. Try the wrong-product branch, checkpoint recovery, release thresholds
 and delayed monitoring assessment. The [local version](visual-guide/dist/index.html)
 also works without a server. Its animations explain the code; they do not run Python.
 
+The guide's **Folder map** provides 47 file explanations across 12 responsibility
+groups. Expand a folder and select a file to see its purpose, caller, concrete
+example and what should stay outside that boundary.
+
 Problem: one script can mix answering a user, uploading datasets, scoring answers
 and deciding whether a release is safe. This mini capstone separates those jobs
 while sharing one workflow runner.

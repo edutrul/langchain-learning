@@ -14,6 +14,7 @@ def main():
                           generator="ollama" if args.ollama else "deterministic",
                           judge="ollama" if args.judge else "deterministic")
     inputs = {"question": "How do I export Alpha?", "product": "alpha"}
+    print("inputs:", inputs)
     with trace_scope(settings.cloud):
         response = run_graph(inputs, settings=settings)
     print("Answer:", response["answer"])
