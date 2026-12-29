@@ -54,6 +54,6 @@ if __name__ == "__main__":
     question = "¿Puedo pedir que saquen a un alcalde antes de que termine su periodo?"
     result = graph.invoke({"question": question})
     print("question..:", question)
-    print("answer...")
+    print("answer...:")
     for document in result["documents"]:
-        print(document.metadata["path"], "->", document.page_content)
+        print("  ", document.metadata["path"], "->", document.page_content)
